@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "refreshMinutes": 45,
+  "places": [
+    {
+      "id": "tokyo",
+      "displayName": "Tokyo",
+      "latitude": 35.6895,
+      "longitude": 139.6917,
+      "timeZone": "Asia/Tokyo",
+      "unit": "Celsius",
+      "language": "Vietnamese",
+      "metrics": [
+        "Temperature",
+        "Condition",
+        "HighLow",
+        "PrecipitationChance",
+        "UpdatedAt"
+      ]
+    },
+    {
+      "id": "p1a2b3c4",
+      "displayName": "Bangkok",
+      "latitude": 13.754,
+      "longitude": 100.5014,
+      "timeZone": null,
+      "unit": "Fahrenheit",
+      "language": "English",
+      "metrics": [
+        "Temperature",
+        "Humidity",
+        "HighLow",
+        "UpdatedAt"
+      ]
+    }
+  ]
+}

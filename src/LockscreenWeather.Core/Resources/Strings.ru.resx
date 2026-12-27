@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Card.FeelsLike" xml:space="preserve"><value>Ощущается {0}</value></data>
+  <data name="Card.HighLow" xml:space="preserve"><value>Макс {0} · Мин {1}</value></data>
+  <data name="Card.Humidity" xml:space="preserve"><value>Влажность {0} %</value></data>
+  <data name="Card.Wind" xml:space="preserve"><value>Ветер {0} {1}</value></data>
+  <data name="Card.Compass" xml:space="preserve"><value>С|СВ|В|ЮВ|Ю|ЮЗ|З|СЗ</value></data>
+  <data name="Card.Pressure" xml:space="preserve"><value>Давление {0}</value></data>
+  <data name="Card.Uv" xml:space="preserve"><value>УФ {0}</value></data>
+  <data name="Card.Rain" xml:space="preserve"><value>Осадки {0} %</value></data>
+  <data name="Card.Sun" xml:space="preserve"><value>Восх. {0} · Зак. {1}</value></data>
+  <data name="Card.Updated" xml:space="preserve"><value>Обновлено {0}</value></data>
+  <data name="Card.Stale" xml:space="preserve"><value>Устарело · {0}</value></data>
+  <data name="Card.Offline" xml:space="preserve"><value>Нет сети · {0}</value></data>
+  <data name="Card.DataError" xml:space="preserve"><value>Ошибка данных · {0}</value></data>
+  <data name="Card.AppError" xml:space="preserve"><value>Ошибка прил. · {0}</value></data>
+  <data name="Card.NoData" xml:space="preserve"><value>Данных пока нет — откройте приложение для настройки</value></data>
+  <data name="Card.NoPlace" xml:space="preserve"><value>Для этого виджета нет места — добавьте его в приложении</value></data>
+  <data name="Unit.C" xml:space="preserve"><value>°C</value></data>
+  <data name="Unit.F" xml:space="preserve"><value>°F</value></data>
+  <data name="Unit.KilometersPerHour" xml:space="preserve"><value>км/ч</value></data>
+  <data name="Unit.MetersPerSecond" xml:space="preserve"><value>м/с</value></data>
+  <data name="Unit.MilesPerHour" xml:space="preserve"><value>миль/ч</value></data>
+  <data name="Unit.Hectopascal" xml:space="preserve"><value>гПа</value></data>
+  <data name="Unit.InchOfMercury" xml:space="preserve"><value>д. рт. ст.</value></data>
+  <data name="Unit.MillimeterOfMercury" xml:space="preserve"><value>мм рт. ст.</value></data>
+  <data name="Unit.Kilometers" xml:space="preserve"><value>км</value></data>
+  <data name="Unit.Miles" xml:space="preserve"><value>миль</value></data>
+  <data name="Unit.Meters" xml:space="preserve"><value>м</value></data>
+  <data name="Unit.Percent" xml:space="preserve"><value>{0} %</value></data>
+  <data name="Code.0" xml:space="preserve"><value>Ясно</value></data>
+  <data name="Code.1" xml:space="preserve"><value>Преим. ясно</value></data>
+  <data name="Code.2" xml:space="preserve"><value>Перем. облачность</value></data>
+  <data name="Code.3" xml:space="preserve"><value>Пасмурно</value></data>
+  <data name="Code.4" xml:space="preserve"><value>Дым</value></data>
+  <data name="Code.5" xml:space="preserve"><value>Мгла</value></data>
+  <data name="Code.6" xml:space="preserve"><value>Пыль</value></data>
+  <data name="Code.7" xml:space="preserve"><value>Пыльный позёмок</value></data>
+  <data name="Code.10" xml:space="preserve"><value>Дымка</value></data>
+  <data name="Code.18" xml:space="preserve"><value>Шквалы</value></data>
+  <data name="Code.19" xml:space="preserve"><value>Торнадо</value></data>
+  <data name="Code.38" xml:space="preserve"><value>Метель</value></data>
+  <data name="Code.45" xml:space="preserve"><value>Туман</value></data>
+  <data name="Code.48" xml:space="preserve"><value>Туман с изморозью</value></data>
+  <data name="Code.51" xml:space="preserve"><value>Слабая морось</value></data>
+  <data name="Code.53" xml:space="preserve"><value>Морось</value></data>
+  <data name="Code.55" xml:space="preserve"><value>Сильная морось</value></data>
+  <data name="Code.56" xml:space="preserve"><value>Слабая ледяная морось</value></data>
+  <data name="Code.57" xml:space="preserve"><value>Сильная ледяная морось</value></data>
+  <data name="Code.61" xml:space="preserve"><value>Небольшой дождь</value></data>
+  <data name="Code.63" xml:space="preserve"><value>Дождь</value></data>
+  <data name="Code.65" xml:space="preserve"><value>Сильный дождь</value></data>
+  <data name="Code.66" xml:space="preserve"><value>Слабый ледяной дождь</value></data>
+  <data name="Code.67" xml:space="preserve"><value>Сильный ледяной дождь</value></data>
+  <data name="Code.68" xml:space="preserve"><value>Слабый мокрый снег</value></data>
+  <data name="Code.69" xml:space="preserve"><value>Мокрый снег</value></data>
+  <data name="Code.71" xml:space="preserve"><value>Небольшой снег</value></data>
+  <data name="Code.73" xml:space="preserve"><value>Снег</value></data>
+  <data name="Code.75" xml:space="preserve"><value>Сильный снег</value></data>
+  <data name="Code.77" xml:space="preserve"><value>Снежные зёрна</value></data>
+  <data name="Code.79" xml:space="preserve"><value>Ледяная крупа</value></data>
+  <data name="Code.80" xml:space="preserve"><value>Небольшой ливень</value></data>
+  <data name="Code.81" xml:space="preserve"><value>Ливень</value></data>
+  <data name="Code.82" xml:space="preserve"><value>Сильный ливень</value></data>
+  <data name="Code.85" xml:space="preserve"><value>Слабый снегопад</value></data>
+  <data name="Code.86" xml:space="preserve"><value>Сильный снегопад</value></data>
+  <data name="Code.95" xml:space="preserve"><value>Гроза</value></data>
+  <data name="Code.96" xml:space="preserve"><value>Гроза, мелкий град</value></data>
+  <data name="Code.97" xml:space="preserve"><value>Сильная гроза</value></data>
+  <data name="Code.99" xml:space="preserve"><value>Гроза, крупный град</value></data>
+  <data name="Code.Unknown" xml:space="preserve"><value>Неизвестно</value></data>
+  <data name="Screen.High" xml:space="preserve"><value>Макс {0}</value></data>
+  <data name="Screen.Low" xml:space="preserve"><value>Мин {0}</value></data>
+  <data name="Screen.Stale" xml:space="preserve"><value>Устаревшие данные · {0}</value></data>
+  <data name="Screen.NoData" xml:space="preserve"><value>Данных пока нет</value></data>
+  <data name="Screen.NoDataOffline" xml:space="preserve"><value>Данных пока нет · нет сети</value></data>
+  <data name="Screen.NoDataDataError" xml:space="preserve"><value>Данных пока нет · ошибка данных</value></data>
+  <data name="Screen.NoDataAppError" xml:space="preserve"><value>Данных пока нет · ошибка приложения</value></data>
+  <data name="Screen.Zone" xml:space="preserve"><value>время: {0}</value></data>
+  <data name="Screen.Humidity" xml:space="preserve"><value>Влажность</value></data>
+  <data name="Screen.Wind" xml:space="preserve"><value>Ветер</value></data>
+  <data name="Screen.Gust" xml:space="preserve"><value>{0} (порывы {1})</value></data>
+  <data name="Screen.Pressure" xml:space="preserve"><value>Давление</value></data>
+  <data name="Screen.Uv" xml:space="preserve"><value>УФ-индекс</value></data>
+  <data name="Screen.UvMax" xml:space="preserve"><value>макс. {0}</value></data>
+  <data name="Screen.DewPoint" xml:space="preserve"><value>Точка росы</value></data>
+  <data name="Screen.Visibility" xml:space="preserve"><value>Видимость</value></data>
+  <data name="Screen.RainToday" xml:space="preserve"><value>Осадки сегодня</value></data>
+  <data name="Screen.Now" xml:space="preserve"><value>Сейчас</value></data>
+  <data name="Screen.Today" xml:space="preserve"><value>Сегодня</value></data>
+  <data name="Screen.WeekDays" xml:space="preserve"><value>Вс|Пн|Вт|Ср|Чт|Пт|Сб</value></data>
+  <data name="Screen.DayPattern" xml:space="preserve"><value>dd.MM</value></data>
+  <data name="Screen.DayLabel" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Screen.DayLength" xml:space="preserve"><value>{0} ч {1} мин</value></data>
+  <data name="Screen.SunLine" xml:space="preserve"><value>Восход {0} · Закат {1} · Долгота дня {2}</value></data>
+  <data name="Screen.Hours" xml:space="preserve"><value>По часам — ближайшие {0} ч</value></data>
+  <data name="Screen.Days" xml:space="preserve"><value>Ближайшие дни: {0}</value></data>
+  <data name="Screen.Loading" xml:space="preserve"><value>Загрузка…</value></data>
+  <data name="Screen.Locked" xml:space="preserve"><value>Только что обновлено — интервал для одного места не менее {0} с.</value></data>
+  <data name="Weather.Title" xml:space="preserve"><value>Погода</value></data>
+  <data name="Weather.Empty" xml:space="preserve"><value>Мест пока нет — добавьте их в разделе «Настройка виджетов».</value></data>
+  <data name="Weather.OpenEdit" xml:space="preserve"><value>Открыть настройку виджетов</value></data>
+  <data name="Weather.OpenSettings" xml:space="preserve"><value>Открыть параметры</value></data>
+  <data name="Weather.Refresh" xml:space="preserve"><value>Обновить</value></data>
+  <data name="Weather.Retry" xml:space="preserve"><value>Повторить</value></data>
+  <data name="Weather.Details" xml:space="preserve"><value>Показатели</value></data>
+  <data name="Weather.Sun" xml:space="preserve"><value>Солнце</value></data>
+  <data name="Error.MissingKey" xml:space="preserve"><value>Введите ключ для {0} в параметрах.</value></data>
+  <data name="Error.BadKey" xml:space="preserve"><value>Ключ {0} недействителен или ещё не активирован (HTTP {1}).</value></data>
+  <data name="Error.Quota" xml:space="preserve"><value>Лимит {0} исчерпан (HTTP {1}).</value></data>
+  <data name="Error.Rejected" xml:space="preserve"><value>{0} отклонил запрос (HTTP {1}).</value></data>
+  <data name="Error.Cap" xml:space="preserve"><value>Достигнут предел {0} запросов в день: приложение ввело его, чтобы OpenWeather не начислил плату.</value></data>
+  <data name="Error.BadData" xml:space="preserve"><value>Сервер вернул нечитаемые данные.</value></data>
+  <data name="Error.NoConnection" xml:space="preserve"><value>Не удалось подключиться к серверу.</value></data>
+  <data name="Config.Unreadable" xml:space="preserve"><value>Не удалось прочитать конфигурацию: {0}</value></data>
+  <data name="Config.Empty" xml:space="preserve"><value>Конфигурация пуста.</value></data>
+  <data name="Config.Schema" xml:space="preserve"><value>Версия конфигурации {0} не поддерживается (не выше {1}).</value></data>
+  <data name="Config.NoPlace" xml:space="preserve"><value>Нужно хотя бы одно место.</value></data>
+  <data name="Config.TooMany" xml:space="preserve"><value>Мест: {1}, допускается не более {0}.</value></data>
+  <data name="Config.Interval" xml:space="preserve"><value>Интервал обновления должен быть 30–60 минут, указано {0}.</value></data>
+  <data name="Config.Provider" xml:space="preserve"><value>Источник погоды «{0}» не поддерживается.</value></data>
+  <data name="Config.Language" xml:space="preserve"><value>Язык «{0}» не поддерживается.</value></data>
+  <data name="Config.MissingId" xml:space="preserve"><value>У места нет идентификатора.</value></data>
+  <data name="Config.DuplicateId" xml:space="preserve"><value>Идентификатор места «{0}» повторяется.</value></data>
+  <data name="Config.BadName" xml:space="preserve"><value>Название «{0}» должно содержать 1–{1} символов.</value></data>
+  <data name="Config.BadLatitude" xml:space="preserve"><value>Неверная широта у «{0}».</value></data>
+  <data name="Config.BadLongitude" xml:space="preserve"><value>Неверная долгота у «{0}».</value></data>
+  <data name="CodeShort.2" xml:space="preserve"><value>Перем. облачность</value></data>
+  <data name="CodeShort.7" xml:space="preserve"><value>Пыльный позёмок</value></data>
+  <data name="CodeShort.48" xml:space="preserve"><value>Туман с изморозью</value></data>
+  <data name="CodeShort.56" xml:space="preserve"><value>Слаб. лед. морось</value></data>
+  <data name="CodeShort.57" xml:space="preserve"><value>Сильн. лед. морось</value></data>
+  <data name="CodeShort.66" xml:space="preserve"><value>Слаб. лед. дождь</value></data>
+  <data name="CodeShort.67" xml:space="preserve"><value>Сильн. лед. дождь</value></data>
+  <data name="CodeShort.68" xml:space="preserve"><value>Слаб. мокрый снег</value></data>
+  <data name="CodeShort.80" xml:space="preserve"><value>Небольшой ливень</value></data>
+  <data name="CodeShort.81" xml:space="preserve"><value>Ливень</value></data>
+  <data name="CodeShort.82" xml:space="preserve"><value>Сильный ливень</value></data>
+  <data name="CodeShort.85" xml:space="preserve"><value>Слабый снегопад</value></data>
+  <data name="CodeShort.86" xml:space="preserve"><value>Сильный снегопад</value></data>
+  <data name="CodeShort.96" xml:space="preserve"><value>Гроза, мелкий град</value></data>
+  <data name="CodeShort.99" xml:space="preserve"><value>Гроза, крупн. град</value></data>
+  <data name="Edit.Title" xml:space="preserve"><value>Настройка виджетов</value></data>
+  <data name="Edit.RefreshStatus" xml:space="preserve"><value>Обновить состояние</value></data>
+  <data name="Edit.Save" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="Edit.OpenLock" xml:space="preserve"><value>Открыть параметры экрана блокировки</value></data>
+  <data name="Edit.OpenLockFailed" xml:space="preserve"><value>Не удалось открыть параметры. Откройте вручную: Параметры → Персонализация → Экран блокировки.</value></data>
+  <data name="Edit.PinNote" xml:space="preserve"><value>Закрепляйте и открепляйте виджеты в Параметры → Экран блокировки; приложение этого не может.</value></data>
+  <data name="Edit.Step1" xml:space="preserve"><value>① Места</value></data>
+  <data name="Edit.Step2" xml:space="preserve"><value>② Данные</value></data>
+  <data name="Edit.Step3" xml:space="preserve"><value>③ Вид</value></data>
+  <data name="Edit.StepFor" xml:space="preserve"><value>{0} — «{1}»</value></data>
+  <data name="Edit.AddFirst" xml:space="preserve"><value>Добавьте место на шаге 1.</value></data>
+  <data name="Edit.ConfigBroken" xml:space="preserve"><value>Файл config.json повреждён и не загружен: {0} При сохранении он будет перезаписан.</value></data>
+  <data name="Edit.NameEmpty" xml:space="preserve"><value>Название не может быть пустым.</value></data>
+  <data name="Edit.Saved" xml:space="preserve"><value>Сохранено в {0}. Активные виджеты обновятся сами; иначе карточка изменится при следующем показе (например, при блокировке ПК).</value></data>
+  <data name="Edit.SaveFailed" xml:space="preserve"><value>Не удалось сохранить: {0}</value></data>
+  <data name="Edit.Unsaved" xml:space="preserve"><value>Есть несохранённые изменения.</value></data>
+  <data name="Edit.Summary" xml:space="preserve"><value>Места: {0}/{1} · {2} · Виджеты: ~{3} запросов/день (оценка) · Приложение сегодня: {4}</value></data>
+  <data name="Edit.Pinned" xml:space="preserve"><value>Закреплено виджетов: {0}</value></data>
+  <data name="Edit.PinnedUnknown" xml:space="preserve"><value>Закреплено виджетов: неизвестно</value></data>
+  <data name="Edit.QuotaKeyed" xml:space="preserve"><value>Источник {0}: запросов виджета на обновление одного места — {1} (лимит: {2}).</value></data>
+  <data name="Edit.QuotaOpen" xml:space="preserve"><value>Open-Meteo: безопасный уровень — {0} запросов/день для виджетов и {1} для приложения; лимит сервиса — {2}/день. Это лишь предупреждение, ничего не блокируется.</value></data>
+  <data name="Edit.QuotaOver" xml:space="preserve"><value>Уровень превышен: выберите 60 минут в параметрах.</value></data>
+  <data name="Edit.Slots" xml:space="preserve"><value>Виджеты по порядку:</value></data>
+  <data name="Edit.Slot" xml:space="preserve"><value>№ {0} · {1} · {2}</value></data>
+  <data name="Edit.SlotUsed" xml:space="preserve"><value>виджет назначен</value></data>
+  <data name="Edit.SlotFree" xml:space="preserve"><value>не закреплён</value></data>
+  <data name="Edit.SlotExtra" xml:space="preserve"><value>(виджет без места показывает карточку-подсказку)</value></data>
+  <data name="Edit.AddPlace" xml:space="preserve"><value>Добавить место</value></data>
+  <data name="Edit.SearchHint" xml:space="preserve"><value>Город (например, Париж, Токио)</value></data>
+  <data name="Edit.Search" xml:space="preserve"><value>Найти</value></data>
+  <data name="Edit.Add" xml:space="preserve"><value>Добавить</value></data>
+  <data name="Edit.Up" xml:space="preserve"><value>▲ Вверх</value></data>
+  <data name="Edit.Down" xml:space="preserve"><value>▼ Вниз</value></data>
+  <data name="Edit.Remove" xml:space="preserve"><value>Удалить</value></data>
+  <data name="Edit.ListNote" xml:space="preserve"><value>Список (не более {0}). Порядок определяет, какой виджет показывает какое место: место 1 — в первом закреплённом виджете, место 2 — во втором… Порядок на экране блокировки задаётся в параметрах Windows.</value></data>
+  <data name="Edit.Selected" xml:space="preserve"><value>Выбранное место: № {0} · {1}</value></data>
+  <data name="Edit.Name" xml:space="preserve"><value>Название (не более {0} символов)</value></data>
+  <data name="Edit.CardLanguage" xml:space="preserve"><value>Язык карточки</value></data>
+  <data name="Edit.FollowApp" xml:space="preserve"><value>Как в приложении ({0})</value></data>
+  <data name="Edit.MinChars" xml:space="preserve"><value>Введите не менее 2 символов.</value></data>
+  <data name="Edit.Searching" xml:space="preserve"><value>Поиск…</value></data>
+  <data name="Edit.NotFound" xml:space="preserve"><value>Ничего не найдено.</value></data>
+  <data name="Edit.Found" xml:space="preserve"><value>Результатов: {0}. Выберите один и нажмите «Добавить».</value></data>
+  <data name="Edit.SearchFailed" xml:space="preserve"><value>Ошибка поиска: {0}</value></data>
+  <data name="Edit.Added" xml:space="preserve"><value>Добавлено: {0}. Нажмите «Сохранить», чтобы применить.</value></data>
+  <data name="Edit.Condition" xml:space="preserve"><value>Описание погоды словами (значок есть всегда)</value></data>
+  <data name="Edit.DetailNote" xml:space="preserve"><value>Дополнительные данные по приоритету. На малой карточке помещаются только первые {0}; остальные отмечены ниже и не показываются. Температура и время обновления есть всегда.</value></data>
+  <data name="Edit.Shown" xml:space="preserve"><value>✓ на карточке (№ {0})</value></data>
+  <data name="Edit.NoRoom" xml:space="preserve"><value>⚠ Не помещается на малой карточке, не будет показано</value></data>
+  <data name="Metric.HighLow" xml:space="preserve"><value>Макс./мин. за день</value></data>
+  <data name="Metric.PrecipitationChance" xml:space="preserve"><value>Вероятность осадков (день)</value></data>
+  <data name="Metric.FeelsLike" xml:space="preserve"><value>Ощущаемая температура</value></data>
+  <data name="Metric.Humidity" xml:space="preserve"><value>Влажность</value></data>
+  <data name="Metric.Wind" xml:space="preserve"><value>Ветер (скорость и направление)</value></data>
+  <data name="Metric.Pressure" xml:space="preserve"><value>Давление</value></data>
+  <data name="Metric.UvIndex" xml:space="preserve"><value>УФ-индекс</value></data>
+  <data name="Metric.SunriseSunset" xml:space="preserve"><value>Восход/закат</value></data>
+  <data name="Look.Color" xml:space="preserve"><value>Цвет температуры и описания</value></data>
+  <data name="Look.Default" xml:space="preserve"><value>Обычный</value></data>
+  <data name="Look.Accent" xml:space="preserve"><value>Акцент</value></data>
+  <data name="Look.Good" xml:space="preserve"><value>Зелёный</value></data>
+  <data name="Look.Warning" xml:space="preserve"><value>Янтарный</value></data>
+  <data name="Look.Attention" xml:space="preserve"><value>Красный</value></data>
+  <data name="Look.Size" xml:space="preserve"><value>Размер текста (температура и правый столбец)</value></data>
+  <data name="Look.Small" xml:space="preserve"><value>Мелкий</value></data>
+  <data name="Look.Bold" xml:space="preserve"><value>Полужирный (температура и описание)</value></data>
+  <data name="Look.On" xml:space="preserve"><value>Вкл.</value></data>
+  <data name="Look.Off" xml:space="preserve"><value>Выкл.</value></data>
+  <data name="Look.FontNote" xml:space="preserve"><value>ℹ Шрифт на экране блокировки изменить нельзя (Windows его игнорирует).</value></data>
+  <data name="Look.AlertNote" xml:space="preserve"><value>ℹ Строка «Устарело / Нет сети / Ошибка данных» сохраняет свой цвет предупреждения.</value></data>
+  <data name="Look.ApplyAll" xml:space="preserve"><value>Применить ко всем местам</value></data>
+  <data name="Preview.Title" xml:space="preserve"><value>Предпросмотр карточки</value></data>
+  <data name="Preview.Note" xml:space="preserve"><value>Имитация — настоящий результат на экране блокировки</value></data>
+  <data name="Preview.Empty" xml:space="preserve"><value>Мест пока нет.</value></data>
+  <data name="Preview.Place" xml:space="preserve"><value>Место: {0} (№ {1})</value></data>
+  <data name="Preview.Sample" xml:space="preserve"><value>Пример данных (у виджета ещё нет данных для этого места)</value></data>
+  <data name="Preview.Source" xml:space="preserve"><value>Данные: кэш виджета, {0} (время ПК)</value></data>
+  <data name="Preview.Failed" xml:space="preserve"><value>Не удалось построить предпросмотр: {0}</value></data>
+  <data name="Preview.Unsupported" xml:space="preserve"><value>[{0}: не поддерживается в предпросмотре]</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>Параметры</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>Язык</value></data>
+  <data name="Settings.LanguageAuto" xml:space="preserve"><value>Как в Windows ({0})</value></data>
+  <data name="Settings.SourceGroup" xml:space="preserve"><value>Источник данных</value></data>
+  <data name="Settings.Source" xml:space="preserve"><value>Источник погоды</value></data>
+  <data name="Settings.KeyRequired" xml:space="preserve"><value>{0} (нужен ключ)</value></data>
+  <data name="Settings.Unverified" xml:space="preserve"><value>Этот источник ещё не проверен с настоящей учётной записью.</value></data>
+  <data name="Settings.KeyedHidden" xml:space="preserve"><value>Источники, требующие собственного ключа, в этой версии отключены.</value></data>
+  <data name="Settings.Key" xml:space="preserve"><value>Ключ API</value></data>
+  <data name="Settings.SaveKey" xml:space="preserve"><value>Сохранить ключ</value></data>
+  <data name="Settings.TestKey" xml:space="preserve"><value>Проверить ключ</value></data>
+  <data name="Settings.DeleteKey" xml:space="preserve"><value>Удалить ключ</value></data>
+  <data name="Settings.KeySaved" xml:space="preserve"><value>Ключ сохранён (зашифрован для вашей учётной записи Windows).</value></data>
+  <data name="Settings.KeyDeleted" xml:space="preserve"><value>Ключ удалён.</value></data>
+  <data name="Settings.KeyBad" xml:space="preserve"><value>Неверный формат ключа (пробелы или недопустимые символы).</value></data>
+  <data name="Settings.KeyTesting" xml:space="preserve"><value>Проверка…</value></data>
+  <data name="Settings.KeyOk" xml:space="preserve"><value>✓ Ключ работает.</value></data>
+  <data name="Settings.KeySaveFailed" xml:space="preserve"><value>Не удалось сохранить ключ: {0}</value></data>
+  <data name="Settings.KeyTestFailed" xml:space="preserve"><value>Ошибка приложения при проверке ключа.</value></data>
+  <data name="Settings.KeyHintSaved" xml:space="preserve"><value>Ключ сохранён. Введите новый для замены.</value></data>
+  <data name="Settings.KeyHintEmpty" xml:space="preserve"><value>Вставьте ключ сюда</value></data>
+  <data name="Settings.KeyLink" xml:space="preserve"><value>Создать / посмотреть ключ API: {0}</value></data>
+  <data name="Settings.Signup" xml:space="preserve"><value>Нет учётной записи? Зарегистрируйтесь</value></data>
+  <data name="Settings.FreeLimit" xml:space="preserve"><value>Бесплатный лимит: {0}</value></data>
+  <data name="Settings.ForecastDays" xml:space="preserve"><value>Дней прогноза: {0}</value></data>
+  <data name="Settings.LookGroup" xml:space="preserve"><value>Оформление</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>Тема приложения</value></data>
+  <data name="Settings.ThemeSystem" xml:space="preserve"><value>Как в Windows</value></data>
+  <data name="Settings.ThemeLight" xml:space="preserve"><value>Светлая</value></data>
+  <data name="Settings.ThemeDark" xml:space="preserve"><value>Тёмная</value></data>
+  <data name="Settings.NewPlaces" xml:space="preserve"><value>Вид карточки для новых мест</value></data>
+  <data name="Settings.UpdateGroup" xml:space="preserve"><value>Обновление</value></data>
+  <data name="Settings.Interval" xml:space="preserve"><value>Интервал обновления виджета</value></data>
+  <data name="Settings.Minutes" xml:space="preserve"><value>{0} мин</value></data>
+  <data name="Settings.Estimate" xml:space="preserve"><value>Оценка для виджетов: ~{0} запросов/день (уровень {1}).</value></data>
+  <data name="Settings.EstimateOver" xml:space="preserve"><value>Уровень этого источника превышен: выберите 60 минут.</value></data>
+  <data name="Settings.Units" xml:space="preserve"><value>Единицы</value></data>
+  <data name="Settings.Temperature" xml:space="preserve"><value>Температура</value></data>
+  <data name="Settings.Wind" xml:space="preserve"><value>Ветер</value></data>
+  <data name="Settings.Pressure" xml:space="preserve"><value>Давление</value></data>
+  <data name="Settings.Distance" xml:space="preserve"><value>Видимость</value></data>
+  <data name="Settings.About" xml:space="preserve"><value>О приложении</value></data>
+  <data name="Settings.Version" xml:space="preserve"><value>Версия {0}</value></data>
+  <data name="Settings.License" xml:space="preserve"><value>Лицензия MIT. Значки погоды: Fluent Emoji от Microsoft (лицензия MIT).</value></data>
+  <data name="Settings.OpenLogs" xml:space="preserve"><value>Открыть папку журналов</value></data>
+  <data name="Settings.Saved" xml:space="preserve"><value>Сохранено в {0}.</value></data>
+  <data name="Settings.NotSaved" xml:space="preserve"><value>Не сохранено: {0}</value></data>
+  <data name="Settings.ConfigBroken" xml:space="preserve"><value>Файл config.json повреждён: {0}</value></data>
+  <data name="Provider.open-meteo.About" xml:space="preserve"><value>Источник по умолчанию, ключ не нужен. Объединяет модели многих национальных метеослужб.</value></data>
+  <data name="Provider.open-meteo.Limits" xml:space="preserve"><value>10 000 запросов/день, некоммерческое использование</value></data>
+  <data name="Provider.weatherapi.About" xml:space="preserve"><value>Прогноз по всему миру. В бесплатном тарифе — только 3 дня.</value></data>
+  <data name="Provider.weatherapi.Limits" xml:space="preserve"><value>100 000 запросов/месяц, карта не нужна</value></data>
+  <data name="Provider.weatherapi.Note" xml:space="preserve"><value>По условиям сервиса нельзя показывать данные старше 60 минут: при долгом отсутствии сети карточка сообщит, что данных нет.</value></data>
+  <data name="Provider.weatherapi.Disclaimer" xml:space="preserve"><value>Данные носят справочный характер, точность не гарантируется</value></data>
+  <data name="Provider.openweather.About" xml:space="preserve"><value>One Call API 4.0, прогноз на 8 дней. Нужен тариф «One Call by Call» в учётной записи OpenWeather.</value></data>
+  <data name="Provider.openweather.Limits" xml:space="preserve"><value>1000 запросов/день, ТРЕБУЮТСЯ платёжные данные</value></data>
+  <data name="Provider.openweather.Note" xml:space="preserve"><value>⚠ Свыше 1000 запросов/день OpenWeather ВЗИМАЕТ ПЛАТУ. В учётной записи OpenWeather снизьте дневной лимит до 1000 (по умолчанию 2000). Приложение останавливается на 900 запросах/день, но не знает о запросах с тем же ключом из других мест. Новый ключ может заработать только через 2 часа.</value></data>
+  <data name="Provider.visual-crossing.About" xml:space="preserve"><value>Прогноз до 15 дней (приложение показывает 10).</value></data>
+  <data name="Provider.visual-crossing.Limits" xml:space="preserve"><value>1000 записей/день</value></data>
+  <data name="Provider.visual-crossing.Note" xml:space="preserve"><value>Почасовой прогноз может расходовать больше записей, чем обновление карточки.</value></data>
+  <data name="Provider.tomorrow-io.About" xml:space="preserve"><value>Прогноз на 5 дней, почасовой — на 120 часов.</value></data>
+  <data name="Provider.tomorrow-io.Limits" xml:space="preserve"><value>500 запросов/день, 25/час, 3/с</value></data>
+  <data name="Provider.tomorrow-io.Note" xml:space="preserve"><value>25 запросов/час — это мало: при 4 местах выберите 60 минут.</value></data>
+  <data name="Provider.pirate-weather.About" xml:space="preserve"><value>Открытые данные NOAA, прогноз на 8 дней.</value></data>
+  <data name="Provider.pirate-weather.Limits" xml:space="preserve"><value>10 000 запросов/месяц</value></data>
+  <data name="Provider.pirate-weather.Note" xml:space="preserve"><value>После регистрации ключ может заработать только через 20 минут.</value></data>
+</root>

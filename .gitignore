@@ -1,0 +1,9 @@
+bin/
+obj/
+*.user
+*.msix
+*.exe
+*.cer
+*.pfx
+*.pvk
+provider-keys.dat

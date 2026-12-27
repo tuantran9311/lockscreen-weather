@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+# Golden fixtures are compared byte for byte.
+src/tests/LockscreenWeather.Core.Tests/Fixtures/*-golden-*.json -text

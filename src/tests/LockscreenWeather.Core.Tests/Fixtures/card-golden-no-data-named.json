@@ -1,0 +1,1 @@
+{"type":"AdaptiveCard","$schema":"http://adaptivecards.io/schemas/adaptive-card.json","version":"1.5","body":[{"type":"TextBlock","text":"Tokyo","size":"Small","wrap":false,"maxLines":1,"weight":"Bolder"},{"type":"TextBlock","text":"Chưa có dữ liệu — mở app để thiết lập","size":"Small","wrap":true,"isSubtle":true,"spacing":"None"}]}

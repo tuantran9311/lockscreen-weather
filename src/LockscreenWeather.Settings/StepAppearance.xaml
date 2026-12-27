@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Buoc 3 NGOAI HINH. Trang MOI -> XAML.
+     Bo num cuoi cung: mau 5 / co Mac dinh-Nho / dam bat-tat. Font: KHONG co num (host bo qua). -->
+<UserControl
+    x:Class="LockscreenWeather.Settings.StepAppearance"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Spacing="10">
+        <TextBlock x:Name="Title" FontSize="20" FontWeight="SemiBold" Margin="0,8,0,0" />
+        <TextBlock x:Name="EmptyNote" Opacity="0.75" />
+        <StackPanel x:Name="Knobs" Spacing="10">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <RadioButtons x:Name="ColorChoice" MaxColumns="5" />
+                <Border x:Name="Swatch" Width="28" Height="28" CornerRadius="4" VerticalAlignment="Bottom" Margin="0,0,0,6"
+                        BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" />
+            </StackPanel>
+            <RadioButtons x:Name="SizeChoice" MaxColumns="2" />
+            <ToggleSwitch x:Name="BoldSwitch" />
+            <TextBlock x:Name="FontNote" Opacity="0.75" TextWrapping="Wrap" />
+            <TextBlock x:Name="AlertNote" Opacity="0.75" TextWrapping="Wrap" />
+            <Button x:Name="ApplyAll" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

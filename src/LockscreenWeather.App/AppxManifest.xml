@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 2 exe trong cung goi (dung chung LocalState): provider widget (App) + app quan ly WinUI 3 (Settings). -->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 com rescap">
+
+  <Identity Name="LockscreenWeather.Desktop" Publisher="CN=Lockscreen Weather" Version="0.9.0.9" ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>Lockscreen Weather</DisplayName>
+    <PublisherDisplayName>Lockscreen Weather contributors</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+    <PackageDependency Name="Microsoft.WindowsAppRuntime.2" MinVersion="2.7.2.0" Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+    <Resource Language="vi-vn" />
+    <Resource Language="fr-fr" />
+    <Resource Language="de-de" />
+    <Resource Language="ru-ru" />
+    <Resource Language="ja-jp" />
+    <Resource Language="ko-kr" />
+    <Resource Language="zh-hans" />
+    <Resource Language="zh-hant" />
+  </Resources>
+
+  <Applications>
+    <Application Id="App" Executable="LockscreenWeather.App.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Lockscreen Weather" Description="Weather on the Windows lock screen"
+        BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png"
+        AppListEntry="none" />
+      <Extensions>
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:ExeServer Executable="LockscreenWeather.App.exe" Arguments="-RegisterProcessAsComServer" DisplayName="Lockscreen Weather Widget Provider">
+              <com:Class Id="FCFF6F21-A0DE-4885-AC76-7AD38341775D" DisplayName="LockscreenWeatherWidgetProvider" />
+            </com:ExeServer>
+          </com:ComServer>
+        </com:Extension>
+        <uap3:Extension Category="windows.appExtension">
+          <uap3:AppExtension Name="com.microsoft.windows.widgets" DisplayName="Lockscreen Weather" Id="LockscreenWeatherProvider" PublicFolder="Public">
+            <uap3:Properties>
+              <WidgetProvider>
+                <ProviderIcons>
+                  <Icon Path="Assets\StoreLogo.png" />
+                </ProviderIcons>
+                <Activation>
+                  <CreateInstance ClassId="FCFF6F21-A0DE-4885-AC76-7AD38341775D" />
+                </Activation>
+                <!-- toi da 4 dia diem = 4 instance cua CUNG definition (AllowMultiple). DisplayName tinh, chung cho moi instance
+                     -> "Weather"; ten dia diem nam trong than the. Trung ten widget Weather cua Microsoft trong catalog Add widget:
+                     chap nhan, phan biet bang icon + ten provider "Lockscreen Weather". Chi size small.
+                     Tieng Anh co dinh: da thu ms-resource: o day tren may that (27/12/2026), host khong dich va widget bien mat khoi danh sach. -->
+                <Definitions>
+                  <Definition Id="LockscreenWeather_Place" DisplayName="Weather" Description="Weather for one place per widget. Choose places in the Lockscreen Weather app."
+                    AllowMultiple="true" IsCustomizable="false">
+                    <Capabilities>
+                      <Capability>
+                        <Size Name="small" />
+                      </Capability>
+                    </Capabilities>
+                    <ThemeResources>
+                      <Icons>
+                        <Icon Path="Assets\StoreLogo.png" />
+                      </Icons>
+                      <Screenshots>
+                        <Screenshot Path="Assets\Screenshot.png" DisplayAltText="Lockscreen Weather" />
+                      </Screenshots>
+                      <DarkMode />
+                      <LightMode />
+                    </ThemeResources>
+                  </Definition>
+                </Definitions>
+              </WidgetProvider>
+            </uap3:Properties>
+          </uap3:AppExtension>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+    <!-- app quan ly dia diem / gan widget (WinUI 3), hien trong Start. -->
+    <Application Id="Settings" Executable="LockscreenWeather.Settings.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Lockscreen Weather" Description="Weather on the Windows lock screen: places, look and settings"
+        BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

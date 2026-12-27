@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Card.FeelsLike" xml:space="preserve"><value>体感 {0}</value></data>
+  <data name="Card.HighLow" xml:space="preserve"><value>最高 {0} · 最低 {1}</value></data>
+  <data name="Card.Humidity" xml:space="preserve"><value>湿度 {0}%</value></data>
+  <data name="Card.Wind" xml:space="preserve"><value>風 {0} {1}</value></data>
+  <data name="Card.Compass" xml:space="preserve"><value>北|北東|東|南東|南|南西|西|北西</value></data>
+  <data name="Card.Pressure" xml:space="preserve"><value>気圧 {0}</value></data>
+  <data name="Card.Uv" xml:space="preserve"><value>UV {0}</value></data>
+  <data name="Card.Rain" xml:space="preserve"><value>降水 {0}%</value></data>
+  <data name="Card.Sun" xml:space="preserve"><value>日の出 {0} · 日の入 {1}</value></data>
+  <data name="Card.Updated" xml:space="preserve"><value>更新 {0}</value></data>
+  <data name="Card.Stale" xml:space="preserve"><value>古いデータ · {0}</value></data>
+  <data name="Card.Offline" xml:space="preserve"><value>オフライン · {0} 時点</value></data>
+  <data name="Card.DataError" xml:space="preserve"><value>データエラー · {0} 時点</value></data>
+  <data name="Card.AppError" xml:space="preserve"><value>アプリエラー · {0} 時点</value></data>
+  <data name="Card.NoData" xml:space="preserve"><value>データがまだありません。アプリを開いて設定してください</value></data>
+  <data name="Card.NoPlace" xml:space="preserve"><value>このウィジェットの地点が未設定です。アプリで追加してください</value></data>
+  <data name="Unit.C" xml:space="preserve"><value>°C</value></data>
+  <data name="Unit.F" xml:space="preserve"><value>°F</value></data>
+  <data name="Unit.KilometersPerHour" xml:space="preserve"><value>km/h</value></data>
+  <data name="Unit.MetersPerSecond" xml:space="preserve"><value>m/s</value></data>
+  <data name="Unit.MilesPerHour" xml:space="preserve"><value>mph</value></data>
+  <data name="Unit.Hectopascal" xml:space="preserve"><value>hPa</value></data>
+  <data name="Unit.InchOfMercury" xml:space="preserve"><value>inHg</value></data>
+  <data name="Unit.MillimeterOfMercury" xml:space="preserve"><value>mmHg</value></data>
+  <data name="Unit.Kilometers" xml:space="preserve"><value>km</value></data>
+  <data name="Unit.Miles" xml:space="preserve"><value>mi</value></data>
+  <data name="Unit.Meters" xml:space="preserve"><value>m</value></data>
+  <data name="Unit.Percent" xml:space="preserve"><value>{0}%</value></data>
+  <data name="Code.0" xml:space="preserve"><value>快晴</value></data>
+  <data name="Code.1" xml:space="preserve"><value>晴れ</value></data>
+  <data name="Code.2" xml:space="preserve"><value>晴れ時々くもり</value></data>
+  <data name="Code.3" xml:space="preserve"><value>くもり</value></data>
+  <data name="Code.4" xml:space="preserve"><value>煙</value></data>
+  <data name="Code.5" xml:space="preserve"><value>煙霧</value></data>
+  <data name="Code.6" xml:space="preserve"><value>ちり</value></data>
+  <data name="Code.7" xml:space="preserve"><value>砂ぼこり</value></data>
+  <data name="Code.10" xml:space="preserve"><value>もや</value></data>
+  <data name="Code.18" xml:space="preserve"><value>突風</value></data>
+  <data name="Code.19" xml:space="preserve"><value>竜巻</value></data>
+  <data name="Code.38" xml:space="preserve"><value>地吹雪</value></data>
+  <data name="Code.45" xml:space="preserve"><value>霧</value></data>
+  <data name="Code.48" xml:space="preserve"><value>着氷性の霧</value></data>
+  <data name="Code.51" xml:space="preserve"><value>弱い霧雨</value></data>
+  <data name="Code.53" xml:space="preserve"><value>霧雨</value></data>
+  <data name="Code.55" xml:space="preserve"><value>強い霧雨</value></data>
+  <data name="Code.56" xml:space="preserve"><value>弱い着氷性の霧雨</value></data>
+  <data name="Code.57" xml:space="preserve"><value>強い着氷性の霧雨</value></data>
+  <data name="Code.61" xml:space="preserve"><value>弱い雨</value></data>
+  <data name="Code.63" xml:space="preserve"><value>雨</value></data>
+  <data name="Code.65" xml:space="preserve"><value>強い雨</value></data>
+  <data name="Code.66" xml:space="preserve"><value>弱い着氷性の雨</value></data>
+  <data name="Code.67" xml:space="preserve"><value>強い着氷性の雨</value></data>
+  <data name="Code.68" xml:space="preserve"><value>弱いみぞれ</value></data>
+  <data name="Code.69" xml:space="preserve"><value>みぞれ</value></data>
+  <data name="Code.71" xml:space="preserve"><value>弱い雪</value></data>
+  <data name="Code.73" xml:space="preserve"><value>雪</value></data>
+  <data name="Code.75" xml:space="preserve"><value>強い雪</value></data>
+  <data name="Code.77" xml:space="preserve"><value>霧雪</value></data>
+  <data name="Code.79" xml:space="preserve"><value>凍雨</value></data>
+  <data name="Code.80" xml:space="preserve"><value>弱いにわか雨</value></data>
+  <data name="Code.81" xml:space="preserve"><value>にわか雨</value></data>
+  <data name="Code.82" xml:space="preserve"><value>激しいにわか雨</value></data>
+  <data name="Code.85" xml:space="preserve"><value>弱いにわか雪</value></data>
+  <data name="Code.86" xml:space="preserve"><value>強いにわか雪</value></data>
+  <data name="Code.95" xml:space="preserve"><value>雷雨</value></data>
+  <data name="Code.96" xml:space="preserve"><value>雷雨、弱いひょう</value></data>
+  <data name="Code.97" xml:space="preserve"><value>激しい雷雨</value></data>
+  <data name="Code.99" xml:space="preserve"><value>雷雨、強いひょう</value></data>
+  <data name="Code.Unknown" xml:space="preserve"><value>不明</value></data>
+  <data name="Screen.High" xml:space="preserve"><value>最高 {0}</value></data>
+  <data name="Screen.Low" xml:space="preserve"><value>最低 {0}</value></data>
+  <data name="Screen.Stale" xml:space="preserve"><value>古いデータ · {0}</value></data>
+  <data name="Screen.NoData" xml:space="preserve"><value>データがまだありません</value></data>
+  <data name="Screen.NoDataOffline" xml:space="preserve"><value>データがまだありません · オフライン</value></data>
+  <data name="Screen.NoDataDataError" xml:space="preserve"><value>データがまだありません · データエラー</value></data>
+  <data name="Screen.NoDataAppError" xml:space="preserve"><value>データがまだありません · アプリエラー</value></data>
+  <data name="Screen.Zone" xml:space="preserve"><value>{0} の時刻</value></data>
+  <data name="Screen.Humidity" xml:space="preserve"><value>湿度</value></data>
+  <data name="Screen.Wind" xml:space="preserve"><value>風</value></data>
+  <data name="Screen.Gust" xml:space="preserve"><value>{0}（突風 {1}）</value></data>
+  <data name="Screen.Pressure" xml:space="preserve"><value>気圧</value></data>
+  <data name="Screen.Uv" xml:space="preserve"><value>UV</value></data>
+  <data name="Screen.UvMax" xml:space="preserve"><value>最大 {0}</value></data>
+  <data name="Screen.DewPoint" xml:space="preserve"><value>露点</value></data>
+  <data name="Screen.Visibility" xml:space="preserve"><value>視程</value></data>
+  <data name="Screen.RainToday" xml:space="preserve"><value>今日の降水確率</value></data>
+  <data name="Screen.Now" xml:space="preserve"><value>現在</value></data>
+  <data name="Screen.Today" xml:space="preserve"><value>今日</value></data>
+  <data name="Screen.WeekDays" xml:space="preserve"><value>日|月|火|水|木|金|土</value></data>
+  <data name="Screen.DayPattern" xml:space="preserve"><value>M/d</value></data>
+  <data name="Screen.DayLabel" xml:space="preserve"><value>{1} ({0})</value></data>
+  <data name="Screen.DayLength" xml:space="preserve"><value>{0}時間{1}分</value></data>
+  <data name="Screen.SunLine" xml:space="preserve"><value>日の出 {0} · 日の入 {1} · 昼の長さ {2}</value></data>
+  <data name="Screen.Hours" xml:space="preserve"><value>1時間ごと — 今後{0}時間</value></data>
+  <data name="Screen.Days" xml:space="preserve"><value>今後{0}日間</value></data>
+  <data name="Screen.Loading" xml:space="preserve"><value>読み込み中…</value></data>
+  <data name="Screen.Locked" xml:space="preserve"><value>更新したばかりです。同じ地点は{0}秒以上あけてください。</value></data>
+  <data name="Weather.Title" xml:space="preserve"><value>天気</value></data>
+  <data name="Weather.Empty" xml:space="preserve"><value>地点がまだありません。「ウィジェットの編集」で追加してください。</value></data>
+  <data name="Weather.OpenEdit" xml:space="preserve"><value>ウィジェットの編集を開く</value></data>
+  <data name="Weather.OpenSettings" xml:space="preserve"><value>設定を開く</value></data>
+  <data name="Weather.Refresh" xml:space="preserve"><value>更新</value></data>
+  <data name="Weather.Retry" xml:space="preserve"><value>再試行</value></data>
+  <data name="Weather.Details" xml:space="preserve"><value>詳細</value></data>
+  <data name="Weather.Sun" xml:space="preserve"><value>太陽</value></data>
+  <data name="Error.MissingKey" xml:space="preserve"><value>設定で {0} のキーを入力してください。</value></data>
+  <data name="Error.BadKey" xml:space="preserve"><value>{0} のキーが無効か、まだ有効化されていません (HTTP {1})。</value></data>
+  <data name="Error.Quota" xml:space="preserve"><value>{0} の利用上限に達しました (HTTP {1})。</value></data>
+  <data name="Error.Rejected" xml:space="preserve"><value>{0} がリクエストを拒否しました (HTTP {1})。</value></data>
+  <data name="Error.Cap" xml:space="preserve"><value>OpenWeather の課金を避けるためアプリが設けた上限（1日{0}回）に達しました。</value></data>
+  <data name="Error.BadData" xml:space="preserve"><value>サーバーから読み取れないデータが返されました。</value></data>
+  <data name="Error.NoConnection" xml:space="preserve"><value>サーバーに接続できませんでした。</value></data>
+  <data name="Config.Unreadable" xml:space="preserve"><value>設定ファイルを読み取れません: {0}</value></data>
+  <data name="Config.Empty" xml:space="preserve"><value>設定ファイルが空です。</value></data>
+  <data name="Config.Schema" xml:space="preserve"><value>設定ファイルのバージョン {0} には対応していません（{1} まで対応）。</value></data>
+  <data name="Config.NoPlace" xml:space="preserve"><value>地点が1つ以上必要です。</value></data>
+  <data name="Config.TooMany" xml:space="preserve"><value>地点は最大{0}件ですが、{1}件あります。</value></data>
+  <data name="Config.Interval" xml:space="preserve"><value>更新間隔は30～60分で指定してください（現在 {0}）。</value></data>
+  <data name="Config.Provider" xml:space="preserve"><value>天気データ提供元「{0}」には対応していません。</value></data>
+  <data name="Config.Language" xml:space="preserve"><value>言語「{0}」には対応していません。</value></data>
+  <data name="Config.MissingId" xml:space="preserve"><value>ID のない地点があります。</value></data>
+  <data name="Config.DuplicateId" xml:space="preserve"><value>地点 ID「{0}」が重複しています。</value></data>
+  <data name="Config.BadName" xml:space="preserve"><value>「{0}」の表示名は1～{1}文字にしてください。</value></data>
+  <data name="Config.BadLatitude" xml:space="preserve"><value>「{0}」の緯度が正しくありません。</value></data>
+  <data name="Config.BadLongitude" xml:space="preserve"><value>「{0}」の経度が正しくありません。</value></data>
+  <data name="CodeShort.2" xml:space="preserve"><value>晴れ時々くもり</value></data>
+  <data name="CodeShort.7" xml:space="preserve"><value>砂ぼこり</value></data>
+  <data name="CodeShort.48" xml:space="preserve"><value>着氷性の霧</value></data>
+  <data name="CodeShort.56" xml:space="preserve"><value>弱い着氷性の霧雨</value></data>
+  <data name="CodeShort.57" xml:space="preserve"><value>強い着氷性の霧雨</value></data>
+  <data name="CodeShort.66" xml:space="preserve"><value>弱い着氷性の雨</value></data>
+  <data name="CodeShort.67" xml:space="preserve"><value>強い着氷性の雨</value></data>
+  <data name="CodeShort.68" xml:space="preserve"><value>弱いみぞれ</value></data>
+  <data name="CodeShort.80" xml:space="preserve"><value>弱いにわか雨</value></data>
+  <data name="CodeShort.81" xml:space="preserve"><value>にわか雨</value></data>
+  <data name="CodeShort.82" xml:space="preserve"><value>激しいにわか雨</value></data>
+  <data name="CodeShort.85" xml:space="preserve"><value>弱いにわか雪</value></data>
+  <data name="CodeShort.86" xml:space="preserve"><value>強いにわか雪</value></data>
+  <data name="CodeShort.96" xml:space="preserve"><value>雷雨、弱いひょう</value></data>
+  <data name="CodeShort.99" xml:space="preserve"><value>雷雨、強いひょう</value></data>
+  <data name="Edit.Title" xml:space="preserve"><value>ウィジェットの編集</value></data>
+  <data name="Edit.RefreshStatus" xml:space="preserve"><value>状態を更新</value></data>
+  <data name="Edit.Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Edit.OpenLock" xml:space="preserve"><value>ロック画面の設定を開く</value></data>
+  <data name="Edit.OpenLockFailed" xml:space="preserve"><value>設定を開けませんでした。手動で開いてください: 設定 → 個人用設定 → ロック画面</value></data>
+  <data name="Edit.PinNote" xml:space="preserve"><value>ウィジェットの追加と削除は、設定 → ロック画面で行います。アプリからはできません。</value></data>
+  <data name="Edit.Step1" xml:space="preserve"><value>① 地点</value></data>
+  <data name="Edit.Step2" xml:space="preserve"><value>② 表示項目</value></data>
+  <data name="Edit.Step3" xml:space="preserve"><value>③ 外観</value></data>
+  <data name="Edit.StepFor" xml:space="preserve"><value>{0} —「{1}」</value></data>
+  <data name="Edit.AddFirst" xml:space="preserve"><value>手順 1 で地点を追加してください。</value></data>
+  <data name="Edit.ConfigBroken" xml:space="preserve"><value>config.json が壊れているため読み込めませんでした: {0} 保存すると上書きされます。</value></data>
+  <data name="Edit.NameEmpty" xml:space="preserve"><value>表示名を入力してください。</value></data>
+  <data name="Edit.Saved" xml:space="preserve"><value>{0} に保存しました。動作中のウィジェットは自動で更新されます。それ以外は次に表示されるとき（PC のロック時など）に変わります。</value></data>
+  <data name="Edit.SaveFailed" xml:space="preserve"><value>保存できませんでした: {0}</value></data>
+  <data name="Edit.Unsaved" xml:space="preserve"><value>保存していない変更があります。</value></data>
+  <data name="Edit.Summary" xml:space="preserve"><value>地点 {0}/{1} · {2} · ウィジェット 約{3}回/日（推定） · アプリ 今日 {4}回</value></data>
+  <data name="Edit.Pinned" xml:space="preserve"><value>追加済みウィジェット {0}</value></data>
+  <data name="Edit.PinnedUnknown" xml:space="preserve"><value>追加済みウィジェット数は不明</value></data>
+  <data name="Edit.QuotaKeyed" xml:space="preserve"><value>提供元 {0}: 1地点の更新に {1} 回使用します（上限: {2}）。</value></data>
+  <data name="Edit.QuotaOpen" xml:space="preserve"><value>Open-Meteo: 目安はウィジェット {0} 回/日、アプリ {1} 回/日、提供元の上限は {2} 回/日です。警告のみで、制限はしません。</value></data>
+  <data name="Edit.QuotaOver" xml:space="preserve"><value>目安を超えています。設定で60分を選んでください。</value></data>
+  <data name="Edit.Slots" xml:space="preserve"><value>ウィジェットの割り当て:</value></data>
+  <data name="Edit.Slot" xml:space="preserve"><value>枠 {0} · {1} · {2}</value></data>
+  <data name="Edit.SlotUsed" xml:space="preserve"><value>割り当て済み</value></data>
+  <data name="Edit.SlotFree" xml:space="preserve"><value>未追加</value></data>
+  <data name="Edit.SlotExtra" xml:space="preserve"><value>（地点のないウィジェットには案内が表示されます）</value></data>
+  <data name="Edit.AddPlace" xml:space="preserve"><value>地点を追加</value></data>
+  <data name="Edit.SearchHint" xml:space="preserve"><value>都市名（例: パリ、東京）</value></data>
+  <data name="Edit.Search" xml:space="preserve"><value>検索</value></data>
+  <data name="Edit.Add" xml:space="preserve"><value>追加</value></data>
+  <data name="Edit.Up" xml:space="preserve"><value>▲ 上へ</value></data>
+  <data name="Edit.Down" xml:space="preserve"><value>▼ 下へ</value></data>
+  <data name="Edit.Remove" xml:space="preserve"><value>削除</value></data>
+  <data name="Edit.ListNote" xml:space="preserve"><value>一覧（最大{0}件）。並び順でウィジェットと地点の対応が決まります。地点1は最初に追加したウィジェット、地点2は2番目です。ロック画面上の並びは Windows の設定で決まります。</value></data>
+  <data name="Edit.Selected" xml:space="preserve"><value>選択中の地点: 枠 {0} · {1}</value></data>
+  <data name="Edit.Name" xml:space="preserve"><value>表示名（{0}文字まで）</value></data>
+  <data name="Edit.CardLanguage" xml:space="preserve"><value>カードの言語</value></data>
+  <data name="Edit.FollowApp" xml:space="preserve"><value>アプリと同じ ({0})</value></data>
+  <data name="Edit.MinChars" xml:space="preserve"><value>2文字以上入力してください。</value></data>
+  <data name="Edit.Searching" xml:space="preserve"><value>検索中…</value></data>
+  <data name="Edit.NotFound" xml:space="preserve"><value>見つかりませんでした。</value></data>
+  <data name="Edit.Found" xml:space="preserve"><value>{0}件見つかりました。1つ選んで「追加」を押してください。</value></data>
+  <data name="Edit.SearchFailed" xml:space="preserve"><value>検索できませんでした: {0}</value></data>
+  <data name="Edit.Added" xml:space="preserve"><value>{0} を追加しました。「保存」を押すと反映されます。</value></data>
+  <data name="Edit.Condition" xml:space="preserve"><value>天気を文字でも表示（アイコンは常に表示）</value></data>
+  <data name="Edit.DetailNote" xml:space="preserve"><value>追加項目（優先順）。小さいカードには先頭の{0}項目だけ表示されます。それ以降は下に印が付き、表示されません。気温と更新時刻は常に表示されます。</value></data>
+  <data name="Edit.Shown" xml:space="preserve"><value>✓ カードに表示（{0}番目）</value></data>
+  <data name="Edit.NoRoom" xml:space="preserve"><value>⚠ 小さいカードに入りきらないため表示されません</value></data>
+  <data name="Metric.HighLow" xml:space="preserve"><value>最高/最低気温</value></data>
+  <data name="Metric.PrecipitationChance" xml:space="preserve"><value>降水確率（1日）</value></data>
+  <data name="Metric.FeelsLike" xml:space="preserve"><value>体感温度</value></data>
+  <data name="Metric.Humidity" xml:space="preserve"><value>湿度</value></data>
+  <data name="Metric.Wind" xml:space="preserve"><value>風（風速と風向）</value></data>
+  <data name="Metric.Pressure" xml:space="preserve"><value>気圧</value></data>
+  <data name="Metric.UvIndex" xml:space="preserve"><value>UV 指数</value></data>
+  <data name="Metric.SunriseSunset" xml:space="preserve"><value>日の出/日の入</value></data>
+  <data name="Look.Color" xml:space="preserve"><value>気温と天気の色</value></data>
+  <data name="Look.Default" xml:space="preserve"><value>標準</value></data>
+  <data name="Look.Accent" xml:space="preserve"><value>アクセント</value></data>
+  <data name="Look.Good" xml:space="preserve"><value>緑</value></data>
+  <data name="Look.Warning" xml:space="preserve"><value>琥珀色</value></data>
+  <data name="Look.Attention" xml:space="preserve"><value>赤</value></data>
+  <data name="Look.Size" xml:space="preserve"><value>文字サイズ（気温と右の列）</value></data>
+  <data name="Look.Small" xml:space="preserve"><value>小</value></data>
+  <data name="Look.Bold" xml:space="preserve"><value>太字（気温と天気）</value></data>
+  <data name="Look.On" xml:space="preserve"><value>オン</value></data>
+  <data name="Look.Off" xml:space="preserve"><value>オフ</value></data>
+  <data name="Look.FontNote" xml:space="preserve"><value>ℹ ロック画面のフォントは変更できません（Windows が無視します）。</value></data>
+  <data name="Look.AlertNote" xml:space="preserve"><value>ℹ 「古いデータ / オフライン / データエラー」の行は専用の警告色のままです。</value></data>
+  <data name="Look.ApplyAll" xml:space="preserve"><value>この外観をすべての地点に適用</value></data>
+  <data name="Preview.Title" xml:space="preserve"><value>カードのプレビュー</value></data>
+  <data name="Preview.Note" xml:space="preserve"><value>シミュレーションです。実際の表示はロック画面で確認してください</value></data>
+  <data name="Preview.Empty" xml:space="preserve"><value>地点がまだありません。</value></data>
+  <data name="Preview.Place" xml:space="preserve"><value>地点: {0}（枠 {1}）</value></data>
+  <data name="Preview.Sample" xml:space="preserve"><value>サンプルデータ（この地点のデータはまだありません）</value></data>
+  <data name="Preview.Source" xml:space="preserve"><value>データ: ウィジェットのキャッシュ {0}（PC の時刻）</value></data>
+  <data name="Preview.Failed" xml:space="preserve"><value>プレビューを作成できません: {0}</value></data>
+  <data name="Preview.Unsupported" xml:space="preserve"><value>[{0}: プレビュー未対応]</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>設定</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>言語</value></data>
+  <data name="Settings.LanguageAuto" xml:space="preserve"><value>Windows と同じ ({0})</value></data>
+  <data name="Settings.SourceGroup" xml:space="preserve"><value>データ提供元</value></data>
+  <data name="Settings.Source" xml:space="preserve"><value>天気データの提供元</value></data>
+  <data name="Settings.KeyRequired" xml:space="preserve"><value>{0}（キーが必要）</value></data>
+  <data name="Settings.Unverified" xml:space="preserve"><value>この提供元は、実際のアカウントではまだ確認していません。</value></data>
+  <data name="Settings.KeyedHidden" xml:space="preserve"><value>自分のキーが必要な提供元は、このバージョンでは無効です。</value></data>
+  <data name="Settings.Key" xml:space="preserve"><value>API キー</value></data>
+  <data name="Settings.SaveKey" xml:space="preserve"><value>キーを保存</value></data>
+  <data name="Settings.TestKey" xml:space="preserve"><value>キーを確認</value></data>
+  <data name="Settings.DeleteKey" xml:space="preserve"><value>キーを削除</value></data>
+  <data name="Settings.KeySaved" xml:space="preserve"><value>キーを保存しました（お使いの Windows アカウントで暗号化）。</value></data>
+  <data name="Settings.KeyDeleted" xml:space="preserve"><value>キーを削除しました。</value></data>
+  <data name="Settings.KeyBad" xml:space="preserve"><value>キーの形式が正しくありません（空白や使えない文字が含まれています）。</value></data>
+  <data name="Settings.KeyTesting" xml:space="preserve"><value>確認中…</value></data>
+  <data name="Settings.KeyOk" xml:space="preserve"><value>✓ キーは使えます。</value></data>
+  <data name="Settings.KeySaveFailed" xml:space="preserve"><value>キーを保存できませんでした: {0}</value></data>
+  <data name="Settings.KeyTestFailed" xml:space="preserve"><value>キーの確認中にアプリエラーが発生しました。</value></data>
+  <data name="Settings.KeyHintSaved" xml:space="preserve"><value>保存済み。変更するには新しいキーを入力</value></data>
+  <data name="Settings.KeyHintEmpty" xml:space="preserve"><value>ここにキーを貼り付け</value></data>
+  <data name="Settings.KeyLink" xml:space="preserve"><value>{0} で API キーを作成・確認</value></data>
+  <data name="Settings.Signup" xml:space="preserve"><value>アカウントがない場合は登録</value></data>
+  <data name="Settings.FreeLimit" xml:space="preserve"><value>無料枠: {0}</value></data>
+  <data name="Settings.ForecastDays" xml:space="preserve"><value>予報日数: {0}</value></data>
+  <data name="Settings.LookGroup" xml:space="preserve"><value>外観</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>アプリのテーマ</value></data>
+  <data name="Settings.ThemeSystem" xml:space="preserve"><value>Windows と同じ</value></data>
+  <data name="Settings.ThemeLight" xml:space="preserve"><value>ライト</value></data>
+  <data name="Settings.ThemeDark" xml:space="preserve"><value>ダーク</value></data>
+  <data name="Settings.NewPlaces" xml:space="preserve"><value>新しく追加する地点のカードの外観</value></data>
+  <data name="Settings.UpdateGroup" xml:space="preserve"><value>更新</value></data>
+  <data name="Settings.Interval" xml:space="preserve"><value>ウィジェットの更新間隔</value></data>
+  <data name="Settings.Minutes" xml:space="preserve"><value>{0}分</value></data>
+  <data name="Settings.Estimate" xml:space="preserve"><value>ウィジェットの推定: 約{0}回/日（目安 {1}）。</value></data>
+  <data name="Settings.EstimateOver" xml:space="preserve"><value>この提供元の目安を超えています。60分を選んでください。</value></data>
+  <data name="Settings.Units" xml:space="preserve"><value>単位</value></data>
+  <data name="Settings.Temperature" xml:space="preserve"><value>気温</value></data>
+  <data name="Settings.Wind" xml:space="preserve"><value>風速</value></data>
+  <data name="Settings.Pressure" xml:space="preserve"><value>気圧</value></data>
+  <data name="Settings.Distance" xml:space="preserve"><value>視程</value></data>
+  <data name="Settings.About" xml:space="preserve"><value>このアプリについて</value></data>
+  <data name="Settings.Version" xml:space="preserve"><value>バージョン {0}</value></data>
+  <data name="Settings.License" xml:space="preserve"><value>MIT ライセンス。天気アイコン: Microsoft の Fluent Emoji（MIT ライセンス）。</value></data>
+  <data name="Settings.OpenLogs" xml:space="preserve"><value>ログのフォルダーを開く</value></data>
+  <data name="Settings.Saved" xml:space="preserve"><value>{0} に保存しました。</value></data>
+  <data name="Settings.NotSaved" xml:space="preserve"><value>保存されませんでした: {0}</value></data>
+  <data name="Settings.ConfigBroken" xml:space="preserve"><value>config.json が壊れています: {0}</value></data>
+  <data name="Provider.open-meteo.About" xml:space="preserve"><value>既定の提供元で、キーは不要です。各国の気象機関のモデルを組み合わせています。</value></data>
+  <data name="Provider.open-meteo.Limits" xml:space="preserve"><value>1日10,000回、非商用</value></data>
+  <data name="Provider.weatherapi.About" xml:space="preserve"><value>全世界の予報。無料プランは3日分のみです。</value></data>
+  <data name="Provider.weatherapi.Limits" xml:space="preserve"><value>月100,000回、カード不要</value></data>
+  <data name="Provider.weatherapi.Note" xml:space="preserve"><value>規約により、60分を過ぎたデータは表示できません。長くオフラインになるとカードには「データがまだありません」と表示されます。</value></data>
+  <data name="Provider.weatherapi.Disclaimer" xml:space="preserve"><value>データは参考用で、正確さは保証されません</value></data>
+  <data name="Provider.openweather.About" xml:space="preserve"><value>One Call API 4.0、8日間予報。OpenWeather アカウントで「One Call by Call」プランが必要です。</value></data>
+  <data name="Provider.openweather.Limits" xml:space="preserve"><value>1日1,000回、支払い情報が必須</value></data>
+  <data name="Provider.openweather.Note" xml:space="preserve"><value>⚠ 1日1,000回を超えると OpenWeather から課金されます。OpenWeather アカウントで1日の上限を1,000に下げてください（既定は2,000）。アプリは1日900回で止まりますが、同じキーをほかで使った分はわかりません。新しいキーは使えるまで最大2時間かかることがあります。</value></data>
+  <data name="Provider.visual-crossing.About" xml:space="preserve"><value>最大15日間の予報（アプリでは10日分を表示）。</value></data>
+  <data name="Provider.visual-crossing.Limits" xml:space="preserve"><value>1日1,000レコード</value></data>
+  <data name="Provider.visual-crossing.Note" xml:space="preserve"><value>時間ごとの予報を見ると、カードの更新より多くのレコードを使うことがあります。</value></data>
+  <data name="Provider.tomorrow-io.About" xml:space="preserve"><value>5日間予報、時間ごとは120時間。</value></data>
+  <data name="Provider.tomorrow-io.Limits" xml:space="preserve"><value>1日500回、1時間25回、1秒3回</value></data>
+  <data name="Provider.tomorrow-io.Note" xml:space="preserve"><value>1時間25回は少なめです。4地点なら60分を選んでください。</value></data>
+  <data name="Provider.pirate-weather.About" xml:space="preserve"><value>NOAA のオープンデータ、8日間予報。</value></data>
+  <data name="Provider.pirate-weather.Limits" xml:space="preserve"><value>月10,000回</value></data>
+  <data name="Provider.pirate-weather.Note" xml:space="preserve"><value>登録後、キーが使えるまで最大20分かかることがあります。</value></data>
+</root>

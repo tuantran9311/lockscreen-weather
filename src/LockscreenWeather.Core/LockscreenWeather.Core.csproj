@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- loi du lieu thoi tiet (Open-Meteo, cache, dinh dang the small). Khong phu thuoc UI. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>LockscreenWeather.Core</RootNamespace>
+  </PropertyGroup>
+
+  <!-- Icon thoi tiet: Fluent Emoji 3D (MIT), nhung vao assembly, dua vao the duoi dang data URI. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Icons\*.png" LogicalName="Icons.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="LockscreenWeather.Core.Tests" />
+  </ItemGroup>
+
+</Project>

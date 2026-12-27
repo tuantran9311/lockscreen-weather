@@ -1,0 +1,38 @@
+name: Bug report
+description: Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Please remove API keys and personal details, such as your places, from texts and screenshots."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: "In the app: Settings → About"
+    validations: {required: true}
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: "Press Win+R, run winver, and copy the version and build number"
+    validations: {required: true}
+  - type: input
+    id: language
+    attributes:
+      label: Language of the app and of Windows
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "In the app: Settings → Open log folder → refresh-log.txt. Read it before you paste it here."
+      render: text

@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Card.FeelsLike" xml:space="preserve"><value>Ressenti {0}</value></data>
+  <data name="Card.HighLow" xml:space="preserve"><value>Max {0} · Min {1}</value></data>
+  <data name="Card.Humidity" xml:space="preserve"><value>Humidité {0} %</value></data>
+  <data name="Card.Wind" xml:space="preserve"><value>Vent {0} {1}</value></data>
+  <data name="Card.Compass" xml:space="preserve"><value>N|NE|E|SE|S|SO|O|NO</value></data>
+  <data name="Card.Pressure" xml:space="preserve"><value>Pression {0}</value></data>
+  <data name="Card.Uv" xml:space="preserve"><value>UV {0}</value></data>
+  <data name="Card.Rain" xml:space="preserve"><value>Pluie {0} %</value></data>
+  <data name="Card.Sun" xml:space="preserve"><value>Lever {0} · Coucher {1}</value></data>
+  <data name="Card.Updated" xml:space="preserve"><value>Mis à jour {0}</value></data>
+  <data name="Card.Stale" xml:space="preserve"><value>Ancien · {0}</value></data>
+  <data name="Card.Offline" xml:space="preserve"><value>Hors ligne · {0}</value></data>
+  <data name="Card.DataError" xml:space="preserve"><value>Erreur données · {0}</value></data>
+  <data name="Card.AppError" xml:space="preserve"><value>Erreur appli · {0}</value></data>
+  <data name="Card.NoData" xml:space="preserve"><value>Pas encore de données — ouvrez l’appli pour configurer</value></data>
+  <data name="Card.NoPlace" xml:space="preserve"><value>Aucun lieu pour cet emplacement — ajoutez-en un dans l’appli</value></data>
+  <data name="Unit.C" xml:space="preserve"><value>°C</value></data>
+  <data name="Unit.F" xml:space="preserve"><value>°F</value></data>
+  <data name="Unit.KilometersPerHour" xml:space="preserve"><value>km/h</value></data>
+  <data name="Unit.MetersPerSecond" xml:space="preserve"><value>m/s</value></data>
+  <data name="Unit.MilesPerHour" xml:space="preserve"><value>mph</value></data>
+  <data name="Unit.Hectopascal" xml:space="preserve"><value>hPa</value></data>
+  <data name="Unit.InchOfMercury" xml:space="preserve"><value>inHg</value></data>
+  <data name="Unit.MillimeterOfMercury" xml:space="preserve"><value>mmHg</value></data>
+  <data name="Unit.Kilometers" xml:space="preserve"><value>km</value></data>
+  <data name="Unit.Miles" xml:space="preserve"><value>mi</value></data>
+  <data name="Unit.Meters" xml:space="preserve"><value>m</value></data>
+  <data name="Unit.Percent" xml:space="preserve"><value>{0} %</value></data>
+  <data name="Code.0" xml:space="preserve"><value>Ciel dégagé</value></data>
+  <data name="Code.1" xml:space="preserve"><value>Plutôt dégagé</value></data>
+  <data name="Code.2" xml:space="preserve"><value>Partiellement nuageux</value></data>
+  <data name="Code.3" xml:space="preserve"><value>Couvert</value></data>
+  <data name="Code.4" xml:space="preserve"><value>Fumée</value></data>
+  <data name="Code.5" xml:space="preserve"><value>Brume sèche</value></data>
+  <data name="Code.6" xml:space="preserve"><value>Poussière</value></data>
+  <data name="Code.7" xml:space="preserve"><value>Tempête de poussière</value></data>
+  <data name="Code.10" xml:space="preserve"><value>Brume</value></data>
+  <data name="Code.18" xml:space="preserve"><value>Grains</value></data>
+  <data name="Code.19" xml:space="preserve"><value>Tornade</value></data>
+  <data name="Code.38" xml:space="preserve"><value>Chasse-neige</value></data>
+  <data name="Code.45" xml:space="preserve"><value>Brouillard</value></data>
+  <data name="Code.48" xml:space="preserve"><value>Brouillard givrant</value></data>
+  <data name="Code.51" xml:space="preserve"><value>Bruine légère</value></data>
+  <data name="Code.53" xml:space="preserve"><value>Bruine modérée</value></data>
+  <data name="Code.55" xml:space="preserve"><value>Bruine dense</value></data>
+  <data name="Code.56" xml:space="preserve"><value>Faible bruine verglaçante</value></data>
+  <data name="Code.57" xml:space="preserve"><value>Forte bruine verglaçante</value></data>
+  <data name="Code.61" xml:space="preserve"><value>Pluie faible</value></data>
+  <data name="Code.63" xml:space="preserve"><value>Pluie modérée</value></data>
+  <data name="Code.65" xml:space="preserve"><value>Forte pluie</value></data>
+  <data name="Code.66" xml:space="preserve"><value>Faible pluie verglaçante</value></data>
+  <data name="Code.67" xml:space="preserve"><value>Forte pluie verglaçante</value></data>
+  <data name="Code.68" xml:space="preserve"><value>Faible pluie et neige</value></data>
+  <data name="Code.69" xml:space="preserve"><value>Pluie et neige</value></data>
+  <data name="Code.71" xml:space="preserve"><value>Neige faible</value></data>
+  <data name="Code.73" xml:space="preserve"><value>Neige modérée</value></data>
+  <data name="Code.75" xml:space="preserve"><value>Forte neige</value></data>
+  <data name="Code.77" xml:space="preserve"><value>Neige en grains</value></data>
+  <data name="Code.79" xml:space="preserve"><value>Granules de glace</value></data>
+  <data name="Code.80" xml:space="preserve"><value>Averses faibles</value></data>
+  <data name="Code.81" xml:space="preserve"><value>Averses modérées</value></data>
+  <data name="Code.82" xml:space="preserve"><value>Averses violentes</value></data>
+  <data name="Code.85" xml:space="preserve"><value>Faibles averses de neige</value></data>
+  <data name="Code.86" xml:space="preserve"><value>Fortes averses de neige</value></data>
+  <data name="Code.95" xml:space="preserve"><value>Orage</value></data>
+  <data name="Code.96" xml:space="preserve"><value>Orage, faible grêle</value></data>
+  <data name="Code.97" xml:space="preserve"><value>Orage violent</value></data>
+  <data name="Code.99" xml:space="preserve"><value>Orage, forte grêle</value></data>
+  <data name="Code.Unknown" xml:space="preserve"><value>Inconnu</value></data>
+  <data name="Screen.High" xml:space="preserve"><value>Max {0}</value></data>
+  <data name="Screen.Low" xml:space="preserve"><value>Min {0}</value></data>
+  <data name="Screen.Stale" xml:space="preserve"><value>Données anciennes · {0}</value></data>
+  <data name="Screen.NoData" xml:space="preserve"><value>Pas encore de données</value></data>
+  <data name="Screen.NoDataOffline" xml:space="preserve"><value>Pas encore de données · hors ligne</value></data>
+  <data name="Screen.NoDataDataError" xml:space="preserve"><value>Pas encore de données · erreur de données</value></data>
+  <data name="Screen.NoDataAppError" xml:space="preserve"><value>Pas encore de données · erreur de l’appli</value></data>
+  <data name="Screen.Zone" xml:space="preserve"><value>heure de {0}</value></data>
+  <data name="Screen.Humidity" xml:space="preserve"><value>Humidité</value></data>
+  <data name="Screen.Wind" xml:space="preserve"><value>Vent</value></data>
+  <data name="Screen.Gust" xml:space="preserve"><value>{0} (rafales {1})</value></data>
+  <data name="Screen.Pressure" xml:space="preserve"><value>Pression</value></data>
+  <data name="Screen.Uv" xml:space="preserve"><value>UV</value></data>
+  <data name="Screen.UvMax" xml:space="preserve"><value>max {0}</value></data>
+  <data name="Screen.DewPoint" xml:space="preserve"><value>Point de rosée</value></data>
+  <data name="Screen.Visibility" xml:space="preserve"><value>Visibilité</value></data>
+  <data name="Screen.RainToday" xml:space="preserve"><value>Pluie aujourd’hui</value></data>
+  <data name="Screen.Now" xml:space="preserve"><value>Actuel</value></data>
+  <data name="Screen.Today" xml:space="preserve"><value>Aujourd’hui</value></data>
+  <data name="Screen.WeekDays" xml:space="preserve"><value>Dim.|Lun.|Mar.|Mer.|Jeu.|Ven.|Sam.</value></data>
+  <data name="Screen.DayPattern" xml:space="preserve"><value>dd/MM</value></data>
+  <data name="Screen.DayLabel" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Screen.DayLength" xml:space="preserve"><value>{0} h {1} min</value></data>
+  <data name="Screen.SunLine" xml:space="preserve"><value>Lever {0} · Coucher {1} · Durée du jour {2}</value></data>
+  <data name="Screen.Hours" xml:space="preserve"><value>Par heure — {0} prochaines heures</value></data>
+  <data name="Screen.Days" xml:space="preserve"><value>Prochains jours : {0}</value></data>
+  <data name="Screen.Loading" xml:space="preserve"><value>Chargement…</value></data>
+  <data name="Screen.Locked" xml:space="preserve"><value>Déjà actualisé — attendez au moins {0} secondes par lieu.</value></data>
+  <data name="Weather.Title" xml:space="preserve"><value>Météo</value></data>
+  <data name="Weather.Empty" xml:space="preserve"><value>Aucun lieu — ajoutez-en un dans Modifier les widgets.</value></data>
+  <data name="Weather.OpenEdit" xml:space="preserve"><value>Ouvrir Modifier les widgets</value></data>
+  <data name="Weather.OpenSettings" xml:space="preserve"><value>Ouvrir les paramètres</value></data>
+  <data name="Weather.Refresh" xml:space="preserve"><value>Actualiser</value></data>
+  <data name="Weather.Retry" xml:space="preserve"><value>Réessayer</value></data>
+  <data name="Weather.Details" xml:space="preserve"><value>Détails</value></data>
+  <data name="Weather.Sun" xml:space="preserve"><value>Soleil</value></data>
+  <data name="Error.MissingKey" xml:space="preserve"><value>Saisissez une clé pour {0} dans les paramètres.</value></data>
+  <data name="Error.BadKey" xml:space="preserve"><value>La clé {0} n’est pas valide ou pas encore active (HTTP {1}).</value></data>
+  <data name="Error.Quota" xml:space="preserve"><value>Quota {0} épuisé (HTTP {1}).</value></data>
+  <data name="Error.Rejected" xml:space="preserve"><value>{0} a refusé la requête (HTTP {1}).</value></data>
+  <data name="Error.Cap" xml:space="preserve"><value>Limite de {0} appels/jour atteinte ; l’appli la fixe pour éviter une facturation par OpenWeather.</value></data>
+  <data name="Error.BadData" xml:space="preserve"><value>Le serveur a renvoyé des données illisibles.</value></data>
+  <data name="Error.NoConnection" xml:space="preserve"><value>Connexion au serveur impossible.</value></data>
+  <data name="Config.Unreadable" xml:space="preserve"><value>Configuration illisible : {0}</value></data>
+  <data name="Config.Empty" xml:space="preserve"><value>Configuration vide.</value></data>
+  <data name="Config.Schema" xml:space="preserve"><value>Version de configuration {0} non prise en charge (maximum : {1}).</value></data>
+  <data name="Config.NoPlace" xml:space="preserve"><value>Au moins un lieu est requis.</value></data>
+  <data name="Config.TooMany" xml:space="preserve"><value>Lieux : {1}, maximum autorisé : {0}.</value></data>
+  <data name="Config.Interval" xml:space="preserve"><value>L’intervalle doit être de 30 à 60 minutes, pas {0}.</value></data>
+  <data name="Config.Provider" xml:space="preserve"><value>Source météo « {0} » non prise en charge.</value></data>
+  <data name="Config.Language" xml:space="preserve"><value>Langue « {0} » non prise en charge.</value></data>
+  <data name="Config.MissingId" xml:space="preserve"><value>Un lieu n’a pas d’identifiant.</value></data>
+  <data name="Config.DuplicateId" xml:space="preserve"><value>Identifiant de lieu « {0} » en double.</value></data>
+  <data name="Config.BadName" xml:space="preserve"><value>Le nom affiché de « {0} » doit comporter 1 à {1} caractères.</value></data>
+  <data name="Config.BadLatitude" xml:space="preserve"><value>Latitude de « {0} » incorrecte.</value></data>
+  <data name="Config.BadLongitude" xml:space="preserve"><value>Longitude de « {0} » incorrecte.</value></data>
+  <data name="CodeShort.2" xml:space="preserve"><value>En partie nuageux</value></data>
+  <data name="CodeShort.7" xml:space="preserve"><value>Chasse-poussière</value></data>
+  <data name="CodeShort.48" xml:space="preserve"><value>Brouillard givrant</value></data>
+  <data name="CodeShort.56" xml:space="preserve"><value>Bruine vergl. faible</value></data>
+  <data name="CodeShort.57" xml:space="preserve"><value>Bruine vergl. forte</value></data>
+  <data name="CodeShort.66" xml:space="preserve"><value>Pluie vergl. faible</value></data>
+  <data name="CodeShort.67" xml:space="preserve"><value>Pluie vergl. forte</value></data>
+  <data name="CodeShort.68" xml:space="preserve"><value>Faible pluie et neige</value></data>
+  <data name="CodeShort.80" xml:space="preserve"><value>Averses faibles</value></data>
+  <data name="CodeShort.81" xml:space="preserve"><value>Averses modérées</value></data>
+  <data name="CodeShort.82" xml:space="preserve"><value>Averses violentes</value></data>
+  <data name="CodeShort.85" xml:space="preserve"><value>Averses de neige</value></data>
+  <data name="CodeShort.86" xml:space="preserve"><value>Fortes av. de neige</value></data>
+  <data name="CodeShort.96" xml:space="preserve"><value>Orage, faible grêle</value></data>
+  <data name="CodeShort.99" xml:space="preserve"><value>Orage, forte grêle</value></data>
+  <data name="Edit.Title" xml:space="preserve"><value>Modifier les widgets</value></data>
+  <data name="Edit.RefreshStatus" xml:space="preserve"><value>Actualiser l’état</value></data>
+  <data name="Edit.Save" xml:space="preserve"><value>Enregistrer</value></data>
+  <data name="Edit.OpenLock" xml:space="preserve"><value>Ouvrir les paramètres de l’écran de verrouillage</value></data>
+  <data name="Edit.OpenLockFailed" xml:space="preserve"><value>Impossible d’ouvrir les paramètres. Ouvrez-les vous-même : Paramètres → Personnalisation → Écran de verrouillage.</value></data>
+  <data name="Edit.PinNote" xml:space="preserve"><value>Épinglez ou retirez les widgets dans Paramètres → Écran de verrouillage ; l’appli ne peut pas le faire.</value></data>
+  <data name="Edit.Step1" xml:space="preserve"><value>① Lieux</value></data>
+  <data name="Edit.Step2" xml:space="preserve"><value>② Informations</value></data>
+  <data name="Edit.Step3" xml:space="preserve"><value>③ Apparence</value></data>
+  <data name="Edit.StepFor" xml:space="preserve"><value>{0} — pour « {1} »</value></data>
+  <data name="Edit.AddFirst" xml:space="preserve"><value>Ajoutez un lieu à l’étape 1.</value></data>
+  <data name="Edit.ConfigBroken" xml:space="preserve"><value>config.json est endommagé et n’a pas été chargé : {0} L’enregistrement l’écrasera.</value></data>
+  <data name="Edit.NameEmpty" xml:space="preserve"><value>Le nom affiché ne peut pas être vide.</value></data>
+  <data name="Edit.Saved" xml:space="preserve"><value>Enregistré à {0}. Les widgets actifs se mettent à jour seuls ; sinon, la carte change au prochain affichage (par ex. au verrouillage du PC).</value></data>
+  <data name="Edit.SaveFailed" xml:space="preserve"><value>Échec de l’enregistrement : {0}</value></data>
+  <data name="Edit.Unsaved" xml:space="preserve"><value>Modifications non enregistrées.</value></data>
+  <data name="Edit.Summary" xml:space="preserve"><value>Lieux : {0}/{1} · {2} · Widget ~{3} appels/jour (estimation) · Appli aujourd’hui : {4}</value></data>
+  <data name="Edit.Pinned" xml:space="preserve"><value>Widgets épinglés : {0}</value></data>
+  <data name="Edit.PinnedUnknown" xml:space="preserve"><value>Widgets épinglés : inconnu</value></data>
+  <data name="Edit.QuotaKeyed" xml:space="preserve"><value>Source {0} : le widget utilise {1} appels par lieu actualisé (limite : {2}).</value></data>
+  <data name="Edit.QuotaOpen" xml:space="preserve"><value>Open-Meteo : seuil prudent de {0} appels/jour pour les widgets et {1} pour l’appli ; leur limite est de {2}/jour. Simple avertissement, rien n’est bloqué.</value></data>
+  <data name="Edit.QuotaOver" xml:space="preserve"><value>Seuil dépassé : choisissez 60 minutes dans les paramètres.</value></data>
+  <data name="Edit.Slots" xml:space="preserve"><value>Emplacements des widgets :</value></data>
+  <data name="Edit.Slot" xml:space="preserve"><value>Emplacement {0} · {1} · {2}</value></data>
+  <data name="Edit.SlotUsed" xml:space="preserve"><value>widget attribué</value></data>
+  <data name="Edit.SlotFree" xml:space="preserve"><value>non épinglé</value></data>
+  <data name="Edit.SlotExtra" xml:space="preserve"><value>(un widget sans lieu affiche une carte d’aide)</value></data>
+  <data name="Edit.AddPlace" xml:space="preserve"><value>Ajouter un lieu</value></data>
+  <data name="Edit.SearchHint" xml:space="preserve"><value>Nom de la ville (ex. Paris, Tokyo)</value></data>
+  <data name="Edit.Search" xml:space="preserve"><value>Rechercher</value></data>
+  <data name="Edit.Add" xml:space="preserve"><value>Ajouter</value></data>
+  <data name="Edit.Up" xml:space="preserve"><value>▲ Monter</value></data>
+  <data name="Edit.Down" xml:space="preserve"><value>▼ Descendre</value></data>
+  <data name="Edit.Remove" xml:space="preserve"><value>Supprimer</value></data>
+  <data name="Edit.ListNote" xml:space="preserve"><value>Liste (maximum {0}). L’ordre détermine le lieu de chaque widget : lieu 1 sur le premier widget épinglé, lieu 2 sur le deuxième… L’ordre sur l’écran de verrouillage dépend des paramètres Windows.</value></data>
+  <data name="Edit.Selected" xml:space="preserve"><value>Lieu sélectionné : emplacement {0} · {1}</value></data>
+  <data name="Edit.Name" xml:space="preserve"><value>Nom affiché ({0} caractères maximum)</value></data>
+  <data name="Edit.CardLanguage" xml:space="preserve"><value>Langue de la carte</value></data>
+  <data name="Edit.FollowApp" xml:space="preserve"><value>Comme l’appli ({0})</value></data>
+  <data name="Edit.MinChars" xml:space="preserve"><value>Saisissez au moins 2 caractères.</value></data>
+  <data name="Edit.Searching" xml:space="preserve"><value>Recherche…</value></data>
+  <data name="Edit.NotFound" xml:space="preserve"><value>Aucun résultat.</value></data>
+  <data name="Edit.Found" xml:space="preserve"><value>Résultats : {0}. Sélectionnez-en un, puis Ajouter.</value></data>
+  <data name="Edit.SearchFailed" xml:space="preserve"><value>Échec de la recherche : {0}</value></data>
+  <data name="Edit.Added" xml:space="preserve"><value>{0} ajouté. Choisissez Enregistrer pour appliquer.</value></data>
+  <data name="Edit.Condition" xml:space="preserve"><value>Afficher le temps en toutes lettres (l’icône reste toujours)</value></data>
+  <data name="Edit.DetailNote" xml:space="preserve"><value>Éléments supplémentaires par priorité. La petite carte n’affiche que les {0} premiers ; les suivants sont signalés ci-dessous. La température et l’heure de mise à jour sont toujours affichées.</value></data>
+  <data name="Edit.Shown" xml:space="preserve"><value>✓ sur la carte (élément {0})</value></data>
+  <data name="Edit.NoRoom" xml:space="preserve"><value>⚠ Pas assez de place sur la petite carte, non affiché</value></data>
+  <data name="Metric.HighLow" xml:space="preserve"><value>Max/min du jour</value></data>
+  <data name="Metric.PrecipitationChance" xml:space="preserve"><value>Risque de pluie (jour)</value></data>
+  <data name="Metric.FeelsLike" xml:space="preserve"><value>Température ressentie</value></data>
+  <data name="Metric.Humidity" xml:space="preserve"><value>Humidité</value></data>
+  <data name="Metric.Wind" xml:space="preserve"><value>Vent (vitesse + direction)</value></data>
+  <data name="Metric.Pressure" xml:space="preserve"><value>Pression</value></data>
+  <data name="Metric.UvIndex" xml:space="preserve"><value>Indice UV</value></data>
+  <data name="Metric.SunriseSunset" xml:space="preserve"><value>Lever/coucher du soleil</value></data>
+  <data name="Look.Color" xml:space="preserve"><value>Couleur température + temps</value></data>
+  <data name="Look.Default" xml:space="preserve"><value>Par défaut</value></data>
+  <data name="Look.Accent" xml:space="preserve"><value>Accentuation</value></data>
+  <data name="Look.Good" xml:space="preserve"><value>Vert</value></data>
+  <data name="Look.Warning" xml:space="preserve"><value>Ambre</value></data>
+  <data name="Look.Attention" xml:space="preserve"><value>Rouge</value></data>
+  <data name="Look.Size" xml:space="preserve"><value>Taille du texte (température + colonne droite)</value></data>
+  <data name="Look.Small" xml:space="preserve"><value>Petite</value></data>
+  <data name="Look.Bold" xml:space="preserve"><value>Gras (température + temps)</value></data>
+  <data name="Look.On" xml:space="preserve"><value>Activé</value></data>
+  <data name="Look.Off" xml:space="preserve"><value>Désactivé</value></data>
+  <data name="Look.FontNote" xml:space="preserve"><value>ℹ La police ne peut pas être changée sur l’écran de verrouillage (Windows l’ignore).</value></data>
+  <data name="Look.AlertNote" xml:space="preserve"><value>ℹ La ligne Ancien / Hors ligne / Erreur données garde sa propre couleur d’alerte.</value></data>
+  <data name="Look.ApplyAll" xml:space="preserve"><value>Appliquer cette apparence à tous les lieux</value></data>
+  <data name="Preview.Title" xml:space="preserve"><value>Aperçu de la carte</value></data>
+  <data name="Preview.Note" xml:space="preserve"><value>Simulation — le résultat réel est sur l’écran de verrouillage</value></data>
+  <data name="Preview.Empty" xml:space="preserve"><value>Aucun lieu.</value></data>
+  <data name="Preview.Place" xml:space="preserve"><value>Lieu : {0} (emplacement {1})</value></data>
+  <data name="Preview.Sample" xml:space="preserve"><value>Données d’exemple (le widget n’a pas encore de données pour ce lieu)</value></data>
+  <data name="Preview.Source" xml:space="preserve"><value>Données : cache du widget, {0} (heure du PC)</value></data>
+  <data name="Preview.Failed" xml:space="preserve"><value>Aperçu impossible : {0}</value></data>
+  <data name="Preview.Unsupported" xml:space="preserve"><value>[{0} : non pris en charge dans l’aperçu]</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>Paramètres</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>Langue</value></data>
+  <data name="Settings.LanguageAuto" xml:space="preserve"><value>Comme Windows ({0})</value></data>
+  <data name="Settings.SourceGroup" xml:space="preserve"><value>Source de données</value></data>
+  <data name="Settings.Source" xml:space="preserve"><value>Source météo</value></data>
+  <data name="Settings.KeyRequired" xml:space="preserve"><value>{0} (clé requise)</value></data>
+  <data name="Settings.Unverified" xml:space="preserve"><value>Cette source n’a pas encore été testée avec un vrai compte.</value></data>
+  <data name="Settings.KeyedHidden" xml:space="preserve"><value>Les sources nécessitant votre propre clé ne sont pas activées dans cette version.</value></data>
+  <data name="Settings.Key" xml:space="preserve"><value>Clé API</value></data>
+  <data name="Settings.SaveKey" xml:space="preserve"><value>Enregistrer la clé</value></data>
+  <data name="Settings.TestKey" xml:space="preserve"><value>Tester la clé</value></data>
+  <data name="Settings.DeleteKey" xml:space="preserve"><value>Supprimer la clé</value></data>
+  <data name="Settings.KeySaved" xml:space="preserve"><value>Clé enregistrée (chiffrée pour votre compte Windows).</value></data>
+  <data name="Settings.KeyDeleted" xml:space="preserve"><value>Clé supprimée.</value></data>
+  <data name="Settings.KeyBad" xml:space="preserve"><value>Le format de la clé est incorrect (espaces ou caractères inhabituels).</value></data>
+  <data name="Settings.KeyTesting" xml:space="preserve"><value>Test en cours…</value></data>
+  <data name="Settings.KeyOk" xml:space="preserve"><value>✓ La clé fonctionne.</value></data>
+  <data name="Settings.KeySaveFailed" xml:space="preserve"><value>Impossible d’enregistrer la clé : {0}</value></data>
+  <data name="Settings.KeyTestFailed" xml:space="preserve"><value>Erreur de l’appli pendant le test de la clé.</value></data>
+  <data name="Settings.KeyHintSaved" xml:space="preserve"><value>Clé enregistrée. Saisissez-en une autre pour la remplacer.</value></data>
+  <data name="Settings.KeyHintEmpty" xml:space="preserve"><value>Collez la clé ici</value></data>
+  <data name="Settings.KeyLink" xml:space="preserve"><value>Créer / voir une clé API sur {0}</value></data>
+  <data name="Settings.Signup" xml:space="preserve"><value>Pas de compte ? Inscrivez-vous</value></data>
+  <data name="Settings.FreeLimit" xml:space="preserve"><value>Limite gratuite : {0}</value></data>
+  <data name="Settings.ForecastDays" xml:space="preserve"><value>Jours de prévision : {0}</value></data>
+  <data name="Settings.LookGroup" xml:space="preserve"><value>Apparence</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>Thème de l’appli</value></data>
+  <data name="Settings.ThemeSystem" xml:space="preserve"><value>Comme Windows</value></data>
+  <data name="Settings.ThemeLight" xml:space="preserve"><value>Clair</value></data>
+  <data name="Settings.ThemeDark" xml:space="preserve"><value>Sombre</value></data>
+  <data name="Settings.NewPlaces" xml:space="preserve"><value>Apparence des cartes pour les nouveaux lieux</value></data>
+  <data name="Settings.UpdateGroup" xml:space="preserve"><value>Mise à jour</value></data>
+  <data name="Settings.Interval" xml:space="preserve"><value>Intervalle d’actualisation du widget</value></data>
+  <data name="Settings.Minutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="Settings.Estimate" xml:space="preserve"><value>Estimation du widget : ~{0} appels/jour (seuil {1}).</value></data>
+  <data name="Settings.EstimateOver" xml:space="preserve"><value>Seuil de cette source dépassé : choisissez 60 minutes.</value></data>
+  <data name="Settings.Units" xml:space="preserve"><value>Unités</value></data>
+  <data name="Settings.Temperature" xml:space="preserve"><value>Température</value></data>
+  <data name="Settings.Wind" xml:space="preserve"><value>Vent</value></data>
+  <data name="Settings.Pressure" xml:space="preserve"><value>Pression</value></data>
+  <data name="Settings.Distance" xml:space="preserve"><value>Visibilité</value></data>
+  <data name="Settings.About" xml:space="preserve"><value>À propos</value></data>
+  <data name="Settings.Version" xml:space="preserve"><value>Version {0}</value></data>
+  <data name="Settings.License" xml:space="preserve"><value>Licence MIT. Icônes météo : Fluent Emoji de Microsoft (licence MIT).</value></data>
+  <data name="Settings.OpenLogs" xml:space="preserve"><value>Ouvrir le dossier des journaux</value></data>
+  <data name="Settings.Saved" xml:space="preserve"><value>Enregistré à {0}.</value></data>
+  <data name="Settings.NotSaved" xml:space="preserve"><value>Non enregistré : {0}</value></data>
+  <data name="Settings.ConfigBroken" xml:space="preserve"><value>config.json est endommagé : {0}</value></data>
+  <data name="Provider.open-meteo.About" xml:space="preserve"><value>Source par défaut, sans clé. Combine les modèles de nombreux services météo nationaux.</value></data>
+  <data name="Provider.open-meteo.Limits" xml:space="preserve"><value>10 000 appels/jour, usage non commercial</value></data>
+  <data name="Provider.weatherapi.About" xml:space="preserve"><value>Prévisions mondiales. L’offre gratuite se limite à 3 jours.</value></data>
+  <data name="Provider.weatherapi.Limits" xml:space="preserve"><value>100 000 appels/mois, sans carte bancaire</value></data>
+  <data name="Provider.weatherapi.Note" xml:space="preserve"><value>Leurs conditions interdisent d’afficher des données de plus de 60 minutes : hors ligne longtemps, la carte indique qu’il n’y a pas encore de données.</value></data>
+  <data name="Provider.weatherapi.Disclaimer" xml:space="preserve"><value>Données fournies à titre indicatif, sans garantie d’exactitude</value></data>
+  <data name="Provider.openweather.About" xml:space="preserve"><value>One Call API 4.0, prévisions sur 8 jours. Nécessite l’offre « One Call by Call » dans votre compte OpenWeather.</value></data>
+  <data name="Provider.openweather.Limits" xml:space="preserve"><value>1 000 appels/jour, moyen de paiement OBLIGATOIRE</value></data>
+  <data name="Provider.openweather.Note" xml:space="preserve"><value>⚠ Au-delà de 1 000 appels/jour, OpenWeather FACTURE. Dans votre compte OpenWeather, abaissez la limite quotidienne à 1 000 (2 000 par défaut). L’appli s’arrête à 900 appels/jour mais ignore les appels faits ailleurs avec la même clé. Une nouvelle clé peut mettre jusqu’à 2 heures à fonctionner.</value></data>
+  <data name="Provider.visual-crossing.About" xml:space="preserve"><value>Prévisions jusqu’à 15 jours (l’appli en affiche 10).</value></data>
+  <data name="Provider.visual-crossing.Limits" xml:space="preserve"><value>1 000 enregistrements/jour</value></data>
+  <data name="Provider.visual-crossing.Note" xml:space="preserve"><value>Consulter les prévisions horaires peut consommer plus d’enregistrements qu’une actualisation de carte.</value></data>
+  <data name="Provider.tomorrow-io.About" xml:space="preserve"><value>Prévisions sur 5 jours, horaires sur 120 heures.</value></data>
+  <data name="Provider.tomorrow-io.Limits" xml:space="preserve"><value>500 appels/jour, 25/heure, 3/seconde</value></data>
+  <data name="Provider.tomorrow-io.Note" xml:space="preserve"><value>25 appels/heure, c’est peu : avec 4 lieux, choisissez 60 minutes.</value></data>
+  <data name="Provider.pirate-weather.About" xml:space="preserve"><value>Données ouvertes de la NOAA, prévisions sur 8 jours.</value></data>
+  <data name="Provider.pirate-weather.Limits" xml:space="preserve"><value>10 000 appels/mois</value></data>
+  <data name="Provider.pirate-weather.Note" xml:space="preserve"><value>Après l’inscription, la clé peut mettre jusqu’à 20 minutes à fonctionner.</value></data>
+</root>

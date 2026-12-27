@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Card.FeelsLike" xml:space="preserve"><value>Cảm nhận {0}</value></data>
+  <data name="Card.HighLow" xml:space="preserve"><value>Cao {0} · Thấp {1}</value></data>
+  <data name="Card.Humidity" xml:space="preserve"><value>Độ ẩm {0}%</value></data>
+  <data name="Card.Wind" xml:space="preserve"><value>Gió {0} {1}</value></data>
+  <data name="Card.Compass" xml:space="preserve"><value>B|ĐB|Đ|ĐN|N|TN|T|TB</value></data>
+  <data name="Card.Pressure" xml:space="preserve"><value>Áp suất {0}</value></data>
+  <data name="Card.Uv" xml:space="preserve"><value>UV {0}</value></data>
+  <data name="Card.Rain" xml:space="preserve"><value>Mưa {0}%</value></data>
+  <data name="Card.Sun" xml:space="preserve"><value>Mọc {0} · Lặn {1}</value></data>
+  <data name="Card.Updated" xml:space="preserve"><value>Cập nhật {0}</value></data>
+  <data name="Card.Stale" xml:space="preserve"><value>Cũ · {0}</value></data>
+  <data name="Card.Offline" xml:space="preserve"><value>Mất mạng · dữ liệu {0}</value></data>
+  <data name="Card.DataError" xml:space="preserve"><value>Lỗi dữ liệu · dữ liệu {0}</value></data>
+  <data name="Card.AppError" xml:space="preserve"><value>Lỗi app · dữ liệu {0}</value></data>
+  <data name="Card.NoData" xml:space="preserve"><value>Chưa có dữ liệu — mở app để thiết lập</value></data>
+  <data name="Card.NoPlace" xml:space="preserve"><value>Chưa có địa điểm cho ô này — thêm trong app</value></data>
+  <data name="Unit.C" xml:space="preserve"><value>°C</value></data>
+  <data name="Unit.F" xml:space="preserve"><value>°F</value></data>
+  <data name="Unit.KilometersPerHour" xml:space="preserve"><value>km/h</value></data>
+  <data name="Unit.MetersPerSecond" xml:space="preserve"><value>m/s</value></data>
+  <data name="Unit.MilesPerHour" xml:space="preserve"><value>mph</value></data>
+  <data name="Unit.Hectopascal" xml:space="preserve"><value>hPa</value></data>
+  <data name="Unit.InchOfMercury" xml:space="preserve"><value>inHg</value></data>
+  <data name="Unit.MillimeterOfMercury" xml:space="preserve"><value>mmHg</value></data>
+  <data name="Unit.Kilometers" xml:space="preserve"><value>km</value></data>
+  <data name="Unit.Miles" xml:space="preserve"><value>mi</value></data>
+  <data name="Unit.Meters" xml:space="preserve"><value>m</value></data>
+  <data name="Unit.Percent" xml:space="preserve"><value>{0}%</value></data>
+  <data name="Code.0" xml:space="preserve"><value>Trời quang</value></data>
+  <data name="Code.1" xml:space="preserve"><value>Gần như quang</value></data>
+  <data name="Code.2" xml:space="preserve"><value>Có mây rải rác</value></data>
+  <data name="Code.3" xml:space="preserve"><value>U ám</value></data>
+  <data name="Code.4" xml:space="preserve"><value>Khói</value></data>
+  <data name="Code.5" xml:space="preserve"><value>Mù khô</value></data>
+  <data name="Code.6" xml:space="preserve"><value>Bụi</value></data>
+  <data name="Code.7" xml:space="preserve"><value>Bão bụi</value></data>
+  <data name="Code.10" xml:space="preserve"><value>Sương mù nhẹ</value></data>
+  <data name="Code.18" xml:space="preserve"><value>Gió giật mạnh</value></data>
+  <data name="Code.19" xml:space="preserve"><value>Vòi rồng</value></data>
+  <data name="Code.38" xml:space="preserve"><value>Tuyết bị gió thổi</value></data>
+  <data name="Code.45" xml:space="preserve"><value>Sương mù</value></data>
+  <data name="Code.48" xml:space="preserve"><value>Sương mù đóng băng</value></data>
+  <data name="Code.51" xml:space="preserve"><value>Mưa phùn nhẹ</value></data>
+  <data name="Code.53" xml:space="preserve"><value>Mưa phùn vừa</value></data>
+  <data name="Code.55" xml:space="preserve"><value>Mưa phùn dày</value></data>
+  <data name="Code.56" xml:space="preserve"><value>Mưa phùn băng nhẹ</value></data>
+  <data name="Code.57" xml:space="preserve"><value>Mưa phùn băng dày</value></data>
+  <data name="Code.61" xml:space="preserve"><value>Mưa nhỏ</value></data>
+  <data name="Code.63" xml:space="preserve"><value>Mưa vừa</value></data>
+  <data name="Code.65" xml:space="preserve"><value>Mưa to</value></data>
+  <data name="Code.66" xml:space="preserve"><value>Mưa băng nhẹ</value></data>
+  <data name="Code.67" xml:space="preserve"><value>Mưa băng to</value></data>
+  <data name="Code.68" xml:space="preserve"><value>Mưa lẫn tuyết nhẹ</value></data>
+  <data name="Code.69" xml:space="preserve"><value>Mưa lẫn tuyết</value></data>
+  <data name="Code.71" xml:space="preserve"><value>Tuyết rơi nhẹ</value></data>
+  <data name="Code.73" xml:space="preserve"><value>Tuyết rơi vừa</value></data>
+  <data name="Code.75" xml:space="preserve"><value>Tuyết rơi dày</value></data>
+  <data name="Code.77" xml:space="preserve"><value>Hạt tuyết</value></data>
+  <data name="Code.79" xml:space="preserve"><value>Mưa hạt băng</value></data>
+  <data name="Code.80" xml:space="preserve"><value>Mưa rào nhẹ</value></data>
+  <data name="Code.81" xml:space="preserve"><value>Mưa rào vừa</value></data>
+  <data name="Code.82" xml:space="preserve"><value>Mưa rào rất to</value></data>
+  <data name="Code.85" xml:space="preserve"><value>Mưa tuyết nhẹ</value></data>
+  <data name="Code.86" xml:space="preserve"><value>Mưa tuyết to</value></data>
+  <data name="Code.95" xml:space="preserve"><value>Dông</value></data>
+  <data name="Code.96" xml:space="preserve"><value>Dông kèm mưa đá nhỏ</value></data>
+  <data name="Code.97" xml:space="preserve"><value>Dông mạnh</value></data>
+  <data name="Code.99" xml:space="preserve"><value>Dông kèm mưa đá lớn</value></data>
+  <data name="Code.Unknown" xml:space="preserve"><value>Không rõ</value></data>
+  <data name="Screen.High" xml:space="preserve"><value>Cao {0}</value></data>
+  <data name="Screen.Low" xml:space="preserve"><value>Thấp {0}</value></data>
+  <data name="Screen.Stale" xml:space="preserve"><value>Dữ liệu cũ · {0}</value></data>
+  <data name="Screen.NoData" xml:space="preserve"><value>Chưa có dữ liệu</value></data>
+  <data name="Screen.NoDataOffline" xml:space="preserve"><value>Chưa có dữ liệu · mất mạng</value></data>
+  <data name="Screen.NoDataDataError" xml:space="preserve"><value>Chưa có dữ liệu · lỗi dữ liệu</value></data>
+  <data name="Screen.NoDataAppError" xml:space="preserve"><value>Chưa có dữ liệu · lỗi app</value></data>
+  <data name="Screen.Zone" xml:space="preserve"><value>giờ {0}</value></data>
+  <data name="Screen.Humidity" xml:space="preserve"><value>Độ ẩm</value></data>
+  <data name="Screen.Wind" xml:space="preserve"><value>Gió</value></data>
+  <data name="Screen.Gust" xml:space="preserve"><value>{0} (giật {1})</value></data>
+  <data name="Screen.Pressure" xml:space="preserve"><value>Áp suất</value></data>
+  <data name="Screen.Uv" xml:space="preserve"><value>UV</value></data>
+  <data name="Screen.UvMax" xml:space="preserve"><value>max {0}</value></data>
+  <data name="Screen.DewPoint" xml:space="preserve"><value>Điểm sương</value></data>
+  <data name="Screen.Visibility" xml:space="preserve"><value>Tầm nhìn</value></data>
+  <data name="Screen.RainToday" xml:space="preserve"><value>Mưa hôm nay</value></data>
+  <data name="Screen.Now" xml:space="preserve"><value>Bây giờ</value></data>
+  <data name="Screen.Today" xml:space="preserve"><value>Hôm nay</value></data>
+  <data name="Screen.WeekDays" xml:space="preserve"><value>CN|T2|T3|T4|T5|T6|T7</value></data>
+  <data name="Screen.DayPattern" xml:space="preserve"><value>dd/MM</value></data>
+  <data name="Screen.DayLabel" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Screen.DayLength" xml:space="preserve"><value>{0} giờ {1} phút</value></data>
+  <data name="Screen.SunLine" xml:space="preserve"><value>Mọc {0} · Lặn {1} · Ngày dài {2}</value></data>
+  <data name="Screen.Hours" xml:space="preserve"><value>Theo giờ — {0} giờ tới</value></data>
+  <data name="Screen.Days" xml:space="preserve"><value>{0} ngày tới</value></data>
+  <data name="Screen.Loading" xml:space="preserve"><value>Đang tải…</value></data>
+  <data name="Screen.Locked" xml:space="preserve"><value>Vừa làm mới — mỗi địa điểm cách nhau ít nhất {0} giây.</value></data>
+  <data name="Weather.Title" xml:space="preserve"><value>Thời tiết</value></data>
+  <data name="Weather.Empty" xml:space="preserve"><value>Chưa có địa điểm — thêm ở Chỉnh sửa widget.</value></data>
+  <data name="Weather.OpenEdit" xml:space="preserve"><value>Mở Chỉnh sửa widget</value></data>
+  <data name="Weather.OpenSettings" xml:space="preserve"><value>Mở Cài đặt</value></data>
+  <data name="Weather.Refresh" xml:space="preserve"><value>Làm mới</value></data>
+  <data name="Weather.Retry" xml:space="preserve"><value>Thử lại</value></data>
+  <data name="Weather.Details" xml:space="preserve"><value>Thông số</value></data>
+  <data name="Weather.Sun" xml:space="preserve"><value>Mặt trời</value></data>
+  <data name="Error.MissingKey" xml:space="preserve"><value>Cần nhập key cho {0} trong Cài đặt.</value></data>
+  <data name="Error.BadKey" xml:space="preserve"><value>Key của {0} không hợp lệ hoặc chưa kích hoạt (HTTP {1}).</value></data>
+  <data name="Error.Quota" xml:space="preserve"><value>Hết hạn mức của {0} (HTTP {1}).</value></data>
+  <data name="Error.Rejected" xml:space="preserve"><value>{0} từ chối yêu cầu (HTTP {1}).</value></data>
+  <data name="Error.Cap" xml:space="preserve"><value>Đã chạm trần {0} lượt/ngày do app tự đặt để tránh bị OpenWeather tính tiền.</value></data>
+  <data name="Error.BadData" xml:space="preserve"><value>Máy chủ trả dữ liệu không đọc được.</value></data>
+  <data name="Error.NoConnection" xml:space="preserve"><value>Không kết nối được tới máy chủ.</value></data>
+  <data name="Config.Unreadable" xml:space="preserve"><value>Không đọc được cấu hình: {0}</value></data>
+  <data name="Config.Empty" xml:space="preserve"><value>Cấu hình rỗng.</value></data>
+  <data name="Config.Schema" xml:space="preserve"><value>Phiên bản cấu hình {0} không được hỗ trợ (app hiểu tới {1}).</value></data>
+  <data name="Config.NoPlace" xml:space="preserve"><value>Cần ít nhất 1 địa điểm.</value></data>
+  <data name="Config.TooMany" xml:space="preserve"><value>Tối đa {0} địa điểm, cấu hình có {1}.</value></data>
+  <data name="Config.Interval" xml:space="preserve"><value>Chu kỳ làm mới phải trong 30–60 phút, cấu hình là {0}.</value></data>
+  <data name="Config.Provider" xml:space="preserve"><value>Nguồn thời tiết '{0}' không được hỗ trợ.</value></data>
+  <data name="Config.Language" xml:space="preserve"><value>Ngôn ngữ '{0}' không được hỗ trợ.</value></data>
+  <data name="Config.MissingId" xml:space="preserve"><value>Địa điểm thiếu id.</value></data>
+  <data name="Config.DuplicateId" xml:space="preserve"><value>Trùng id địa điểm '{0}'.</value></data>
+  <data name="Config.BadName" xml:space="preserve"><value>Tên hiển thị của '{0}' phải có 1–{1} ký tự.</value></data>
+  <data name="Config.BadLatitude" xml:space="preserve"><value>Vĩ độ của '{0}' sai.</value></data>
+  <data name="Config.BadLongitude" xml:space="preserve"><value>Kinh độ của '{0}' sai.</value></data>
+  <data name="CodeShort.2" xml:space="preserve"><value>Có mây rải rác</value></data>
+  <data name="CodeShort.7" xml:space="preserve"><value>Bão bụi</value></data>
+  <data name="CodeShort.48" xml:space="preserve"><value>Sương mù băng</value></data>
+  <data name="CodeShort.56" xml:space="preserve"><value>Mưa phùn băng nhẹ</value></data>
+  <data name="CodeShort.57" xml:space="preserve"><value>Mưa phùn băng dày</value></data>
+  <data name="CodeShort.66" xml:space="preserve"><value>Mưa băng nhẹ</value></data>
+  <data name="CodeShort.67" xml:space="preserve"><value>Mưa băng to</value></data>
+  <data name="CodeShort.68" xml:space="preserve"><value>Mưa lẫn tuyết nhẹ</value></data>
+  <data name="CodeShort.80" xml:space="preserve"><value>Mưa rào nhẹ</value></data>
+  <data name="CodeShort.81" xml:space="preserve"><value>Mưa rào vừa</value></data>
+  <data name="CodeShort.82" xml:space="preserve"><value>Mưa rào rất to</value></data>
+  <data name="CodeShort.85" xml:space="preserve"><value>Mưa tuyết nhẹ</value></data>
+  <data name="CodeShort.86" xml:space="preserve"><value>Mưa tuyết to</value></data>
+  <data name="CodeShort.96" xml:space="preserve"><value>Dông, mưa đá nhỏ</value></data>
+  <data name="CodeShort.99" xml:space="preserve"><value>Dông, mưa đá lớn</value></data>
+  <data name="Edit.Title" xml:space="preserve"><value>Chỉnh sửa widget</value></data>
+  <data name="Edit.RefreshStatus" xml:space="preserve"><value>Làm mới trạng thái</value></data>
+  <data name="Edit.Save" xml:space="preserve"><value>Lưu</value></data>
+  <data name="Edit.OpenLock" xml:space="preserve"><value>Mở cài đặt màn hình khoá</value></data>
+  <data name="Edit.OpenLockFailed" xml:space="preserve"><value>Không mở được Settings. Mở tay: Settings → Personalization → Lock screen.</value></data>
+  <data name="Edit.PinNote" xml:space="preserve"><value>Ghim/bỏ ghim widget làm ở Settings → Lock screen; app không tự làm được.</value></data>
+  <data name="Edit.Step1" xml:space="preserve"><value>① Địa điểm</value></data>
+  <data name="Edit.Step2" xml:space="preserve"><value>② Thông tin</value></data>
+  <data name="Edit.Step3" xml:space="preserve"><value>③ Ngoại hình</value></data>
+  <data name="Edit.StepFor" xml:space="preserve"><value>{0} — cho "{1}"</value></data>
+  <data name="Edit.AddFirst" xml:space="preserve"><value>Thêm địa điểm ở bước 1.</value></data>
+  <data name="Edit.ConfigBroken" xml:space="preserve"><value>config.json hỏng, chưa nạp được: {0} Lưu sẽ ghi đè.</value></data>
+  <data name="Edit.NameEmpty" xml:space="preserve"><value>Tên hiển thị không được để trống.</value></data>
+  <data name="Edit.Saved" xml:space="preserve"><value>Đã lưu lúc {0}. Widget đang chạy tự cập nhật; nếu không, thẻ đổi ở lần Windows hiện kế tiếp (vd. khi khoá máy).</value></data>
+  <data name="Edit.SaveFailed" xml:space="preserve"><value>Lưu lỗi: {0}</value></data>
+  <data name="Edit.Unsaved" xml:space="preserve"><value>Có thay đổi chưa lưu.</value></data>
+  <data name="Edit.Summary" xml:space="preserve"><value>{0}/{1} địa điểm · {2} · Widget ~{3} lượt/ngày (ước tính) · App hôm nay {4} lượt</value></data>
+  <data name="Edit.Pinned" xml:space="preserve"><value>{0} widget đang ghim</value></data>
+  <data name="Edit.PinnedUnknown" xml:space="preserve"><value>không đọc được số widget ghim</value></data>
+  <data name="Edit.QuotaKeyed" xml:space="preserve"><value>Nguồn {0}: widget dùng {1} lượt mỗi lần làm mới một địa điểm (hạn mức: {2}).</value></data>
+  <data name="Edit.QuotaOpen" xml:space="preserve"><value>Open-Meteo: mốc an toàn {0} lượt/ngày cho widget, {1} lượt/ngày cho app; trần của họ {2}/ngày. Chỉ cảnh báo, không chặn.</value></data>
+  <data name="Edit.QuotaOver" xml:space="preserve"><value>Vượt mốc: nên chọn chu kỳ 60 phút trong Cài đặt.</value></data>
+  <data name="Edit.Slots" xml:space="preserve"><value>Widget theo ô:</value></data>
+  <data name="Edit.Slot" xml:space="preserve"><value>Ô {0} · {1} · {2}</value></data>
+  <data name="Edit.SlotUsed" xml:space="preserve"><value>đã gán widget</value></data>
+  <data name="Edit.SlotFree" xml:space="preserve"><value>chưa ghim</value></data>
+  <data name="Edit.SlotExtra" xml:space="preserve"><value>(có widget ở ô chưa có địa điểm — thẻ hướng dẫn)</value></data>
+  <data name="Edit.AddPlace" xml:space="preserve"><value>Thêm địa điểm</value></data>
+  <data name="Edit.SearchHint" xml:space="preserve"><value>Tên thành phố (vd. Paris, Tokyo)</value></data>
+  <data name="Edit.Search" xml:space="preserve"><value>Tìm</value></data>
+  <data name="Edit.Add" xml:space="preserve"><value>Thêm</value></data>
+  <data name="Edit.Up" xml:space="preserve"><value>▲ Lên</value></data>
+  <data name="Edit.Down" xml:space="preserve"><value>▼ Xuống</value></data>
+  <data name="Edit.Remove" xml:space="preserve"><value>Xoá</value></data>
+  <data name="Edit.ListNote" xml:space="preserve"><value>Danh sách (tối đa {0}). Thứ tự quyết định widget nào hiện địa điểm nào: địa điểm 1 ở widget ghim đầu tiên, địa điểm 2 ở widget thứ hai… Thứ tự trên màn hình khoá do Settings của Windows quyết định.</value></data>
+  <data name="Edit.Selected" xml:space="preserve"><value>Địa điểm đang chọn: ô {0} · {1}</value></data>
+  <data name="Edit.Name" xml:space="preserve"><value>Tên hiển thị (tối đa {0} ký tự)</value></data>
+  <data name="Edit.CardLanguage" xml:space="preserve"><value>Ngôn ngữ thẻ</value></data>
+  <data name="Edit.FollowApp" xml:space="preserve"><value>Theo ứng dụng ({0})</value></data>
+  <data name="Edit.MinChars" xml:space="preserve"><value>Nhập ít nhất 2 ký tự.</value></data>
+  <data name="Edit.Searching" xml:space="preserve"><value>Đang tìm…</value></data>
+  <data name="Edit.NotFound" xml:space="preserve"><value>Không tìm thấy.</value></data>
+  <data name="Edit.Found" xml:space="preserve"><value>{0} kết quả — chọn 1 rồi bấm Thêm.</value></data>
+  <data name="Edit.SearchFailed" xml:space="preserve"><value>Tìm lỗi: {0}</value></data>
+  <data name="Edit.Added" xml:space="preserve"><value>Đã thêm {0}. Bấm Lưu để áp dụng.</value></data>
+  <data name="Edit.Condition" xml:space="preserve"><value>Trạng thái thời tiết bằng chữ (icon luôn có)</value></data>
+  <data name="Edit.DetailNote" xml:space="preserve"><value>Mục phụ — xếp thứ tự ưu tiên. Thẻ small chỉ đủ chỗ cho {0} mục đầu; mục bật sau đó được đánh dấu bên dưới và không hiện. Nhiệt độ và giờ cập nhật luôn có.</value></data>
+  <data name="Edit.Shown" xml:space="preserve"><value>✓ hiện trên thẻ (mục {0})</value></data>
+  <data name="Edit.NoRoom" xml:space="preserve"><value>⚠ Không đủ chỗ trên thẻ small, sẽ không hiện</value></data>
+  <data name="Metric.HighLow" xml:space="preserve"><value>Cao/thấp trong ngày</value></data>
+  <data name="Metric.PrecipitationChance" xml:space="preserve"><value>Khả năng mưa (ngày)</value></data>
+  <data name="Metric.FeelsLike" xml:space="preserve"><value>Nhiệt độ cảm nhận</value></data>
+  <data name="Metric.Humidity" xml:space="preserve"><value>Độ ẩm</value></data>
+  <data name="Metric.Wind" xml:space="preserve"><value>Gió (tốc độ + hướng)</value></data>
+  <data name="Metric.Pressure" xml:space="preserve"><value>Áp suất</value></data>
+  <data name="Metric.UvIndex" xml:space="preserve"><value>Chỉ số UV</value></data>
+  <data name="Metric.SunriseSunset" xml:space="preserve"><value>Mặt trời mọc/lặn</value></data>
+  <data name="Look.Color" xml:space="preserve"><value>Màu nhiệt độ + trạng thái</value></data>
+  <data name="Look.Default" xml:space="preserve"><value>Mặc định</value></data>
+  <data name="Look.Accent" xml:space="preserve"><value>Nhấn</value></data>
+  <data name="Look.Good" xml:space="preserve"><value>Xanh lá</value></data>
+  <data name="Look.Warning" xml:space="preserve"><value>Hổ phách</value></data>
+  <data name="Look.Attention" xml:space="preserve"><value>Đỏ</value></data>
+  <data name="Look.Size" xml:space="preserve"><value>Cỡ chữ (nhiệt độ + cột phải)</value></data>
+  <data name="Look.Small" xml:space="preserve"><value>Nhỏ</value></data>
+  <data name="Look.Bold" xml:space="preserve"><value>Chữ đậm (nhiệt độ + trạng thái)</value></data>
+  <data name="Look.On" xml:space="preserve"><value>Bật</value></data>
+  <data name="Look.Off" xml:space="preserve"><value>Tắt</value></data>
+  <data name="Look.FontNote" xml:space="preserve"><value>ℹ Phông chữ: không đổi được trên lock screen (host bỏ qua).</value></data>
+  <data name="Look.AlertNote" xml:space="preserve"><value>ℹ Dòng Cũ / Mất mạng / Lỗi dữ liệu giữ màu cảnh báo riêng, không theo núm màu.</value></data>
+  <data name="Look.ApplyAll" xml:space="preserve"><value>Áp ngoại hình này cho mọi địa điểm</value></data>
+  <data name="Preview.Title" xml:space="preserve"><value>Xem trước thẻ</value></data>
+  <data name="Preview.Note" xml:space="preserve"><value>Mô phỏng — kết quả thật là lock screen</value></data>
+  <data name="Preview.Empty" xml:space="preserve"><value>Chưa có địa điểm.</value></data>
+  <data name="Preview.Place" xml:space="preserve"><value>Địa điểm: {0} (ô {1})</value></data>
+  <data name="Preview.Sample" xml:space="preserve"><value>Dữ liệu mẫu (widget chưa có dữ liệu cho địa điểm này)</value></data>
+  <data name="Preview.Source" xml:space="preserve"><value>Dữ liệu: cache của widget {0} (giờ máy)</value></data>
+  <data name="Preview.Failed" xml:space="preserve"><value>Không dựng được xem trước: {0}</value></data>
+  <data name="Preview.Unsupported" xml:space="preserve"><value>[{0}: chưa hỗ trợ trong xem trước]</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>Cài đặt</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>Ngôn ngữ</value></data>
+  <data name="Settings.LanguageAuto" xml:space="preserve"><value>Theo Windows ({0})</value></data>
+  <data name="Settings.SourceGroup" xml:space="preserve"><value>Nguồn dữ liệu</value></data>
+  <data name="Settings.Source" xml:space="preserve"><value>Nguồn thời tiết</value></data>
+  <data name="Settings.KeyRequired" xml:space="preserve"><value>{0} (cần key)</value></data>
+  <data name="Settings.Unverified" xml:space="preserve"><value>Nguồn này chưa được kiểm bằng tài khoản thật.</value></data>
+  <data name="Settings.KeyedHidden" xml:space="preserve"><value>Các nguồn cần key riêng chưa bật trong bản này.</value></data>
+  <data name="Settings.Key" xml:space="preserve"><value>API key</value></data>
+  <data name="Settings.SaveKey" xml:space="preserve"><value>Lưu key</value></data>
+  <data name="Settings.TestKey" xml:space="preserve"><value>Kiểm tra key</value></data>
+  <data name="Settings.DeleteKey" xml:space="preserve"><value>Xoá key</value></data>
+  <data name="Settings.KeySaved" xml:space="preserve"><value>Đã lưu key (mã hoá theo tài khoản Windows của bạn).</value></data>
+  <data name="Settings.KeyDeleted" xml:space="preserve"><value>Đã xoá key.</value></data>
+  <data name="Settings.KeyBad" xml:space="preserve"><value>Key không đúng dạng (có khoảng trắng hoặc ký tự lạ).</value></data>
+  <data name="Settings.KeyTesting" xml:space="preserve"><value>Đang kiểm tra…</value></data>
+  <data name="Settings.KeyOk" xml:space="preserve"><value>✓ Key dùng được.</value></data>
+  <data name="Settings.KeySaveFailed" xml:space="preserve"><value>Không lưu được key: {0}</value></data>
+  <data name="Settings.KeyTestFailed" xml:space="preserve"><value>Lỗi app khi kiểm tra key.</value></data>
+  <data name="Settings.KeyHintSaved" xml:space="preserve"><value>Đã lưu key. Nhập key mới để thay.</value></data>
+  <data name="Settings.KeyHintEmpty" xml:space="preserve"><value>Dán key vào đây</value></data>
+  <data name="Settings.KeyLink" xml:space="preserve"><value>Tạo / xem API key tại {0}</value></data>
+  <data name="Settings.Signup" xml:space="preserve"><value>Chưa có tài khoản? Đăng ký</value></data>
+  <data name="Settings.FreeLimit" xml:space="preserve"><value>Giới hạn miễn phí: {0}</value></data>
+  <data name="Settings.ForecastDays" xml:space="preserve"><value>Dự báo: {0} ngày</value></data>
+  <data name="Settings.LookGroup" xml:space="preserve"><value>Diện mạo</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>Giao diện app</value></data>
+  <data name="Settings.ThemeSystem" xml:space="preserve"><value>Theo Windows</value></data>
+  <data name="Settings.ThemeLight" xml:space="preserve"><value>Sáng</value></data>
+  <data name="Settings.ThemeDark" xml:space="preserve"><value>Tối</value></data>
+  <data name="Settings.NewPlaces" xml:space="preserve"><value>Ngoại hình thẻ cho địa điểm thêm mới</value></data>
+  <data name="Settings.UpdateGroup" xml:space="preserve"><value>Cập nhật</value></data>
+  <data name="Settings.Interval" xml:space="preserve"><value>Chu kỳ làm mới widget</value></data>
+  <data name="Settings.Minutes" xml:space="preserve"><value>{0} phút</value></data>
+  <data name="Settings.Estimate" xml:space="preserve"><value>Ước tính widget: ~{0} lượt/ngày (mốc {1}).</value></data>
+  <data name="Settings.EstimateOver" xml:space="preserve"><value>Vượt mốc của nguồn này, nên chọn 60 phút.</value></data>
+  <data name="Settings.Units" xml:space="preserve"><value>Đơn vị</value></data>
+  <data name="Settings.Temperature" xml:space="preserve"><value>Nhiệt độ</value></data>
+  <data name="Settings.Wind" xml:space="preserve"><value>Gió</value></data>
+  <data name="Settings.Pressure" xml:space="preserve"><value>Áp suất</value></data>
+  <data name="Settings.Distance" xml:space="preserve"><value>Tầm nhìn</value></data>
+  <data name="Settings.About" xml:space="preserve"><value>Giới thiệu</value></data>
+  <data name="Settings.Version" xml:space="preserve"><value>Phiên bản {0}</value></data>
+  <data name="Settings.License" xml:space="preserve"><value>Giấy phép MIT. Icon thời tiết: Fluent Emoji của Microsoft (giấy phép MIT).</value></data>
+  <data name="Settings.OpenLogs" xml:space="preserve"><value>Mở thư mục log</value></data>
+  <data name="Settings.Saved" xml:space="preserve"><value>Đã lưu lúc {0}.</value></data>
+  <data name="Settings.NotSaved" xml:space="preserve"><value>Chưa lưu được: {0}</value></data>
+  <data name="Settings.ConfigBroken" xml:space="preserve"><value>config.json hỏng: {0}</value></data>
+  <data name="Provider.open-meteo.About" xml:space="preserve"><value>Nguồn mặc định, không cần key. Kết hợp mô hình của nhiều cơ quan khí tượng quốc gia.</value></data>
+  <data name="Provider.open-meteo.Limits" xml:space="preserve"><value>10.000 lượt/ngày, phi thương mại</value></data>
+  <data name="Provider.weatherapi.About" xml:space="preserve"><value>Dự báo toàn cầu. Bản miễn phí chỉ có 3 ngày dự báo.</value></data>
+  <data name="Provider.weatherapi.Limits" xml:space="preserve"><value>100.000 lượt/tháng, không cần thẻ</value></data>
+  <data name="Provider.weatherapi.Note" xml:space="preserve"><value>Theo điều khoản của họ, dữ liệu quá 60 phút không được hiển thị: mất mạng lâu thì thẻ báo "Chưa có dữ liệu".</value></data>
+  <data name="Provider.weatherapi.Disclaimer" xml:space="preserve"><value>Dữ liệu chỉ để tham khảo, không bảo đảm chính xác</value></data>
+  <data name="Provider.openweather.About" xml:space="preserve"><value>One Call API 4.0, dự báo 8 ngày. Cần gói "One Call by Call" trong tài khoản OpenWeather.</value></data>
+  <data name="Provider.openweather.Limits" xml:space="preserve"><value>1.000 lượt/ngày, CẦN thông tin thanh toán</value></data>
+  <data name="Provider.openweather.Note" xml:space="preserve"><value>⚠ Quá 1.000 lượt/ngày OpenWeather sẽ TÍNH TIỀN. Hãy vào tài khoản OpenWeather hạ giới hạn lượt/ngày xuống 1.000 (mặc định là 2.000). App tự dừng ở 900 lượt/ngày nhưng không biết lượt nơi khác dùng cùng key. Key mới có thể mất tới 2 giờ mới chạy.</value></data>
+  <data name="Provider.visual-crossing.About" xml:space="preserve"><value>Dự báo tới 15 ngày (app hiện 10).</value></data>
+  <data name="Provider.visual-crossing.Limits" xml:space="preserve"><value>1.000 bản ghi/ngày</value></data>
+  <data name="Provider.visual-crossing.Note" xml:space="preserve"><value>Xem dự báo theo giờ có thể tốn nhiều bản ghi hơn một lượt làm mới thẻ.</value></data>
+  <data name="Provider.tomorrow-io.About" xml:space="preserve"><value>Dự báo 5 ngày, theo giờ 120 giờ.</value></data>
+  <data name="Provider.tomorrow-io.Limits" xml:space="preserve"><value>500 lượt/ngày, 25 lượt/giờ, 3 lượt/giây</value></data>
+  <data name="Provider.tomorrow-io.Note" xml:space="preserve"><value>Giới hạn 25 lượt/giờ khá thấp: với 4 địa điểm nên dùng chu kỳ 60 phút.</value></data>
+  <data name="Provider.pirate-weather.About" xml:space="preserve"><value>Dữ liệu mở từ NOAA, dự báo 8 ngày.</value></data>
+  <data name="Provider.pirate-weather.Limits" xml:space="preserve"><value>10.000 lượt/tháng</value></data>
+  <data name="Provider.pirate-weather.Note" xml:space="preserve"><value>Đăng ký xong có thể phải chờ tới 20 phút key mới chạy.</value></data>
+</root>

@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Card.FeelsLike" xml:space="preserve"><value>體感 {0}</value></data>
+  <data name="Card.HighLow" xml:space="preserve"><value>最高 {0} · 最低 {1}</value></data>
+  <data name="Card.Humidity" xml:space="preserve"><value>濕度 {0}%</value></data>
+  <data name="Card.Wind" xml:space="preserve"><value>風 {0} {1}</value></data>
+  <data name="Card.Compass" xml:space="preserve"><value>北|東北|東|東南|南|西南|西|西北</value></data>
+  <data name="Card.Pressure" xml:space="preserve"><value>氣壓 {0}</value></data>
+  <data name="Card.Uv" xml:space="preserve"><value>紫外線 {0}</value></data>
+  <data name="Card.Rain" xml:space="preserve"><value>降雨 {0}%</value></data>
+  <data name="Card.Sun" xml:space="preserve"><value>日出 {0} · 日落 {1}</value></data>
+  <data name="Card.Updated" xml:space="preserve"><value>更新於 {0}</value></data>
+  <data name="Card.Stale" xml:space="preserve"><value>已過期 · {0}</value></data>
+  <data name="Card.Offline" xml:space="preserve"><value>離線 · {0} 的資料</value></data>
+  <data name="Card.DataError" xml:space="preserve"><value>資料錯誤 · {0}</value></data>
+  <data name="Card.AppError" xml:space="preserve"><value>應用程式錯誤 · {0}</value></data>
+  <data name="Card.NoData" xml:space="preserve"><value>尚無資料，請開啟應用程式進行設定</value></data>
+  <data name="Card.NoPlace" xml:space="preserve"><value>此小工具尚未設定地點，請在應用程式中新增</value></data>
+  <data name="Unit.C" xml:space="preserve"><value>°C</value></data>
+  <data name="Unit.F" xml:space="preserve"><value>°F</value></data>
+  <data name="Unit.KilometersPerHour" xml:space="preserve"><value>km/h</value></data>
+  <data name="Unit.MetersPerSecond" xml:space="preserve"><value>m/s</value></data>
+  <data name="Unit.MilesPerHour" xml:space="preserve"><value>mph</value></data>
+  <data name="Unit.Hectopascal" xml:space="preserve"><value>hPa</value></data>
+  <data name="Unit.InchOfMercury" xml:space="preserve"><value>inHg</value></data>
+  <data name="Unit.MillimeterOfMercury" xml:space="preserve"><value>mmHg</value></data>
+  <data name="Unit.Kilometers" xml:space="preserve"><value>km</value></data>
+  <data name="Unit.Miles" xml:space="preserve"><value>mi</value></data>
+  <data name="Unit.Meters" xml:space="preserve"><value>m</value></data>
+  <data name="Unit.Percent" xml:space="preserve"><value>{0}%</value></data>
+  <data name="Code.0" xml:space="preserve"><value>晴</value></data>
+  <data name="Code.1" xml:space="preserve"><value>大致晴朗</value></data>
+  <data name="Code.2" xml:space="preserve"><value>局部多雲</value></data>
+  <data name="Code.3" xml:space="preserve"><value>陰</value></data>
+  <data name="Code.4" xml:space="preserve"><value>煙</value></data>
+  <data name="Code.5" xml:space="preserve"><value>霾</value></data>
+  <data name="Code.6" xml:space="preserve"><value>浮塵</value></data>
+  <data name="Code.7" xml:space="preserve"><value>揚沙</value></data>
+  <data name="Code.10" xml:space="preserve"><value>薄霧</value></data>
+  <data name="Code.18" xml:space="preserve"><value>颮</value></data>
+  <data name="Code.19" xml:space="preserve"><value>龍捲風</value></data>
+  <data name="Code.38" xml:space="preserve"><value>吹雪</value></data>
+  <data name="Code.45" xml:space="preserve"><value>霧</value></data>
+  <data name="Code.48" xml:space="preserve"><value>霧淞</value></data>
+  <data name="Code.51" xml:space="preserve"><value>小毛毛雨</value></data>
+  <data name="Code.53" xml:space="preserve"><value>毛毛雨</value></data>
+  <data name="Code.55" xml:space="preserve"><value>大毛毛雨</value></data>
+  <data name="Code.56" xml:space="preserve"><value>小凍毛毛雨</value></data>
+  <data name="Code.57" xml:space="preserve"><value>大凍毛毛雨</value></data>
+  <data name="Code.61" xml:space="preserve"><value>小雨</value></data>
+  <data name="Code.63" xml:space="preserve"><value>中雨</value></data>
+  <data name="Code.65" xml:space="preserve"><value>大雨</value></data>
+  <data name="Code.66" xml:space="preserve"><value>小凍雨</value></data>
+  <data name="Code.67" xml:space="preserve"><value>大凍雨</value></data>
+  <data name="Code.68" xml:space="preserve"><value>小雨夾雪</value></data>
+  <data name="Code.69" xml:space="preserve"><value>雨夾雪</value></data>
+  <data name="Code.71" xml:space="preserve"><value>小雪</value></data>
+  <data name="Code.73" xml:space="preserve"><value>中雪</value></data>
+  <data name="Code.75" xml:space="preserve"><value>大雪</value></data>
+  <data name="Code.77" xml:space="preserve"><value>米雪</value></data>
+  <data name="Code.79" xml:space="preserve"><value>冰珠</value></data>
+  <data name="Code.80" xml:space="preserve"><value>小陣雨</value></data>
+  <data name="Code.81" xml:space="preserve"><value>陣雨</value></data>
+  <data name="Code.82" xml:space="preserve"><value>強陣雨</value></data>
+  <data name="Code.85" xml:space="preserve"><value>小陣雪</value></data>
+  <data name="Code.86" xml:space="preserve"><value>大陣雪</value></data>
+  <data name="Code.95" xml:space="preserve"><value>雷雨</value></data>
+  <data name="Code.96" xml:space="preserve"><value>雷雨伴小冰雹</value></data>
+  <data name="Code.97" xml:space="preserve"><value>強雷雨</value></data>
+  <data name="Code.99" xml:space="preserve"><value>雷雨伴大冰雹</value></data>
+  <data name="Code.Unknown" xml:space="preserve"><value>未知</value></data>
+  <data name="Screen.High" xml:space="preserve"><value>最高 {0}</value></data>
+  <data name="Screen.Low" xml:space="preserve"><value>最低 {0}</value></data>
+  <data name="Screen.Stale" xml:space="preserve"><value>資料已過期 · {0}</value></data>
+  <data name="Screen.NoData" xml:space="preserve"><value>尚無資料</value></data>
+  <data name="Screen.NoDataOffline" xml:space="preserve"><value>尚無資料 · 離線</value></data>
+  <data name="Screen.NoDataDataError" xml:space="preserve"><value>尚無資料 · 資料錯誤</value></data>
+  <data name="Screen.NoDataAppError" xml:space="preserve"><value>尚無資料 · 應用程式錯誤</value></data>
+  <data name="Screen.Zone" xml:space="preserve"><value>{0} 時間</value></data>
+  <data name="Screen.Humidity" xml:space="preserve"><value>濕度</value></data>
+  <data name="Screen.Wind" xml:space="preserve"><value>風</value></data>
+  <data name="Screen.Gust" xml:space="preserve"><value>{0}（陣風 {1}）</value></data>
+  <data name="Screen.Pressure" xml:space="preserve"><value>氣壓</value></data>
+  <data name="Screen.Uv" xml:space="preserve"><value>紫外線</value></data>
+  <data name="Screen.UvMax" xml:space="preserve"><value>最高 {0}</value></data>
+  <data name="Screen.DewPoint" xml:space="preserve"><value>露點</value></data>
+  <data name="Screen.Visibility" xml:space="preserve"><value>能見度</value></data>
+  <data name="Screen.RainToday" xml:space="preserve"><value>今日降雨機率</value></data>
+  <data name="Screen.Now" xml:space="preserve"><value>現在</value></data>
+  <data name="Screen.Today" xml:space="preserve"><value>今天</value></data>
+  <data name="Screen.WeekDays" xml:space="preserve"><value>週日|週一|週二|週三|週四|週五|週六</value></data>
+  <data name="Screen.DayPattern" xml:space="preserve"><value>M/d</value></data>
+  <data name="Screen.DayLabel" xml:space="preserve"><value>{0} {1}</value></data>
+  <data name="Screen.DayLength" xml:space="preserve"><value>{0} 小時 {1} 分</value></data>
+  <data name="Screen.SunLine" xml:space="preserve"><value>日出 {0} · 日落 {1} · 晝長 {2}</value></data>
+  <data name="Screen.Hours" xml:space="preserve"><value>逐小時 — 未來 {0} 小時</value></data>
+  <data name="Screen.Days" xml:space="preserve"><value>未來 {0} 天</value></data>
+  <data name="Screen.Loading" xml:space="preserve"><value>正在載入…</value></data>
+  <data name="Screen.Locked" xml:space="preserve"><value>剛剛重新整理過，每個地點至少間隔 {0} 秒。</value></data>
+  <data name="Weather.Title" xml:space="preserve"><value>天氣</value></data>
+  <data name="Weather.Empty" xml:space="preserve"><value>尚無地點，請在「編輯小工具」中新增。</value></data>
+  <data name="Weather.OpenEdit" xml:space="preserve"><value>開啟「編輯小工具」</value></data>
+  <data name="Weather.OpenSettings" xml:space="preserve"><value>開啟設定</value></data>
+  <data name="Weather.Refresh" xml:space="preserve"><value>重新整理</value></data>
+  <data name="Weather.Retry" xml:space="preserve"><value>重試</value></data>
+  <data name="Weather.Details" xml:space="preserve"><value>詳細資訊</value></data>
+  <data name="Weather.Sun" xml:space="preserve"><value>日出日落</value></data>
+  <data name="Error.MissingKey" xml:space="preserve"><value>請在設定中輸入 {0} 的金鑰。</value></data>
+  <data name="Error.BadKey" xml:space="preserve"><value>{0} 的金鑰無效或尚未啟用 (HTTP {1})。</value></data>
+  <data name="Error.Quota" xml:space="preserve"><value>{0} 的配額已用完 (HTTP {1})。</value></data>
+  <data name="Error.Rejected" xml:space="preserve"><value>{0} 拒絕了要求 (HTTP {1})。</value></data>
+  <data name="Error.Cap" xml:space="preserve"><value>已達到應用程式自設的每日 {0} 次上限，以免 OpenWeather 收費。</value></data>
+  <data name="Error.BadData" xml:space="preserve"><value>伺服器傳回了無法讀取的資料。</value></data>
+  <data name="Error.NoConnection" xml:space="preserve"><value>無法連線到伺服器。</value></data>
+  <data name="Config.Unreadable" xml:space="preserve"><value>無法讀取設定檔：{0}</value></data>
+  <data name="Config.Empty" xml:space="preserve"><value>設定檔是空的。</value></data>
+  <data name="Config.Schema" xml:space="preserve"><value>不支援設定檔版本 {0}（最高支援 {1}）。</value></data>
+  <data name="Config.NoPlace" xml:space="preserve"><value>至少需要一個地點。</value></data>
+  <data name="Config.TooMany" xml:space="preserve"><value>最多 {0} 個地點，目前有 {1} 個。</value></data>
+  <data name="Config.Interval" xml:space="preserve"><value>重新整理間隔必須為 30–60 分鐘，目前為 {0}。</value></data>
+  <data name="Config.Provider" xml:space="preserve"><value>不支援天氣來源「{0}」。</value></data>
+  <data name="Config.Language" xml:space="preserve"><value>不支援語言「{0}」。</value></data>
+  <data name="Config.MissingId" xml:space="preserve"><value>有地點缺少 ID。</value></data>
+  <data name="Config.DuplicateId" xml:space="preserve"><value>地點 ID「{0}」重複。</value></data>
+  <data name="Config.BadName" xml:space="preserve"><value>「{0}」的顯示名稱必須為 1–{1} 個字元。</value></data>
+  <data name="Config.BadLatitude" xml:space="preserve"><value>「{0}」的緯度有誤。</value></data>
+  <data name="Config.BadLongitude" xml:space="preserve"><value>「{0}」的經度有誤。</value></data>
+  <data name="CodeShort.2" xml:space="preserve"><value>局部多雲</value></data>
+  <data name="CodeShort.7" xml:space="preserve"><value>揚沙</value></data>
+  <data name="CodeShort.48" xml:space="preserve"><value>霧淞</value></data>
+  <data name="CodeShort.56" xml:space="preserve"><value>小凍毛毛雨</value></data>
+  <data name="CodeShort.57" xml:space="preserve"><value>大凍毛毛雨</value></data>
+  <data name="CodeShort.66" xml:space="preserve"><value>小凍雨</value></data>
+  <data name="CodeShort.67" xml:space="preserve"><value>大凍雨</value></data>
+  <data name="CodeShort.68" xml:space="preserve"><value>小雨夾雪</value></data>
+  <data name="CodeShort.80" xml:space="preserve"><value>小陣雨</value></data>
+  <data name="CodeShort.81" xml:space="preserve"><value>陣雨</value></data>
+  <data name="CodeShort.82" xml:space="preserve"><value>強陣雨</value></data>
+  <data name="CodeShort.85" xml:space="preserve"><value>小陣雪</value></data>
+  <data name="CodeShort.86" xml:space="preserve"><value>大陣雪</value></data>
+  <data name="CodeShort.96" xml:space="preserve"><value>雷雨伴小冰雹</value></data>
+  <data name="CodeShort.99" xml:space="preserve"><value>雷雨伴大冰雹</value></data>
+  <data name="Edit.Title" xml:space="preserve"><value>編輯小工具</value></data>
+  <data name="Edit.RefreshStatus" xml:space="preserve"><value>重新整理狀態</value></data>
+  <data name="Edit.Save" xml:space="preserve"><value>儲存</value></data>
+  <data name="Edit.OpenLock" xml:space="preserve"><value>開啟鎖定畫面設定</value></data>
+  <data name="Edit.OpenLockFailed" xml:space="preserve"><value>無法開啟設定。請手動開啟：設定 → 個人化 → 鎖定畫面。</value></data>
+  <data name="Edit.PinNote" xml:space="preserve"><value>請在「設定 → 鎖定畫面」中新增或移除小工具，應用程式無法代為操作。</value></data>
+  <data name="Edit.Step1" xml:space="preserve"><value>① 地點</value></data>
+  <data name="Edit.Step2" xml:space="preserve"><value>② 資訊</value></data>
+  <data name="Edit.Step3" xml:space="preserve"><value>③ 外觀</value></data>
+  <data name="Edit.StepFor" xml:space="preserve"><value>{0} —「{1}」</value></data>
+  <data name="Edit.AddFirst" xml:space="preserve"><value>請在步驟 1 新增地點。</value></data>
+  <data name="Edit.ConfigBroken" xml:space="preserve"><value>config.json 已損毀，未能載入：{0} 儲存將覆寫該檔案。</value></data>
+  <data name="Edit.NameEmpty" xml:space="preserve"><value>顯示名稱不能空白。</value></data>
+  <data name="Edit.Saved" xml:space="preserve"><value>已於 {0} 儲存。執行中的小工具會自動更新；否則會在下次顯示時（例如鎖定電腦時）更新。</value></data>
+  <data name="Edit.SaveFailed" xml:space="preserve"><value>儲存失敗：{0}</value></data>
+  <data name="Edit.Unsaved" xml:space="preserve"><value>有未儲存的變更。</value></data>
+  <data name="Edit.Summary" xml:space="preserve"><value>地點 {0}/{1} · {2} · 小工具約 {3} 次/天（估算） · 應用程式今日 {4} 次</value></data>
+  <data name="Edit.Pinned" xml:space="preserve"><value>已新增小工具 {0} 個</value></data>
+  <data name="Edit.PinnedUnknown" xml:space="preserve"><value>已新增小工具數不明</value></data>
+  <data name="Edit.QuotaKeyed" xml:space="preserve"><value>來源 {0}：每次重新整理一個地點使用 {1} 次（限額：{2}）。</value></data>
+  <data name="Edit.QuotaOpen" xml:space="preserve"><value>Open-Meteo：安全水準為小工具 {0} 次/天、應用程式 {1} 次/天；其上限為 {2} 次/天。僅作提醒，不會阻擋。</value></data>
+  <data name="Edit.QuotaOver" xml:space="preserve"><value>已超過安全水準：請在設定中選擇 60 分鐘。</value></data>
+  <data name="Edit.Slots" xml:space="preserve"><value>小工具位置：</value></data>
+  <data name="Edit.Slot" xml:space="preserve"><value>位置 {0} · {1} · {2}</value></data>
+  <data name="Edit.SlotUsed" xml:space="preserve"><value>已指派小工具</value></data>
+  <data name="Edit.SlotFree" xml:space="preserve"><value>未新增</value></data>
+  <data name="Edit.SlotExtra" xml:space="preserve"><value>（有小工具尚無地點，顯示引導卡片）</value></data>
+  <data name="Edit.AddPlace" xml:space="preserve"><value>新增地點</value></data>
+  <data name="Edit.SearchHint" xml:space="preserve"><value>城市名稱（如：巴黎、東京）</value></data>
+  <data name="Edit.Search" xml:space="preserve"><value>搜尋</value></data>
+  <data name="Edit.Add" xml:space="preserve"><value>新增</value></data>
+  <data name="Edit.Up" xml:space="preserve"><value>▲ 上移</value></data>
+  <data name="Edit.Down" xml:space="preserve"><value>▼ 下移</value></data>
+  <data name="Edit.Remove" xml:space="preserve"><value>刪除</value></data>
+  <data name="Edit.ListNote" xml:space="preserve"><value>清單（最多 {0} 個）。順序決定每個小工具顯示的地點：地點 1 在最先新增的小工具，地點 2 在第二個……鎖定畫面上的排列由 Windows 設定決定。</value></data>
+  <data name="Edit.Selected" xml:space="preserve"><value>所選地點：位置 {0} · {1}</value></data>
+  <data name="Edit.Name" xml:space="preserve"><value>顯示名稱（最多 {0} 個字元）</value></data>
+  <data name="Edit.CardLanguage" xml:space="preserve"><value>卡片語言</value></data>
+  <data name="Edit.FollowApp" xml:space="preserve"><value>與應用程式相同（{0}）</value></data>
+  <data name="Edit.MinChars" xml:space="preserve"><value>請至少輸入 2 個字元。</value></data>
+  <data name="Edit.Searching" xml:space="preserve"><value>正在搜尋…</value></data>
+  <data name="Edit.NotFound" xml:space="preserve"><value>找不到結果。</value></data>
+  <data name="Edit.Found" xml:space="preserve"><value>找到 {0} 個結果，請選擇一個後按「新增」。</value></data>
+  <data name="Edit.SearchFailed" xml:space="preserve"><value>搜尋失敗：{0}</value></data>
+  <data name="Edit.Added" xml:space="preserve"><value>已新增 {0}。按「儲存」以套用。</value></data>
+  <data name="Edit.Condition" xml:space="preserve"><value>以文字顯示天氣狀況（圖示一律顯示）</value></data>
+  <data name="Edit.DetailNote" xml:space="preserve"><value>附加項目依優先順序排列。小卡片只能顯示前 {0} 項，其餘會在下方標記且不顯示。溫度和更新時間一律顯示。</value></data>
+  <data name="Edit.Shown" xml:space="preserve"><value>✓ 顯示在卡片上（第 {0} 項）</value></data>
+  <data name="Edit.NoRoom" xml:space="preserve"><value>⚠ 小卡片空間不足，不會顯示</value></data>
+  <data name="Metric.HighLow" xml:space="preserve"><value>當日最高/最低</value></data>
+  <data name="Metric.PrecipitationChance" xml:space="preserve"><value>降雨機率（當日）</value></data>
+  <data name="Metric.FeelsLike" xml:space="preserve"><value>體感溫度</value></data>
+  <data name="Metric.Humidity" xml:space="preserve"><value>濕度</value></data>
+  <data name="Metric.Wind" xml:space="preserve"><value>風（風速和風向）</value></data>
+  <data name="Metric.Pressure" xml:space="preserve"><value>氣壓</value></data>
+  <data name="Metric.UvIndex" xml:space="preserve"><value>紫外線指數</value></data>
+  <data name="Metric.SunriseSunset" xml:space="preserve"><value>日出/日落</value></data>
+  <data name="Look.Color" xml:space="preserve"><value>溫度和天氣狀況的顏色</value></data>
+  <data name="Look.Default" xml:space="preserve"><value>預設</value></data>
+  <data name="Look.Accent" xml:space="preserve"><value>強調</value></data>
+  <data name="Look.Good" xml:space="preserve"><value>綠色</value></data>
+  <data name="Look.Warning" xml:space="preserve"><value>琥珀色</value></data>
+  <data name="Look.Attention" xml:space="preserve"><value>紅色</value></data>
+  <data name="Look.Size" xml:space="preserve"><value>文字大小（溫度和右欄）</value></data>
+  <data name="Look.Small" xml:space="preserve"><value>小</value></data>
+  <data name="Look.Bold" xml:space="preserve"><value>粗體（溫度和天氣狀況）</value></data>
+  <data name="Look.On" xml:space="preserve"><value>開啟</value></data>
+  <data name="Look.Off" xml:space="preserve"><value>關閉</value></data>
+  <data name="Look.FontNote" xml:space="preserve"><value>ℹ 鎖定畫面上的字型無法變更（Windows 會忽略）。</value></data>
+  <data name="Look.AlertNote" xml:space="preserve"><value>ℹ「已過期 / 離線 / 資料錯誤」一行保留其警告顏色。</value></data>
+  <data name="Look.ApplyAll" xml:space="preserve"><value>將此外觀套用至所有地點</value></data>
+  <data name="Preview.Title" xml:space="preserve"><value>卡片預覽</value></data>
+  <data name="Preview.Note" xml:space="preserve"><value>僅為模擬，以鎖定畫面實際顯示為準</value></data>
+  <data name="Preview.Empty" xml:space="preserve"><value>尚無地點。</value></data>
+  <data name="Preview.Place" xml:space="preserve"><value>地點：{0}（位置 {1}）</value></data>
+  <data name="Preview.Sample" xml:space="preserve"><value>範例資料（小工具尚無此地點的資料）</value></data>
+  <data name="Preview.Source" xml:space="preserve"><value>資料：小工具快取 {0}（電腦時間）</value></data>
+  <data name="Preview.Failed" xml:space="preserve"><value>無法產生預覽：{0}</value></data>
+  <data name="Preview.Unsupported" xml:space="preserve"><value>[{0}：預覽不支援]</value></data>
+  <data name="Settings.Title" xml:space="preserve"><value>設定</value></data>
+  <data name="Settings.Language" xml:space="preserve"><value>語言</value></data>
+  <data name="Settings.LanguageAuto" xml:space="preserve"><value>與 Windows 相同（{0}）</value></data>
+  <data name="Settings.SourceGroup" xml:space="preserve"><value>資料來源</value></data>
+  <data name="Settings.Source" xml:space="preserve"><value>天氣來源</value></data>
+  <data name="Settings.KeyRequired" xml:space="preserve"><value>{0}（需要金鑰）</value></data>
+  <data name="Settings.Unverified" xml:space="preserve"><value>此來源尚未以真實帳戶測試。</value></data>
+  <data name="Settings.KeyedHidden" xml:space="preserve"><value>此版本未啟用需要自備金鑰的來源。</value></data>
+  <data name="Settings.Key" xml:space="preserve"><value>API 金鑰</value></data>
+  <data name="Settings.SaveKey" xml:space="preserve"><value>儲存金鑰</value></data>
+  <data name="Settings.TestKey" xml:space="preserve"><value>測試金鑰</value></data>
+  <data name="Settings.DeleteKey" xml:space="preserve"><value>刪除金鑰</value></data>
+  <data name="Settings.KeySaved" xml:space="preserve"><value>金鑰已儲存（以您的 Windows 帳戶加密）。</value></data>
+  <data name="Settings.KeyDeleted" xml:space="preserve"><value>金鑰已刪除。</value></data>
+  <data name="Settings.KeyBad" xml:space="preserve"><value>金鑰格式不正確（含有空格或異常字元）。</value></data>
+  <data name="Settings.KeyTesting" xml:space="preserve"><value>正在測試…</value></data>
+  <data name="Settings.KeyOk" xml:space="preserve"><value>✓ 金鑰可用。</value></data>
+  <data name="Settings.KeySaveFailed" xml:space="preserve"><value>無法儲存金鑰：{0}</value></data>
+  <data name="Settings.KeyTestFailed" xml:space="preserve"><value>測試金鑰時應用程式發生錯誤。</value></data>
+  <data name="Settings.KeyHintSaved" xml:space="preserve"><value>金鑰已儲存，輸入新金鑰可取代。</value></data>
+  <data name="Settings.KeyHintEmpty" xml:space="preserve"><value>在此貼上金鑰</value></data>
+  <data name="Settings.KeyLink" xml:space="preserve"><value>在 {0} 建立 / 檢視 API 金鑰</value></data>
+  <data name="Settings.Signup" xml:space="preserve"><value>沒有帳戶？註冊</value></data>
+  <data name="Settings.FreeLimit" xml:space="preserve"><value>免費限額：{0}</value></data>
+  <data name="Settings.ForecastDays" xml:space="preserve"><value>預報天數：{0}</value></data>
+  <data name="Settings.LookGroup" xml:space="preserve"><value>外觀</value></data>
+  <data name="Settings.Theme" xml:space="preserve"><value>應用程式主題</value></data>
+  <data name="Settings.ThemeSystem" xml:space="preserve"><value>與 Windows 相同</value></data>
+  <data name="Settings.ThemeLight" xml:space="preserve"><value>淺色</value></data>
+  <data name="Settings.ThemeDark" xml:space="preserve"><value>深色</value></data>
+  <data name="Settings.NewPlaces" xml:space="preserve"><value>新增地點的卡片外觀</value></data>
+  <data name="Settings.UpdateGroup" xml:space="preserve"><value>更新</value></data>
+  <data name="Settings.Interval" xml:space="preserve"><value>小工具重新整理間隔</value></data>
+  <data name="Settings.Minutes" xml:space="preserve"><value>{0} 分鐘</value></data>
+  <data name="Settings.Estimate" xml:space="preserve"><value>小工具估算：約 {0} 次/天（安全水準 {1}）。</value></data>
+  <data name="Settings.EstimateOver" xml:space="preserve"><value>已超過此來源的安全水準，請選擇 60 分鐘。</value></data>
+  <data name="Settings.Units" xml:space="preserve"><value>單位</value></data>
+  <data name="Settings.Temperature" xml:space="preserve"><value>溫度</value></data>
+  <data name="Settings.Wind" xml:space="preserve"><value>風速</value></data>
+  <data name="Settings.Pressure" xml:space="preserve"><value>氣壓</value></data>
+  <data name="Settings.Distance" xml:space="preserve"><value>能見度</value></data>
+  <data name="Settings.About" xml:space="preserve"><value>關於</value></data>
+  <data name="Settings.Version" xml:space="preserve"><value>版本 {0}</value></data>
+  <data name="Settings.License" xml:space="preserve"><value>MIT 授權條款。天氣圖示：Microsoft 的 Fluent Emoji（MIT 授權條款）。</value></data>
+  <data name="Settings.OpenLogs" xml:space="preserve"><value>開啟記錄資料夾</value></data>
+  <data name="Settings.Saved" xml:space="preserve"><value>已於 {0} 儲存。</value></data>
+  <data name="Settings.NotSaved" xml:space="preserve"><value>未儲存：{0}</value></data>
+  <data name="Settings.ConfigBroken" xml:space="preserve"><value>config.json 已損毀：{0}</value></data>
+  <data name="Provider.open-meteo.About" xml:space="preserve"><value>預設來源，不需要金鑰。綜合多個國家氣象機構的模型。</value></data>
+  <data name="Provider.open-meteo.Limits" xml:space="preserve"><value>每天 10,000 次，非商業用途</value></data>
+  <data name="Provider.weatherapi.About" xml:space="preserve"><value>全球預報。免費版僅提供 3 天預報。</value></data>
+  <data name="Provider.weatherapi.Limits" xml:space="preserve"><value>每月 100,000 次，不需信用卡</value></data>
+  <data name="Provider.weatherapi.Note" xml:space="preserve"><value>根據其條款，超過 60 分鐘的資料不得顯示：長時間離線時卡片會提示尚無資料。</value></data>
+  <data name="Provider.weatherapi.Disclaimer" xml:space="preserve"><value>資料僅供參考，不保證準確</value></data>
+  <data name="Provider.openweather.About" xml:space="preserve"><value>One Call API 4.0，8 天預報。OpenWeather 帳戶需訂閱「One Call by Call」。</value></data>
+  <data name="Provider.openweather.Limits" xml:space="preserve"><value>每天 1,000 次，必須提供付款資訊</value></data>
+  <data name="Provider.openweather.Note" xml:space="preserve"><value>⚠ 每天超過 1,000 次，OpenWeather 將收費。請在 OpenWeather 帳戶中將每日上限降至 1,000（預設 2,000）。應用程式每天到 900 次即停止，但無法得知同一金鑰在別處的使用次數。新金鑰最長可能需要 2 小時才能生效。</value></data>
+  <data name="Provider.visual-crossing.About" xml:space="preserve"><value>最長 15 天預報（應用程式顯示 10 天）。</value></data>
+  <data name="Provider.visual-crossing.Limits" xml:space="preserve"><value>每天 1,000 筆記錄</value></data>
+  <data name="Provider.visual-crossing.Note" xml:space="preserve"><value>檢視逐小時預報可能比重新整理一次卡片消耗更多記錄。</value></data>
+  <data name="Provider.tomorrow-io.About" xml:space="preserve"><value>5 天預報，逐小時 120 小時。</value></data>
+  <data name="Provider.tomorrow-io.Limits" xml:space="preserve"><value>每天 500 次，每小時 25 次，每秒 3 次</value></data>
+  <data name="Provider.tomorrow-io.Note" xml:space="preserve"><value>每小時 25 次較少：若有 4 個地點，請選擇 60 分鐘。</value></data>
+  <data name="Provider.pirate-weather.About" xml:space="preserve"><value>來自 NOAA 的開放資料，8 天預報。</value></data>
+  <data name="Provider.pirate-weather.Limits" xml:space="preserve"><value>每月 10,000 次</value></data>
+  <data name="Provider.pirate-weather.Note" xml:space="preserve"><value>註冊後金鑰最長可能需要 20 分鐘才能生效。</value></data>
+</root>
