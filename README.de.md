@@ -6,6 +6,12 @@
 
 Wetter-Widgets für den Sperrbildschirm von Windows 11. Bis zu 4 Orte, kein Konto nötig.
 
+![Vier Wetterkarten auf dem Sperrbildschirm von Windows 11](docs/images/lock-screen.png)
+
+![Das App-Fenster: aktuelles Wetter, nächste 24 Stunden und nächste Tage](docs/images/app.png)
+
+*Beispielorte. Der Hintergrund des Sperrbildschirms wurde für das Bild durch einen schlichten ersetzt. Oberfläche auf Englisch.*
+
 - Ein Widget pro Ort, bis zu 4 Orte.
 - Jede Karte zeigt die Temperatur, die Wetterlage und die Angaben Ihrer Wahl: Höchst-/Tiefstwert, Regenwahrscheinlichkeit, gefühlte Temperatur, Luftfeuchtigkeit, Wind, Luftdruck, UV, Sonnenauf-/-untergang.
 - Ein App-Fenster mit dem aktuellen Wetter, den nächsten 24 Stunden und bis zu 10 Tagen.

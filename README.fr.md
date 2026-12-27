@@ -6,6 +6,12 @@
 
 Widgets météo pour l’écran de verrouillage de Windows 11. Jusqu’à 4 lieux, sans compte.
 
+![Quatre cartes météo sur l’écran de verrouillage de Windows 11](docs/images/lock-screen.png)
+
+![La fenêtre de l’application : météo actuelle, prochaines 24 heures et prochains jours](docs/images/app.png)
+
+*Lieux donnés à titre d’exemple. Le fond de l’écran de verrouillage a été remplacé par un fond uni. Interface en anglais.*
+
 - Un widget par lieu, jusqu’à 4 lieux.
 - Chaque carte affiche la température, l’état du ciel et les détails de votre choix : maximum/minimum, risque de pluie, ressenti, humidité, vent, pression, UV, lever/coucher du soleil.
 - Une fenêtre d’application avec la météo actuelle, les prochaines 24 heures et jusqu’à 10 jours.

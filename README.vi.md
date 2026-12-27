@@ -4,6 +4,12 @@
 
 Widget thời tiết cho màn hình khoá Windows 11. Tối đa 4 địa điểm, không cần tài khoản.
 
+![Bốn thẻ thời tiết trên màn hình khoá Windows 11](docs/images/lock-screen.png)
+
+![Cửa sổ ứng dụng: thời tiết hiện tại, 24 giờ tới và các ngày sau](docs/images/app.png)
+
+*Địa điểm trong ảnh là ví dụ. Nền màn hình khoá đã được thay bằng nền trơn. Ảnh chụp ở giao diện tiếng Anh.*
+
 - Mỗi widget hiện một địa điểm, tối đa 4 địa điểm.
 - Thẻ hiện nhiệt độ, tình trạng thời tiết và các mục bạn chọn: cao/thấp nhất, khả năng mưa, cảm nhận, độ ẩm, gió, áp suất, UV, giờ mặt trời mọc/lặn.
 - Có cửa sổ ứng dụng xem thời tiết hiện tại, 24 giờ tới và tối đa 10 ngày.

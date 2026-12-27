@@ -4,6 +4,12 @@
 
 Weather widgets for the Windows 11 lock screen. Up to 4 places, no account needed.
 
+![Four weather cards on the Windows 11 lock screen](docs/images/lock-screen.png)
+
+![The app window: current weather, next 24 hours and next days](docs/images/app.png)
+
+*Sample places. The lock screen background was replaced with a plain one for this picture.*
+
 - One widget per place, up to 4 places.
 - Each card shows the temperature, the condition and the details you choose: high/low, chance of rain, feels-like, humidity, wind, pressure, UV, sunrise/sunset.
 - An app window with the current weather, the next 24 hours and up to 10 days.
