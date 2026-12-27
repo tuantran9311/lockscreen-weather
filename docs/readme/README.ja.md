@@ -1,14 +1,14 @@
 # Lockscreen Weather
 
-[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · **日本語** · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [Tiếng Việt](README.vi.md)
+[English](../../README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · **日本語** · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [Tiếng Việt](README.vi.md)
 
-> 機械翻訳です。ネイティブ スピーカーの確認はまだ受けていません。内容が異なる場合は[英語版](README.md)が優先します。
+> 機械翻訳です。ネイティブ スピーカーの確認はまだ受けていません。内容が異なる場合は[英語版](../../README.md)が優先します。
 
 Windows 11 のロック画面用天気ウィジェット。最大 4 地点、アカウント不要。
 
-![Windows 11 のロック画面に表示された 4 枚の天気カード](docs/images/lock-screen.png)
+![Windows 11 のロック画面に表示された 4 枚の天気カード](../images/lock-screen.png)
 
-![アプリの画面: 現在の天気、24 時間先まで、今後の予報](docs/images/app.png)
+![アプリの画面: 現在の天気、24 時間先まで、今後の予報](../images/weather.png)
 
 *地点は例です。ロック画面の背景は無地に差し替えています。画面は英語表示です。*
 
@@ -16,7 +16,7 @@ Windows 11 のロック画面用天気ウィジェット。最大 4 地点、ア
 - カードには気温と天気のほか、選んだ項目を表示します: 最高/最低気温、降水確率、体感温度、湿度、風、気圧、UV、日の出/日の入り。
 - アプリの画面では、現在の天気、24 時間先まで、最大 10 日間の予報を見られます。
 - 9 言語: 英語、フランス語、ドイツ語、ロシア語、日本語、韓国語、簡体字中国語、繁体字中国語、ベトナム語。
-- 広告なし、追跡なし、独自サーバーなし。[PRIVACY.md](PRIVACY.md)(英語)をご覧ください。
+- 広告なし、追跡なし、独自サーバーなし。[PRIVACY.md](../../PRIVACY.md)(英語)をご覧ください。
 
 > これは初期バージョン (0.9) です。動作確認は Windows 11 26H2 (ビルド 26300) の PC 1 台のみです。ほかのバージョンでの結果をお知らせください。
 
@@ -27,7 +27,7 @@ Windows 11 のロック画面用天気ウィジェット。最大 4 地点、ア
 - [.NET 10 Runtime (x64)](https://aka.ms/dotnet/10.0/dotnet-runtime-win-x64.exe)
 - [Windows App Runtime 2.7 (x64)](https://aka.ms/windowsappsdk/2.7/latest/windowsappruntimeinstall-x64.exe)
 
-1. [Releases](../../releases) から `LockscreenWeather-Setup-…-x64.exe` をダウンロードします。
+1. [Releases](../../../../releases) から `LockscreenWeather-Setup-…-x64.exe` をダウンロードします。
 2. 任意: ファイルを確認します。PowerShell で `Get-FileHash .\LockscreenWeather-Setup-*.exe` を実行し、リリースページの SHA-256 と比べてください。
 3. インストーラーを実行します。`.exe` は署名されていないため、Windows SmartScreen が警告することがあります。SHA-256 が一致していれば、**詳細情報 → 実行** を選びます。
 4. 証明書を信頼するかどうかを決め(下記参照)、インストールを完了します。
@@ -50,6 +50,16 @@ Thumbprint: `5608A0E248FAD7716CFA237E48EDBDDE8E2C0E80`
 4. **Win+L** を押して確認します。
 
 最初に追加したウィジェットが地点 1、2 番目が地点 2 を表示し、以降も同様です。ロック画面に置けるウィジェットは、すべてのアプリを合わせて 4 つです。
+
+| ![ウィジェットの編集: 地点](../images/edit-places.png) | ![ウィジェットの編集: カードの外観](../images/edit-appearance.png) |
+|---|---|
+
+### アプリの設定
+
+**設定** ページでは、言語、テーマ、更新間隔、単位を変更できます。
+
+| ![設定ページ](../images/settings.png) | ![9 言語の一覧](../images/languages.png) | ![日本語の設定ページ](../images/settings-ja.png) |
+|---|---|---|
 
 ## 更新とアンインストール
 
@@ -86,10 +96,10 @@ Thumbprint: `5608A0E248FAD7716CFA237E48EDBDDE8E2C0E80`
 
 ## ヘルプと貢献
 
-不具合の報告と提案は [Issues](../../issues) へお願いします。アプリのビルドや翻訳の修正は [CONTRIBUTING.md](CONTRIBUTING.md)、セキュリティの問題は [SECURITY.md](SECURITY.md) をご覧ください。いずれも英語です。
+不具合の報告と提案は [Issues](../../../../issues) へお願いします。アプリのビルドや翻訳の修正は [CONTRIBUTING.md](../../CONTRIBUTING.md)、セキュリティの問題は [SECURITY.md](../../SECURITY.md) をご覧ください。いずれも英語です。
 
 ## ライセンス
 
-[MIT](LICENSE)。天気アイコンは Microsoft の Fluent Emoji で、こちらも MIT です。詳細: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+[MIT](../../LICENSE)。天気アイコンは Microsoft の Fluent Emoji で、こちらも MIT です。詳細: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)。
 
 このプロジェクトは Microsoft、Open-Meteo、MET Norway とは関係ありません。

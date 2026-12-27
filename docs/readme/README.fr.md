@@ -1,14 +1,14 @@
 # Lockscreen Weather
 
-[English](README.md) · **Français** · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [Tiếng Việt](README.vi.md)
+[English](../../README.md) · **Français** · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [Tiếng Việt](README.vi.md)
 
-> Traduction automatique, pas encore relue par un locuteur natif. En cas de différence, la [version anglaise](README.md) fait foi.
+> Traduction automatique, pas encore relue par un locuteur natif. En cas de différence, la [version anglaise](../../README.md) fait foi.
 
 Widgets météo pour l’écran de verrouillage de Windows 11. Jusqu’à 4 lieux, sans compte.
 
-![Quatre cartes météo sur l’écran de verrouillage de Windows 11](docs/images/lock-screen.png)
+![Quatre cartes météo sur l’écran de verrouillage de Windows 11](../images/lock-screen.png)
 
-![La fenêtre de l’application : météo actuelle, prochaines 24 heures et prochains jours](docs/images/app.png)
+![La fenêtre de l’application : météo actuelle, prochaines 24 heures et prochains jours](../images/weather.png)
 
 *Lieux donnés à titre d’exemple. Le fond de l’écran de verrouillage a été remplacé par un fond uni. Interface en anglais.*
 
@@ -16,7 +16,7 @@ Widgets météo pour l’écran de verrouillage de Windows 11. Jusqu’à 4 lieu
 - Chaque carte affiche la température, l’état du ciel et les détails de votre choix : maximum/minimum, risque de pluie, ressenti, humidité, vent, pression, UV, lever/coucher du soleil.
 - Une fenêtre d’application avec la météo actuelle, les prochaines 24 heures et jusqu’à 10 jours.
 - 9 langues : anglais, français, allemand, russe, japonais, coréen, chinois simplifié, chinois traditionnel et vietnamien.
-- Pas de publicité, pas de suivi, pas de serveur à nous. Voir [PRIVACY.md](PRIVACY.md) (en anglais).
+- Pas de publicité, pas de suivi, pas de serveur à nous. Voir [PRIVACY.md](../../PRIVACY.md) (en anglais).
 
 > C’est une première version (0.9). Elle a été testée sur un seul PC, avec Windows 11 26H2 (build 26300). Vos retours sur d’autres versions sont les bienvenus.
 
@@ -27,7 +27,7 @@ Il vous faut Windows 11 (x64) avec les widgets d’écran de verrouillage, et de
 - [.NET 10 Runtime (x64)](https://aka.ms/dotnet/10.0/dotnet-runtime-win-x64.exe)
 - [Windows App Runtime 2.7 (x64)](https://aka.ms/windowsappsdk/2.7/latest/windowsappruntimeinstall-x64.exe)
 
-1. Téléchargez `LockscreenWeather-Setup-…-x64.exe` depuis [Releases](../../releases).
+1. Téléchargez `LockscreenWeather-Setup-…-x64.exe` depuis [Releases](../../../../releases).
 2. Facultatif : vérifiez le fichier. Dans PowerShell, lancez `Get-FileHash .\LockscreenWeather-Setup-*.exe` et comparez le résultat avec le SHA-256 de la page de publication.
 3. Lancez le programme d’installation. Le fichier `.exe` n’est pas signé : Windows SmartScreen peut donc afficher un avertissement. Si le SHA-256 correspond, choisissez **Informations complémentaires → Exécuter quand même**.
 4. Décidez si vous faites confiance au certificat (voir ci-dessous), puis terminez l’installation.
@@ -50,6 +50,16 @@ Thumbprint: `5608A0E248FAD7716CFA237E48EDBDDE8E2C0E80`
 4. Appuyez sur **Win+L** pour voir le résultat.
 
 Le premier widget ajouté affiche le lieu 1, le deuxième le lieu 2, et ainsi de suite. L’écran de verrouillage peut contenir 4 widgets au total, toutes applications confondues.
+
+| ![Modification des widgets : lieux](../images/edit-places.png) | ![Modification des widgets : apparence de la carte](../images/edit-appearance.png) |
+|---|---|
+
+### Paramètres
+
+La page **Paramètres** contient la langue, le thème, l’intervalle d’actualisation et les unités.
+
+| ![La page des paramètres](../images/settings.png) | ![La liste des 9 langues](../images/languages.png) | ![La page des paramètres en japonais](../images/settings-ja.png) |
+|---|---|---|
 
 ## Mise à jour et désinstallation
 
@@ -86,10 +96,10 @@ Les prévisions peuvent être fausses. Ne vous fiez pas à cette application pou
 
 ## Aide et contributions
 
-Signalez les bugs et proposez des améliorations dans [Issues](../../issues). Pour compiler l’application ou corriger une traduction, voir [CONTRIBUTING.md](CONTRIBUTING.md). Pour les problèmes de sécurité, voir [SECURITY.md](SECURITY.md). Ces documents sont en anglais.
+Signalez les bugs et proposez des améliorations dans [Issues](../../../../issues). Pour compiler l’application ou corriger une traduction, voir [CONTRIBUTING.md](../../CONTRIBUTING.md). Pour les problèmes de sécurité, voir [SECURITY.md](../../SECURITY.md). Ces documents sont en anglais.
 
 ## Licence
 
-[MIT](LICENSE). Les icônes météo sont des Fluent Emoji de Microsoft, également sous licence MIT. Détails : [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[MIT](../../LICENSE). Les icônes météo sont des Fluent Emoji de Microsoft, également sous licence MIT. Détails : [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md).
 
 Ce projet n’est affilié ni à Microsoft, ni à Open-Meteo, ni à MET Norway.

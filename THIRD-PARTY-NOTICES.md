@@ -16,10 +16,13 @@ The app converts units, rounds values and maps weather codes to its own icons an
 
 | Component | License |
 |---|---|
-| Windows App SDK, including WinUI and the Windows ML and AI libraries that come with it | [Microsoft Software License Terms](https://www.nuget.org/packages/Microsoft.WindowsAppSDK/2.7.2/License) |
-| Microsoft Edge WebView2 SDK | [License](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3719.77/License) |
+| Windows App SDK, including WinUI | [Microsoft Software License Terms](https://www.nuget.org/packages/Microsoft.WindowsAppSDK/2.7.2/License) |
+| Microsoft Edge WebView2 SDK | [BSD-style license](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3719.77/License), © Microsoft Corporation |
 | Windows SDK projection for .NET | [Windows SDK license](https://aka.ms/WinSDKLicenseURL) |
-| System.Numerics.Tensors | [MIT](https://licenses.nuget.org/MIT), © .NET Foundation and Contributors |
+| C#/WinRT runtime | [MIT](https://github.com/microsoft/CsWinRT/blob/master/LICENSE), © Microsoft Corporation |
+| .NET application host (part of the `.exe` files) | [MIT](https://github.com/dotnet/runtime/blob/main/LICENSE.TXT), © .NET Foundation and Contributors |
+
+The package has a `licenses` folder with the full license texts and third-party notices of the NuGet packages it uses. The MIT text for the last two rows is the same as the one printed below, with their own copyright line.
 
 .NET Runtime and Windows App Runtime are not included. Users install them from Microsoft.
 
@@ -55,3 +58,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE
 
 ```
+
+## Trademarks
+
+Microsoft and Windows are trademarks of the Microsoft group of companies. Other names belong to their owners. They are used here only to say what the app works with and where its data comes from. This project is not affiliated with, endorsed by or sponsored by any of them.

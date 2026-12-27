@@ -8,7 +8,7 @@
   xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
   IgnorableNamespaces="uap uap3 com rescap">
 
-  <Identity Name="LockscreenWeather.Desktop" Publisher="CN=Lockscreen Weather" Version="0.9.0.9" ProcessorArchitecture="x64" />
+  <Identity Name="LockscreenWeather.Desktop" Publisher="CN=Lockscreen Weather" Version="0.9.0.10" ProcessorArchitecture="x64" />
 
   <Properties>
     <DisplayName>Lockscreen Weather</DisplayName>

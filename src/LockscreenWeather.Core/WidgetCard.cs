@@ -4,7 +4,7 @@ using System.Text.Json.Nodes;
 namespace LockscreenWeather.Core;
 
 /// <summary>
-/// Icon trang thai theo ma WMO + ngay/dem: anh PNG Fluent Emoji 3D cua Microsoft (MIT, xem Icons/LICENSE-fluentui-emoji.txt),
+/// Icon trang thai theo ma WMO + ngay/dem: anh PNG Fluent Emoji 3D cua Microsoft (MIT, xem THIRD-PARTY-NOTICES.md),
 /// nhung vao the duoi dang data URI - host Widgets la tien trinh khac, khong doc duoc ms-appx:/// cua goi nay.
 /// </summary>
 public static class WeatherIcons

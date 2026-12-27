@@ -5,6 +5,7 @@
 | `LockscreenWeather.Core` | Library without UI: sources, cache, card layout, texts, settings file. All unit tests target it. |
 | `LockscreenWeather.App` | The widget provider. A COM local server without visible windows, started by Windows when a widget is needed. |
 | `LockscreenWeather.Settings` | The WinUI 3 app the user opens from Start. |
+| `scripts` | Builds both programs and assembles the app package. |
 | `installer` | Inno Setup script, its PowerShell helper and the build script. |
 
 Both programs are in one MSIX package and share its `LocalState` folder.

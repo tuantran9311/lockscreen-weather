@@ -1,14 +1,14 @@
 # Lockscreen Weather
 
-[English](README.md) · [Français](README.fr.md) · **Deutsch** · [Русский](README.ru.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [Tiếng Việt](README.vi.md)
+[English](../../README.md) · [Français](README.fr.md) · **Deutsch** · [Русский](README.ru.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [Tiếng Việt](README.vi.md)
 
-> Maschinelle Übersetzung, noch nicht von Muttersprachlern geprüft. Bei Abweichungen gilt die [englische Fassung](README.md).
+> Maschinelle Übersetzung, noch nicht von Muttersprachlern geprüft. Bei Abweichungen gilt die [englische Fassung](../../README.md).
 
 Wetter-Widgets für den Sperrbildschirm von Windows 11. Bis zu 4 Orte, kein Konto nötig.
 
-![Vier Wetterkarten auf dem Sperrbildschirm von Windows 11](docs/images/lock-screen.png)
+![Vier Wetterkarten auf dem Sperrbildschirm von Windows 11](../images/lock-screen.png)
 
-![Das App-Fenster: aktuelles Wetter, nächste 24 Stunden und nächste Tage](docs/images/app.png)
+![Das App-Fenster: aktuelles Wetter, nächste 24 Stunden und nächste Tage](../images/weather.png)
 
 *Beispielorte. Der Hintergrund des Sperrbildschirms wurde für das Bild durch einen schlichten ersetzt. Oberfläche auf Englisch.*
 
@@ -16,7 +16,7 @@ Wetter-Widgets für den Sperrbildschirm von Windows 11. Bis zu 4 Orte, kein Kont
 - Jede Karte zeigt die Temperatur, die Wetterlage und die Angaben Ihrer Wahl: Höchst-/Tiefstwert, Regenwahrscheinlichkeit, gefühlte Temperatur, Luftfeuchtigkeit, Wind, Luftdruck, UV, Sonnenauf-/-untergang.
 - Ein App-Fenster mit dem aktuellen Wetter, den nächsten 24 Stunden und bis zu 10 Tagen.
 - 9 Sprachen: Englisch, Französisch, Deutsch, Russisch, Japanisch, Koreanisch, vereinfachtes Chinesisch, traditionelles Chinesisch und Vietnamesisch.
-- Keine Werbung, kein Tracking, kein eigener Server. Siehe [PRIVACY.md](PRIVACY.md) (Englisch).
+- Keine Werbung, kein Tracking, kein eigener Server. Siehe [PRIVACY.md](../../PRIVACY.md) (Englisch).
 
 > Dies ist eine frühe Version (0.9). Sie wurde auf einem einzigen PC mit Windows 11 26H2 (Build 26300) getestet. Rückmeldungen zu anderen Versionen sind willkommen.
 
@@ -27,7 +27,7 @@ Sie benötigen Windows 11 (x64) mit Sperrbildschirm-Widgets und zwei kostenlose 
 - [.NET 10 Runtime (x64)](https://aka.ms/dotnet/10.0/dotnet-runtime-win-x64.exe)
 - [Windows App Runtime 2.7 (x64)](https://aka.ms/windowsappsdk/2.7/latest/windowsappruntimeinstall-x64.exe)
 
-1. Laden Sie `LockscreenWeather-Setup-…-x64.exe` unter [Releases](../../releases) herunter.
+1. Laden Sie `LockscreenWeather-Setup-…-x64.exe` unter [Releases](../../../../releases) herunter.
 2. Optional: Prüfen Sie die Datei. Führen Sie in PowerShell `Get-FileHash .\LockscreenWeather-Setup-*.exe` aus und vergleichen Sie das Ergebnis mit dem SHA-256 auf der Release-Seite.
 3. Starten Sie das Setup. Die `.exe` ist nicht signiert, deshalb kann Windows SmartScreen warnen. Stimmt der SHA-256 überein, wählen Sie **Weitere Informationen → Trotzdem ausführen**.
 4. Entscheiden Sie, ob Sie dem Zertifikat vertrauen (siehe unten), und schließen Sie die Installation ab.
@@ -50,6 +50,16 @@ Thumbprint: `5608A0E248FAD7716CFA237E48EDBDDE8E2C0E80`
 4. Drücken Sie **Win+L**, um das Ergebnis zu sehen.
 
 Das erste hinzugefügte Widget zeigt Ort 1, das zweite Ort 2 und so weiter. Auf dem Sperrbildschirm ist Platz für insgesamt 4 Widgets aus allen Apps.
+
+| ![Widgets bearbeiten: Orte](../images/edit-places.png) | ![Widgets bearbeiten: Aussehen der Karte](../images/edit-appearance.png) |
+|---|---|
+
+### Einstellungen
+
+Auf der Seite **Einstellungen** finden Sie Sprache, Design, Aktualisierungsintervall und Einheiten.
+
+| ![Die Seite mit den Einstellungen](../images/settings.png) | ![Die Liste der 9 Sprachen](../images/languages.png) | ![Die Einstellungen auf Japanisch](../images/settings-ja.png) |
+|---|---|---|
 
 ## Aktualisieren und deinstallieren
 
@@ -86,10 +96,10 @@ Vorhersagen können falsch sein. Verlassen Sie sich bei sicherheitsrelevanten En
 
 ## Hilfe und Mitarbeit
 
-Melden Sie Fehler und Vorschläge unter [Issues](../../issues). Wie Sie die App bauen oder eine Übersetzung korrigieren, steht in [CONTRIBUTING.md](CONTRIBUTING.md). Bei Sicherheitsproblemen siehe [SECURITY.md](SECURITY.md). Diese Dokumente sind auf Englisch.
+Melden Sie Fehler und Vorschläge unter [Issues](../../../../issues). Wie Sie die App bauen oder eine Übersetzung korrigieren, steht in [CONTRIBUTING.md](../../CONTRIBUTING.md). Bei Sicherheitsproblemen siehe [SECURITY.md](../../SECURITY.md). Diese Dokumente sind auf Englisch.
 
 ## Lizenz
 
-[MIT](LICENSE). Die Wettersymbole sind Fluent Emoji von Microsoft, ebenfalls unter MIT. Einzelheiten: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[MIT](../../LICENSE). Die Wettersymbole sind Fluent Emoji von Microsoft, ebenfalls unter MIT. Einzelheiten: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md).
 
 Dieses Projekt steht in keiner Verbindung zu Microsoft, Open-Meteo oder MET Norway.

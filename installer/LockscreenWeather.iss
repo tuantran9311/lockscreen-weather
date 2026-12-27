@@ -28,6 +28,8 @@ DefaultDirName={localappdata}\Programs\LockscreenWeather
 DisableDirPage=yes
 DisableProgramGroupPage=yes
 DisableWelcomePage=no
+; the Windows App SDK license requires that users agree to terms
+LicenseFile=terms.txt
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64os
 ArchitecturesInstallIn64BitMode=x64os
@@ -196,7 +198,7 @@ end;
 
 procedure InitializeWizard;
 begin
-  PrereqPage := CreateCustomPage(wpWelcome, CustomMessage('PrereqTitle'), CustomMessage('PrereqSub'));
+  PrereqPage := CreateCustomPage(wpLicense, CustomMessage('PrereqTitle'), CustomMessage('PrereqSub'));
   NetLabel := AddText(0, 18);
   NetButton := AddButton(ScaleX(16), 20, CustomMessage('Download'), @NetClick);
   RuntimeLabel := AddText(56, 18);

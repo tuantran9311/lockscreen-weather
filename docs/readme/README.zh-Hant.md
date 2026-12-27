@@ -1,14 +1,14 @@
 # Lockscreen Weather
 
-[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · **繁體中文** · [Tiếng Việt](README.vi.md)
+[English](../../README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · **繁體中文** · [Tiếng Việt](README.vi.md)
 
-> 本文為機器翻譯，尚未經母語人士審閱。如有出入，以[英文版](README.md)為準。
+> 本文為機器翻譯，尚未經母語人士審閱。如有出入，以[英文版](../../README.md)為準。
 
 Windows 11 鎖定畫面天氣小工具。最多 4 個地點，無需帳號。
 
-![Windows 11 鎖定畫面上的四張天氣卡片](docs/images/lock-screen.png)
+![Windows 11 鎖定畫面上的四張天氣卡片](../images/lock-screen.png)
 
-![應用程式視窗：目前天氣、未來 24 小時和未來幾天](docs/images/app.png)
+![應用程式視窗：目前天氣、未來 24 小時和未來幾天](../images/weather.png)
 
 *圖中地點僅為範例。鎖定畫面背景已替換為簡單背景。介面為英文。*
 
@@ -16,7 +16,7 @@ Windows 11 鎖定畫面天氣小工具。最多 4 個地點，無需帳號。
 - 卡片顯示氣溫、天氣狀況，以及您選擇的項目：最高/最低氣溫、降雨機率、體感溫度、濕度、風、氣壓、紫外線、日出/日落。
 - 應用程式視窗可查看目前天氣、未來 24 小時和最多 10 天的預報。
 - 9 種語言：英文、法文、德文、俄文、日文、韓文、簡體中文、繁體中文和越南文。
-- 沒有廣告、沒有追蹤，也沒有自己的伺服器。詳見 [PRIVACY.md](PRIVACY.md)（英文）。
+- 沒有廣告、沒有追蹤，也沒有自己的伺服器。詳見 [PRIVACY.md](../../PRIVACY.md)（英文）。
 
 > 這是早期版本 (0.9)，只在一台執行 Windows 11 26H2（組建 26300）的電腦上測試過。歡迎回報在其他版本上的使用情況。
 
@@ -27,7 +27,7 @@ Windows 11 鎖定畫面天氣小工具。最多 4 個地點，無需帳號。
 - [.NET 10 Runtime (x64)](https://aka.ms/dotnet/10.0/dotnet-runtime-win-x64.exe)
 - [Windows App Runtime 2.7 (x64)](https://aka.ms/windowsappsdk/2.7/latest/windowsappruntimeinstall-x64.exe)
 
-1. 從 [Releases](../../releases) 下載 `LockscreenWeather-Setup-…-x64.exe`。
+1. 從 [Releases](../../../../releases) 下載 `LockscreenWeather-Setup-…-x64.exe`。
 2. 選用：檢查檔案。在 PowerShell 中執行 `Get-FileHash .\LockscreenWeather-Setup-*.exe`，並與發行頁面上的 SHA-256 比對。
 3. 執行安裝程式。`.exe` 檔案沒有簽章，因此 Windows SmartScreen 可能會發出警告。如果 SHA-256 相符，請選擇 **其他資訊 → 仍要執行**。
 4. 決定是否信任憑證（見下文），然後完成安裝。
@@ -50,6 +50,16 @@ Thumbprint: `5608A0E248FAD7716CFA237E48EDBDDE8E2C0E80`
 4. 按 **Win+L** 查看結果。
 
 第一個新增的小工具顯示地點 1，第二個顯示地點 2，依此類推。鎖定畫面上所有應用程式合計最多可放 4 個小工具。
+
+| ![編輯小工具：地點](../images/edit-places.png) | ![編輯小工具：卡片外觀](../images/edit-appearance.png) |
+|---|---|
+
+### 應用程式設定
+
+在**設定**頁面可以變更語言、佈景主題、更新間隔和單位。
+
+| ![設定頁面](../images/settings.png) | ![9 種語言的清單](../images/languages.png) | ![日文的設定頁面](../images/settings-ja.png) |
+|---|---|---|
 
 ## 更新和解除安裝
 
@@ -86,10 +96,10 @@ Thumbprint: `5608A0E248FAD7716CFA237E48EDBDDE8E2C0E80`
 
 ## 協助與貢獻
 
-請在 [Issues](../../issues) 中回報錯誤或提出建議。建置應用程式或修正譯文請參閱 [CONTRIBUTING.md](CONTRIBUTING.md)，安全性問題請參閱 [SECURITY.md](SECURITY.md)。這些文件為英文。
+請在 [Issues](../../../../issues) 中回報錯誤或提出建議。建置應用程式或修正譯文請參閱 [CONTRIBUTING.md](../../CONTRIBUTING.md)，安全性問題請參閱 [SECURITY.md](../../SECURITY.md)。這些文件為英文。
 
 ## 授權條款
 
-[MIT](LICENSE)。天氣圖示為 Microsoft 的 Fluent Emoji，同樣採用 MIT 授權條款。詳情：[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+[MIT](../../LICENSE)。天氣圖示為 Microsoft 的 Fluent Emoji，同樣採用 MIT 授權條款。詳情：[THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)。
 
 本專案與 Microsoft、Open-Meteo 和 MET Norway 均無關聯。

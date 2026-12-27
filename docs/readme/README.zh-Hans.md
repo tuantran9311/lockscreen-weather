@@ -1,14 +1,14 @@
 # Lockscreen Weather
 
-[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **简体中文** · [繁體中文](README.zh-Hant.md) · [Tiếng Việt](README.vi.md)
+[English](../../README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **简体中文** · [繁體中文](README.zh-Hant.md) · [Tiếng Việt](README.vi.md)
 
-> 本文为机器翻译，尚未经母语人士审阅。如有出入，以[英文版](README.md)为准。
+> 本文为机器翻译，尚未经母语人士审阅。如有出入，以[英文版](../../README.md)为准。
 
 Windows 11 锁屏天气小组件。最多 4 个地点，无需账号。
 
-![Windows 11 锁屏上的四张天气卡片](docs/images/lock-screen.png)
+![Windows 11 锁屏上的四张天气卡片](../images/lock-screen.png)
 
-![应用窗口：当前天气、未来 24 小时和未来几天](docs/images/app.png)
+![应用窗口：当前天气、未来 24 小时和未来几天](../images/weather.png)
 
 *图中地点仅为示例。锁屏背景已替换为纯净背景。界面为英文。*
 
@@ -16,7 +16,7 @@ Windows 11 锁屏天气小组件。最多 4 个地点，无需账号。
 - 卡片显示气温、天气状况以及您选择的项目：最高/最低气温、降雨概率、体感温度、湿度、风、气压、紫外线、日出/日落。
 - 应用窗口可查看当前天气、未来 24 小时和最多 10 天的预报。
 - 9 种语言：英语、法语、德语、俄语、日语、韩语、简体中文、繁体中文和越南语。
-- 无广告、无跟踪，也没有自己的服务器。详见 [PRIVACY.md](PRIVACY.md)（英文）。
+- 无广告、无跟踪，也没有自己的服务器。详见 [PRIVACY.md](../../PRIVACY.md)（英文）。
 
 > 这是早期版本 (0.9)，只在一台运行 Windows 11 26H2（内部版本 26300）的电脑上测试过。欢迎反馈在其他版本上的使用情况。
 
@@ -27,7 +27,7 @@ Windows 11 锁屏天气小组件。最多 4 个地点，无需账号。
 - [.NET 10 Runtime (x64)](https://aka.ms/dotnet/10.0/dotnet-runtime-win-x64.exe)
 - [Windows App Runtime 2.7 (x64)](https://aka.ms/windowsappsdk/2.7/latest/windowsappruntimeinstall-x64.exe)
 
-1. 从 [Releases](../../releases) 下载 `LockscreenWeather-Setup-…-x64.exe`。
+1. 从 [Releases](../../../../releases) 下载 `LockscreenWeather-Setup-…-x64.exe`。
 2. 可选：检查文件。在 PowerShell 中运行 `Get-FileHash .\LockscreenWeather-Setup-*.exe`，并与发布页面上的 SHA-256 比较。
 3. 运行安装程序。`.exe` 文件没有签名，因此 Windows SmartScreen 可能会发出警告。如果 SHA-256 一致，请选择 **更多信息 → 仍要运行**。
 4. 决定是否信任证书（见下文），然后完成安装。
@@ -50,6 +50,16 @@ Thumbprint: `5608A0E248FAD7716CFA237E48EDBDDE8E2C0E80`
 4. 按 **Win+L** 查看效果。
 
 第一个添加的小组件显示地点 1，第二个显示地点 2，依此类推。锁屏上所有应用合计最多可放 4 个小组件。
+
+| ![编辑小组件：地点](../images/edit-places.png) | ![编辑小组件：卡片外观](../images/edit-appearance.png) |
+|---|---|
+
+### 应用设置
+
+在**设置**页面可以更改语言、主题、刷新间隔和单位。
+
+| ![设置页面](../images/settings.png) | ![9 种语言的列表](../images/languages.png) | ![日语的设置页面](../images/settings-ja.png) |
+|---|---|---|
 
 ## 更新和卸载
 
@@ -86,10 +96,10 @@ Thumbprint: `5608A0E248FAD7716CFA237E48EDBDDE8E2C0E80`
 
 ## 帮助与贡献
 
-请在 [Issues](../../issues) 中报告错误或提出建议。构建应用或修正译文请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)，安全问题请参阅 [SECURITY.md](SECURITY.md)。这些文档为英文。
+请在 [Issues](../../../../issues) 中报告错误或提出建议。构建应用或修正译文请参阅 [CONTRIBUTING.md](../../CONTRIBUTING.md)，安全问题请参阅 [SECURITY.md](../../SECURITY.md)。这些文档为英文。
 
 ## 许可证
 
-[MIT](LICENSE)。天气图标为 Microsoft 的 Fluent Emoji，同样采用 MIT 许可证。详情：[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+[MIT](../../LICENSE)。天气图标为 Microsoft 的 Fluent Emoji，同样采用 MIT 许可证。详情：[THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)。
 
 本项目与 Microsoft、Open-Meteo 和 MET Norway 均无关联。

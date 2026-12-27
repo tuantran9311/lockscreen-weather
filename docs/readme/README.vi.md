@@ -1,12 +1,12 @@
 # Lockscreen Weather
 
-[English](README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · **Tiếng Việt**
+[English](../../README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · **Tiếng Việt**
 
 Widget thời tiết cho màn hình khoá Windows 11. Tối đa 4 địa điểm, không cần tài khoản.
 
-![Bốn thẻ thời tiết trên màn hình khoá Windows 11](docs/images/lock-screen.png)
+![Bốn thẻ thời tiết trên màn hình khoá Windows 11](../images/lock-screen.png)
 
-![Cửa sổ ứng dụng: thời tiết hiện tại, 24 giờ tới và các ngày sau](docs/images/app.png)
+![Cửa sổ ứng dụng: thời tiết hiện tại, 24 giờ tới và các ngày sau](../images/weather.png)
 
 *Địa điểm trong ảnh là ví dụ. Nền màn hình khoá đã được thay bằng nền trơn. Ảnh chụp ở giao diện tiếng Anh.*
 
@@ -14,7 +14,7 @@ Widget thời tiết cho màn hình khoá Windows 11. Tối đa 4 địa điểm
 - Thẻ hiện nhiệt độ, tình trạng thời tiết và các mục bạn chọn: cao/thấp nhất, khả năng mưa, cảm nhận, độ ẩm, gió, áp suất, UV, giờ mặt trời mọc/lặn.
 - Có cửa sổ ứng dụng xem thời tiết hiện tại, 24 giờ tới và tối đa 10 ngày.
 - 9 ngôn ngữ: Anh, Pháp, Đức, Nga, Nhật, Hàn, Trung giản thể, Trung phồn thể và Việt.
-- Không quảng cáo, không theo dõi, không có máy chủ riêng. Xem [PRIVACY.md](PRIVACY.md) (tiếng Anh).
+- Không quảng cáo, không theo dõi, không có máy chủ riêng. Xem [PRIVACY.md](../../PRIVACY.md) (tiếng Anh).
 
 > Đây là bản đầu (0.9), mới được thử trên một máy chạy Windows 11 26H2 (build 26300). Nếu bạn dùng phiên bản khác, hãy cho chúng tôi biết kết quả.
 
@@ -25,7 +25,7 @@ Bạn cần Windows 11 (x64) có hỗ trợ widget trên màn hình khoá, và h
 - [.NET 10 Runtime (x64)](https://aka.ms/dotnet/10.0/dotnet-runtime-win-x64.exe)
 - [Windows App Runtime 2.7 (x64)](https://aka.ms/windowsappsdk/2.7/latest/windowsappruntimeinstall-x64.exe)
 
-1. Tải `LockscreenWeather-Setup-…-x64.exe` ở trang [Releases](../../releases).
+1. Tải `LockscreenWeather-Setup-…-x64.exe` ở trang [Releases](../../../../releases).
 2. Nên kiểm tra tệp vừa tải: mở PowerShell, chạy `Get-FileHash .\LockscreenWeather-Setup-*.exe` rồi so với mã SHA-256 ghi ở trang phát hành.
 3. Chạy bộ cài. Tệp `.exe` chưa được ký số nên Windows SmartScreen có thể cảnh báo. Nếu mã SHA-256 khớp, chọn **More info → Run anyway**.
 4. Quyết định có tin chứng thư hay không (xem bên dưới), rồi hoàn tất cài đặt.
@@ -48,6 +48,16 @@ Thumbprint: `5608A0E248FAD7716CFA237E48EDBDDE8E2C0E80`
 4. Nhấn **Win+L** để xem kết quả.
 
 Widget thêm đầu tiên hiện địa điểm 1, widget thứ hai hiện địa điểm 2, và cứ thế tiếp tục. Màn hình khoá chỉ có 4 chỗ cho widget của tất cả ứng dụng.
+
+| ![Chỉnh sửa widget: địa điểm](../images/edit-places.png) | ![Chỉnh sửa widget: giao diện của thẻ](../images/edit-appearance.png) |
+|---|---|
+
+### Cài đặt trong ứng dụng
+
+Trang **Cài đặt** có ngôn ngữ, giao diện, chu kỳ cập nhật và đơn vị.
+
+| ![Trang Cài đặt](../images/settings.png) | ![Danh sách 9 ngôn ngữ](../images/languages.png) | ![Trang Cài đặt bằng tiếng Nhật](../images/settings-ja.png) |
+|---|---|---|
 
 ## Cập nhật và gỡ cài đặt
 
@@ -84,10 +94,10 @@ Dự báo có thể sai. Đừng dựa vào ứng dụng này cho các quyết �
 
 ## Hỗ trợ và đóng góp
 
-Báo lỗi và đề xuất ở mục [Issues](../../issues). Muốn tự build hoặc sửa bản dịch, xem [CONTRIBUTING.md](CONTRIBUTING.md). Lỗi bảo mật thì xem [SECURITY.md](SECURITY.md). Các tài liệu này viết bằng tiếng Anh.
+Báo lỗi và đề xuất ở mục [Issues](../../../../issues). Muốn tự build hoặc sửa bản dịch, xem [CONTRIBUTING.md](../../CONTRIBUTING.md). Lỗi bảo mật thì xem [SECURITY.md](../../SECURITY.md). Các tài liệu này viết bằng tiếng Anh.
 
 ## Giấy phép
 
-[MIT](LICENSE). Biểu tượng thời tiết là Fluent Emoji của Microsoft, cũng theo giấy phép MIT. Chi tiết: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+[MIT](../../LICENSE). Biểu tượng thời tiết là Fluent Emoji của Microsoft, cũng theo giấy phép MIT. Chi tiết: [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md).
 
 Dự án không liên kết với Microsoft, Open-Meteo hay MET Norway.

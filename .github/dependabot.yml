@@ -1,0 +1,7 @@
+# NuGet is left out on purpose: the Windows App SDK version must match the manifest and the installer.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -1,12 +1,12 @@
 # Lockscreen Weather
 
-**English** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [简体中文](README.zh-Hans.md) · [繁體中文](README.zh-Hant.md) · [Tiếng Việt](README.vi.md)
+**English** · [Français](docs/readme/README.fr.md) · [Deutsch](docs/readme/README.de.md) · [Русский](docs/readme/README.ru.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [简体中文](docs/readme/README.zh-Hans.md) · [繁體中文](docs/readme/README.zh-Hant.md) · [Tiếng Việt](docs/readme/README.vi.md)
 
 Weather widgets for the Windows 11 lock screen. Up to 4 places, no account needed.
 
 ![Four weather cards on the Windows 11 lock screen](docs/images/lock-screen.png)
 
-![The app window: current weather, next 24 hours and next days](docs/images/app.png)
+![The app window: current weather, next 24 hours and next days](docs/images/weather.png)
 
 *Sample places. The lock screen background was replaced with a plain one for this picture.*
 
@@ -28,7 +28,7 @@ You need Windows 11 (x64) with lock screen widgets, and two free Microsoft compo
 1. Download `LockscreenWeather-Setup-…-x64.exe` from [Releases](../../releases).
 2. Optional: check the file. In PowerShell, run `Get-FileHash .\LockscreenWeather-Setup-*.exe` and compare the result with the SHA-256 on the release page.
 3. Run the installer. The `.exe` is not signed, so Windows SmartScreen may warn you. If the hash matches, choose **More info → Run anyway**.
-4. Decide whether to trust the certificate (see below), then finish the installation.
+4. Read the [terms of use](installer/terms.txt), decide whether to trust the certificate (see below), then finish the installation.
 
 ### About the certificate
 
@@ -48,6 +48,16 @@ Thumbprint: `5608A0E248FAD7716CFA237E48EDBDDE8E2C0E80`
 4. Press **Win+L** to see the result.
 
 The first widget you add shows place 1, the second shows place 2, and so on. The lock screen has room for 4 widgets in total, from all apps.
+
+| ![Edit widgets: places](docs/images/edit-places.png) | ![Edit widgets: appearance of the card](docs/images/edit-appearance.png) |
+|---|---|
+
+### Settings
+
+The **Settings** page has the app language, theme, refresh interval and units.
+
+| ![The Settings page](docs/images/settings.png) | ![The list of 9 languages](docs/images/languages.png) | ![The Settings page in Japanese](docs/images/settings-ja.png) |
+|---|---|---|
 
 ## Update and uninstall
 
@@ -90,4 +100,4 @@ Report bugs and suggest improvements in [Issues](../../issues). To build the app
 
 [MIT](LICENSE). Weather icons are Fluent Emoji by Microsoft, also MIT. Details: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-This project is not affiliated with Microsoft, Open-Meteo or MET Norway.
+This is an independent volunteer project. It is not affiliated with, endorsed by or sponsored by Microsoft, Open-Meteo, MET Norway or GeoNames. Microsoft and Windows are trademarks of the Microsoft group of companies.

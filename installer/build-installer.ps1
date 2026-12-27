@@ -30,7 +30,7 @@ if (-not $ReusePackage) {
     $kit = Get-ChildItem 'C:\Program Files (x86)\Windows Kits\10\bin' -Directory -Filter '10.*' | Sort-Object { [version]$_.Name } -Descending |
         ForEach-Object { Join-Path $_.FullName 'x64' } | Where-Object { Test-Path (Join-Path $_ 'signtool.exe') } | Select-Object -First 1
     if (-not $kit) { throw 'Windows SDK (signtool x64) not found' }
-    & (Join-Path $src 'app-build-and-register.ps1') -ChiTaoLayout | Out-Null
+    & (Join-Path $PSScriptRoot '..\scripts\build-package.ps1') -LayoutOnly | Out-Null
     & (Join-Path $kit 'makeappx.exe') pack /o /d (Join-Path $out 'layout') /p $msix | Out-Null
     if ($LASTEXITCODE) { throw "makeappx failed ($LASTEXITCODE)" }
     & (Join-Path $kit 'signtool.exe') sign /fd SHA256 /s My /sha1 $thumb $msix | Out-Null

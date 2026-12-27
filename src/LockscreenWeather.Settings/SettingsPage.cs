@@ -138,7 +138,7 @@ internal sealed class SettingsPage : Grid
         var about = new StackPanel { Spacing = 10 };
         about.Children.Add(Header(T("Settings.About"), 18));
         about.Children.Add(Text("Lockscreen Weather · " + T("Settings.Version", AppLog.AppVersion)));
-        about.Children.Add(Text(string.Join("\n", ProviderCatalog.Available(IncludeUnverified).Select(p => p.Credit(L.Language))), wrap: true));
+        about.Children.Add(Text(string.Join("\n", ProviderCatalog.Available(IncludeUnverified).Select(p => p.Credit(L.Language)).Append(ProviderCatalog.PlaceNamesCredit)), wrap: true));
         about.Children.Add(Text(T("Settings.License"), wrap: true));
         if (ProjectInfo.RepositoryUrl is { } url) about.Children.Add(new HyperlinkButton { Content = "GitHub", NavigateUri = new Uri(url) });
         about.Children.Add(logs);

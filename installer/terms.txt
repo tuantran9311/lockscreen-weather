@@ -1,0 +1,17 @@
+LOCKSCREEN WEATHER - TERMS OF USE
+
+These terms apply to the app installed by this program. The English text is the binding one.
+
+1. The app. The source code of Lockscreen Weather is available under the MIT License. You may use, copy, change and share it under that license.
+
+2. Microsoft components. The app package contains parts of the Windows App SDK, the WebView2 SDK and the Windows SDK. They belong to Microsoft and its suppliers and are licensed, not sold. For these parts you agree to the license terms of Microsoft, which are in the "licenses" folder of the app package and at
+https://www.nuget.org/packages/Microsoft.WindowsAppSDK/2.7.2/License
+Among other things, they do not allow you to reverse engineer these parts (except where the law or an open source license permits it), to remove notices, or to distribute them on their own. They also limit the liability of Microsoft.
+
+3. Weather data. Forecasts come from Open-Meteo and MET Norway, place names from GeoNames (all CC BY 4.0). The free service of Open-Meteo is for non-commercial use only. Do not use this app commercially with that service.
+
+4. No safety use. Forecasts can be wrong, late or missing. Do not rely on this app to protect life, health or property. Follow the official warnings of your weather service.
+
+5. No warranty. The app is provided "as is", without warranty of any kind. To the extent permitted by law, the authors and contributors are not liable for any damage arising from the app or its use. Rights that the law gives you and that cannot be excluded remain unaffected.
+
+6. Independence. This is a volunteer project. It is not made, endorsed or supported by Microsoft, Open-Meteo, MET Norway or GeoNames. Microsoft and Windows are trademarks of the Microsoft group of companies.

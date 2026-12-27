@@ -1,1 +1,5 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/tuantran9311/lockscreen-weather/security/advisories/new
+    about: Please report security problems privately, not in a public issue.

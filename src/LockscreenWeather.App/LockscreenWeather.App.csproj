@@ -1,11 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!--
-    Widget provider (COM local server).
-    Dong goi MSIX bang manifest viet tay (AppxManifest.xml) + Add-AppxPackage -Register
-    (may khong co Visual Studio) - xem ..\app-build-and-register.ps1.
-    Khong nam trong LockscreenWeather.sln: build rieng tren o cuc bo (x64, Windows App SDK).
-    Logic du lieu/the nam trong LockscreenWeather.Core (co test); project nay chi noi COM + host Widgets.
+    Widget provider (COM local server). Data and card logic is in LockscreenWeather.Core.
+    Not part of LockscreenWeather.sln: scripts/build-package.ps1 builds it and assembles the MSIX layout
+    around the hand-written AppxManifest.xml, so Visual Studio is not needed.
   -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -25,7 +23,9 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+    <!-- Only the parts in use. The full Microsoft.WindowsAppSDK package adds about 40 MB of AI libraries. -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.7.2" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Widgets" Version="2.7.2" />
   </ItemGroup>
 
   <ItemGroup>

@@ -35,6 +35,9 @@ public sealed record ProviderInfo(
 
 public static class ProviderCatalog
 {
+    /// <summary>Required credit for place search (GeoNames data, through Open-Meteo). Not translated, like the other credits.</summary>
+    public const string PlaceNamesCredit = "Place names by GeoNames (CC BY 4.0)";
+
     public const string OpenMeteo = "open-meteo";
     public const string MetNorway = "met-norway";
     public const string WeatherApi = "weatherapi";
