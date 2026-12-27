@@ -3,7 +3,7 @@ using System.Runtime.InteropServices;
 
 namespace LockscreenWeather.Core.Tests;
 
-// Bien HTTP gia: tra lai response that da ghi (fixture) hoac nem loi mang giong HttpClient that.
+// Fake HTTP boundary: returns recorded real responses (fixtures) or throws network errors like the real HttpClient.
 internal sealed class FakeHttpHandler : HttpMessageHandler
 {
     private readonly Queue<Func<HttpResponseMessage>> _responses = new();
@@ -28,7 +28,7 @@ internal sealed class FakeHttpHandler : HttpMessageHandler
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
         Requests.Add(request.RequestUri!);
-        // Loai exception rieng, code san pham khong bat -> test cau hinh thieu se hong ro rang, khong xanh gia.
+        // Separate exception type that the product code does not catch -> a test with missing setup fails clearly instead of passing falsely.
         if (_responses.Count == 0)
             throw new FakeHttpExhaustedException();
         return Task.FromResult(_responses.Dequeue()());
@@ -78,12 +78,12 @@ internal static class TestMetrics
 {
     public static readonly Metric[] All = Enum.GetValues<Metric>();
 
-    /// <summary>Tap mac dinh: T, C, HL, PR, U (U = thoi diem cap nhat, khong phai UV).</summary>
+    /// <summary>Default set: T, C, HL, PR, U (U = time of the update, not UV).</summary>
     public static readonly Metric[] SpecDefaults =
         [Metric.Temperature, Metric.Condition, Metric.HighLow, Metric.PrecipitationChance, Metric.UpdatedAt];
 }
 
-/// <summary>Man hinh tieng Viet, don vi he met (nhiet do theo dia diem): cac test co truoc khi app co nhieu ngon ngu.</summary>
+/// <summary>Screen in Vietnamese, metric units (temperature per place): tests from before the app had several languages.</summary>
 internal static class Screens
 {
     public static readonly DisplaySettings Vietnamese = new(UiLanguage.Vietnamese, UnitSettings.Metric);
@@ -92,7 +92,7 @@ internal static class Screens
         WeatherScreenModel.Build(result, place, AppConfig.Empty.DisplayFor(place, Vietnamese), now, interval, machine);
 }
 
-/// <summary>Be rong chu Segoe UI dam 14 px (co "Default" cua the). Chu Han / Kana / Hangul: 14 px moi chu.</summary>
+/// <summary>Width of text in Segoe UI bold 14 px (size "Default" of the card). Chinese characters / Kana / Hangul: 14 px each.</summary>
 internal static class TextWidth
 {
     public static double SegoeBold14(string text)

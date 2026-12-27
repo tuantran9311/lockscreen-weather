@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace LockscreenWeather.Core;
 
-/// <summary>Ket qua tim dia diem. Admin1 = vung hanh chinh cap 1 (tinh/bang); co the null.</summary>
+/// <summary>Result of a place search. Admin1 = first-level administrative area (province/state); may be null.</summary>
 public sealed record GeoPlace(
     string Name,
     double Latitude,
@@ -12,7 +12,7 @@ public sealed record GeoPlace(
     string? Country,
     string? Admin1);
 
-/// <summary>Tim dia diem theo ten qua Open-Meteo Geocoding API (khong can API key).</summary>
+/// <summary>Finds places by name through the Open-Meteo Geocoding API (no API key needed).</summary>
 public sealed class GeocodingClient(HttpClient http)
 {
     private const string Endpoint = "https://geocoding-api.open-meteo.com/v1/search";
@@ -29,7 +29,7 @@ public sealed class GeocodingClient(HttpClient http)
         response.EnsureSuccessStatusCode();
 
         using var doc = JsonDocument.Parse(body);
-        // Khong tim thay: Open-Meteo bo han truong "results".
+        // Nothing found: Open-Meteo leaves out the "results" field altogether.
         if (!doc.RootElement.TryGetProperty("results", out var results))
             return [];
 

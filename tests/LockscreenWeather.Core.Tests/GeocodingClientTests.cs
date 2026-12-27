@@ -1,6 +1,6 @@
 namespace LockscreenWeather.Core.Tests;
 
-// Seam 2: GeocodingClient.SearchAsync tren response that da ghi.
+// Seam 2: GeocodingClient.SearchAsync on recorded real responses.
 public class GeocodingClientTests
 {
     [Fact]
@@ -41,7 +41,7 @@ public class GeocodingClientTests
     [Fact]
     public async Task Search_with_no_match_returns_an_empty_list()
     {
-        // Open-Meteo bo han truong "results" khi khong tim thay (xem fixture).
+        // Open-Meteo leaves out the "results" field altogether when nothing is found (see the fixture).
         var http = new FakeHttpHandler().RespondWithFixture("geocoding-empty.json");
         var client = new GeocodingClient(new HttpClient(http));
 

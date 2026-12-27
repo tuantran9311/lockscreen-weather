@@ -4,12 +4,12 @@ using System.Text.Json;
 
 namespace LockscreenWeather.Core;
 
-/// <summary>Ban ghi cache: du lieu + thoi diem lay (UTC) + nha cung cap (null = Open-Meteo, file cu).</summary>
+/// <summary>Cache record: data + fetch time (UTC) + provider (null = Open-Meteo, old file).</summary>
 public sealed record CachedWeather(DateTimeOffset FetchedAt, WeatherSnapshot Weather, string? Provider = null);
 
 /// <summary>
-/// Cache JSON cuc bo, moi dia diem 1 file. Ten file bam tu Id nen Id la gi cung khong thoat ra ngoai thu muc.
-/// Khong nem loi I/O ra ngoai: doc hong -> null, ghi hong -> tra ve mo ta loi.
+/// Local JSON cache, 1 file per place. The file name is a hash of the Id, so no Id can escape from the folder.
+/// I/O errors are not thrown to the caller: failed read -> null, failed write -> returns an error description.
 /// </summary>
 public sealed class JsonFileWeatherCache(string directory)
 {
@@ -19,7 +19,7 @@ public sealed class JsonFileWeatherCache(string directory)
     {
         Directory.CreateDirectory(directory);
         string path = PathFor(placeId);
-        // Ten tam duy nhat: hai lan ghi dong thoi cung dia diem khong dam len file tam cua nhau.
+        // Unique temporary name: two simultaneous writes for the same place do not overwrite each other's temporary file.
         string tmp = $"{path}.{Guid.NewGuid():N}.tmp";
         try
         {
@@ -32,7 +32,7 @@ public sealed class JsonFileWeatherCache(string directory)
         }
     }
 
-    /// <summary>Nhu Save nhung tra mo ta loi (null neu thanh cong) thay vi nem.</summary>
+    /// <summary>Like Save, but returns an error description (null on success) instead of throwing.</summary>
     public string? TrySave(string placeId, WeatherSnapshot weather, DateTimeOffset fetchedAt, string? provider = null)
     {
         try
@@ -46,7 +46,7 @@ public sealed class JsonFileWeatherCache(string directory)
         }
     }
 
-    /// <summary>Tra null neu chua co, file hong, thieu truong, hoac khong doc duoc.</summary>
+    /// <summary>Returns null if there is none yet, the file is broken, a field is missing, or it cannot be read.</summary>
     public CachedWeather? TryLoad(string placeId)
     {
         try
@@ -60,7 +60,7 @@ public sealed class JsonFileWeatherCache(string directory)
         }
     }
 
-    /// <summary>Xoa khoi dia cac ban ghi qua thoi han giu cua nha da cho du lieu do.</summary>
+    /// <summary>Deletes records from disk that are past the retention limit of the provider that supplied the data.</summary>
     public void DeleteExpired(IEnumerable<string> placeIds, DateTimeOffset now)
     {
         foreach (string id in placeIds)
@@ -71,8 +71,8 @@ public sealed class JsonFileWeatherCache(string directory)
         }
     }
 
-    // JSON hop le nhung thieu truong (ban cu / ghi do) thi coi nhu khong co cache.
-    // Days/Hourly co the rong.
+    // Valid JSON with missing fields (old version / half written) counts as no cache.
+    // Days/Hourly may be empty.
     private static bool IsComplete(CachedWeather? c) =>
         c is { Weather: { TimeZoneId: not null, Current: not null, Days: not null, Hourly: not null } }
         && c.FetchedAt != default;

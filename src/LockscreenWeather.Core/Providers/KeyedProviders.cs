@@ -4,8 +4,8 @@ using System.Text.Json;
 namespace LockscreenWeather.Core;
 
 /// <summary>
-/// Phan chung cua cac nha can key: 1 dia diem/lan, thieu key thi khong gui gi.
-/// Thong bao loi KHONG BAO GIO chua noi dung may chu tra ve: body loi co the nhac lai key.
+/// Common part of the providers that need a key: 1 place at a time, nothing is sent without a key.
+/// Error messages NEVER contain what the server returned: an error body may repeat the key.
 /// </summary>
 public abstract class KeyedProvider(HttpClient http, string? key, TimeProvider time, string id) : IWeatherProvider
 {
@@ -25,7 +25,7 @@ public abstract class KeyedProvider(HttpClient http, string? key, TimeProvider t
 
     protected abstract Task<WeatherSnapshot> FetchOneAsync(Place place, FetchKind kind, CancellationToken ct);
 
-    /// <summary>Chay truoc MOI request gui di (ke ca thu lai).</summary>
+    /// <summary>Runs before EVERY request that is sent (including the retry).</summary>
     protected virtual void BeforeSend() { }
 
     protected virtual RejectReason Classify(int status, string body) => status switch
@@ -102,7 +102,7 @@ public sealed class WeatherApiProvider(HttpClient http, string? key, TimeProvide
         return new WeatherSnapshot(zone.TimeZoneId, zone.FallbackOffsetSeconds, current, days, Upcoming(hours));
     }
 
-    // 403 + ma 2007 = het luot thang, khong phai key sai.
+    // 403 + code 2007 = monthly calls used up, not a wrong key.
     protected override RejectReason Classify(int status, string body)
     {
         int? code = null;
@@ -125,7 +125,7 @@ public sealed class WeatherApiProvider(HttpClient http, string? key, TimeProvide
     private static bool? Flag(int? v) => v is { } x ? x != 0 : null;
     private static int? Larger(int? a, int? b) => a is null ? b : b is null ? a : Math.Max(a.Value, b.Value);
 
-    // "06:50 AM" theo gio dia diem; "No sunrise" -> null.
+    // "06:50 AM" in the time of the place; "No sunrise" -> null.
     private static DateTimeOffset? Clock(DateOnly date, string? text, PlaceZone zone)
     {
         if (!TimeOnly.TryParseExact(text, "hh:mm tt", CultureInfo.InvariantCulture, DateTimeStyles.None, out var t)) return null;
@@ -137,8 +137,8 @@ public sealed class WeatherApiProvider(HttpClient http, string? key, TimeProvide
 }
 
 /// <summary>
-/// One Call API 4.0: https://openweathermap.org/api/one-call-4. Moi khoi 1 request: the = 2, chi tiet = 3.
-/// tryTakeCall: tran cung cua app (tinh tien neu vuot 1.000/ngay) - false thi KHONG gui.
+/// One Call API 4.0: https://openweathermap.org/api/one-call-4. 1 request per block: card = 2, details = 3.
+/// tryTakeCall: hard limit of the app (more than 1,000/day is charged) - false means do NOT send.
 /// </summary>
 public sealed class OpenWeatherProvider(HttpClient http, string? key, TimeProvider time, Func<bool> tryTakeCall)
     : KeyedProvider(http, key, time, ProviderCatalog.OpenWeather)
@@ -170,7 +170,7 @@ public sealed class OpenWeatherProvider(HttpClient http, string? key, TimeProvid
         IReadOnlyList<HourlyForecast> hours = [];
         if (kind == FetchKind.Detail)
         {
-            // 1 trang = toi da 20 gio; trang sau la 1 luot tinh tien nua -> khong lay.
+            // 1 page = at most 20 hours; the next page is another charged call -> not fetched.
             var hourly = await GetJsonAsync(Url("timeline/1h", place), ct);
             hours = Upcoming(hourly.Items("data").Select(h => h.Num("dt") is { } t
                 ? new HourlyForecast(zone.FromUnix((long)t), h.Num("temp"), JsonRead.Percent(h.Num("pop")), Condition(h).Code, Condition(h).IsDay)
@@ -213,7 +213,7 @@ public sealed class VisualCrossingProvider(HttpClient http, string? key, TimePro
             if (d.Num("datetimeEpoch") is not { } t) continue;
             days.Add(new DailyForecast(DateOf(zone.FromUnix((long)t)), d.Num("tempmax"), d.Num("tempmin"), d.Int("precipprob"),
                 Unix(d, "sunriseEpoch", zone), Unix(d, "sunsetEpoch", zone),
-                // Ngay: "precip" la tong ca ngay, khong phai mm/gio -> khong dung de xet cuong do.
+                // Daily: "precip" is the total of the whole day, not mm/h -> not used to judge the intensity.
                 ConditionCodes.FromIcon(d.Str("icon"), null, d.Num("cloudcover")), d.Num("uvindex")));
             hours.AddRange(d.Items("hours").Select(h => h.Num("datetimeEpoch") is { } ht
                 ? new HourlyForecast(zone.FromUnix((long)ht), h.Num("temp"), h.Int("precipprob"), Code(h), ConditionCodes.IsDayFromSuffix(h.Str("icon")))
@@ -226,12 +226,12 @@ public sealed class VisualCrossingProvider(HttpClient http, string? key, TimePro
     private static DateTimeOffset? Unix(JsonElement? e, string name, PlaceZone zone) => e.Num(name) is { } t ? zone.FromUnix((long)t) : null;
 }
 
-/// <summary>https://docs.tomorrow.io/reference/weather-forecast. Khong tra mui gio -> dung mui gio da luu cua dia diem.</summary>
+/// <summary>https://docs.tomorrow.io/reference/weather-forecast. Returns no time zone -> the stored time zone of the place is used.</summary>
 public sealed class TomorrowProvider(HttpClient http, string? key, TimeProvider time) : KeyedProvider(http, key, time, ProviderCatalog.Tomorrow)
 {
     protected override async Task<WeatherSnapshot> FetchOneAsync(Place place, FetchKind kind, CancellationToken ct)
     {
-        // Truoc khi ton luot: thieu mui gio thi du bao theo ngay se sai. Kiem tra key khong can mui gio.
+        // Before spending a call: without a time zone the daily forecast would be wrong. The key test needs no time zone.
         var zone = JsonRead.Zone(kind == FetchKind.KeyTest ? place.TimeZone ?? "UTC" : place.TimeZone, Now);
         var root = await GetJsonAsync($"{Info.ApiBase}realtime?location={At(place)}&units=metric", ct, keyInHeader: true);
         var data = root.Obj("data");
@@ -243,7 +243,7 @@ public sealed class TomorrowProvider(HttpClient http, string? key, TimeProvider 
             null, v.Num("windGust") * MsToKmh, v.Num("dewPoint"), v.Num("visibility") * 1000);
         if (kind == FetchKind.KeyTest) return new WeatherSnapshot(zone.TimeZoneId, zone.FallbackOffsetSeconds, current, [], []);
 
-        // Bo "timesteps" = tra ca gio lan ngay trong 1 luot.
+        // Without "timesteps" = hourly and daily both come in 1 call.
         string steps = kind == FetchKind.Detail ? "" : "&timesteps=1d";
         var timelines = (await GetJsonAsync($"{Info.ApiBase}forecast?location={At(place)}&units=metric{steps}", ct, keyInHeader: true)).Obj("timelines");
         var days = new List<DailyForecast>();
@@ -266,7 +266,7 @@ public sealed class TomorrowProvider(HttpClient http, string? key, TimeProvider 
         days.FirstOrDefault(d => d.Date == DateOf(at)) is { Sunrise: { } rise, Sunset: { } set } ? at >= rise && at < set : null;
 }
 
-/// <summary>https://docs.pirateweather.net/en/latest/API/. Key o header "apikey", cho key tren URL de chu gia.</summary>
+/// <summary>https://docs.pirateweather.net/en/latest/API/. The key is in the "apikey" header, the place for the key in the URL holds dummy text.</summary>
 public sealed class PirateWeatherProvider(HttpClient http, string? key, TimeProvider time) : KeyedProvider(http, key, time, ProviderCatalog.PirateWeather)
 {
     protected override async Task<WeatherSnapshot> FetchOneAsync(Place place, FetchKind kind, CancellationToken ct)
@@ -289,7 +289,7 @@ public sealed class PirateWeatherProvider(HttpClient http, string? key, TimeProv
         return new WeatherSnapshot(zone.TimeZoneId, zone.FallbackOffsetSeconds, current, days, hours);
     }
 
-    // Pirate Weather dung -999 cho "khong co du lieu".
+    // Pirate Weather uses -999 for "no data".
     private static double? N(JsonElement? e, string name) => e.Num(name) is { } v && v > -999 ? v : null;
     private static int Code(JsonElement? e) => ConditionCodes.FromIcon(e.Str("icon"), N(e, "precipIntensity"), N(e, "cloudCover") * 100);
 }

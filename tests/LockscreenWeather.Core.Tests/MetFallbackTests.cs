@@ -5,7 +5,7 @@ namespace LockscreenWeather.Core.Tests;
 public class MetFallbackTests
 {
     private const string Ua = "LockscreenWeather/0.9.0.0 (+https://example.org/repo)";
-    private static readonly DateTimeOffset Now = DateTimeOffset.Parse("2026-12-26T15:36:00Z"); // 00:36 ngay 27 o Tokyo
+    private static readonly DateTimeOffset Now = DateTimeOffset.Parse("2026-12-26T15:36:00Z"); // 00:36 on the 27th in Tokyo
     private static readonly Place Tokyo = new("tokyo", 35.68951234, 139.69171234, "Asia/Tokyo");
 
     private sealed class Rig : IDisposable
@@ -51,11 +51,11 @@ public class MetFallbackTests
     }
 
     [Theory]
-    [InlineData(0, true)]    // mat mang
+    [InlineData(0, true)]    // offline
     [InlineData(503, true)]
     [InlineData(429, true)]
     [InlineData(400, false)]
-    [InlineData(200, false)] // 200 nhung hong
+    [InlineData(200, false)] // 200 but broken
     public async Task Fallback_runs_only_for_network_5xx_or_429(int status, bool used)
     {
         using var rig = new Rig();
@@ -83,10 +83,10 @@ public class MetFallbackTests
         Assert.NotNull(today.TemperatureMax);
         Assert.Null(today.PrecipitationProbabilityMax);
         Assert.Equal("06:49", today.Sunrise!.Value.ToString("HH:mm"));
-        Assert.Null(w.Days[^1].TemperatureMax); // ngay cuoi bi cat
+        Assert.Null(w.Days[^1].TemperatureMax); // the last day is incomplete
     }
 
-    // Buoi chieu: phan ngay da qua khong co trong du bao -> khong duoc bia cao/thap ca ngay.
+    // Afternoon: the part of the day that is over is not in the forecast -> high/low of the whole day must not be made up.
     [Fact]
     public void Partly_elapsed_today_has_no_high_low()
     {
@@ -116,8 +116,8 @@ public class MetFallbackTests
         rig.Time.Now = Now.AddHours(2.9);
         var second = await rig.Card();
         Assert.Single(rig.MetRequests);
-        Assert.Equal(Now, second.FetchedAt);                    // moc that cua ban luu
-        Assert.Equal(DateTimeOffset.Parse("2026-12-27T03:00:00+09:00"), second.Weather!.Current.ObservedAt); // nhung so "hien tai" theo gio dang dien ra
+        Assert.Equal(Now, second.FetchedAt);                    // real time of the stored copy
+        Assert.Equal(DateTimeOffset.Parse("2026-12-27T03:00:00+09:00"), second.Weather!.Current.ObservedAt); // but the "current" values follow the hour in progress
 
         rig.Time.Now = Now.AddHours(3.1);
         rig.Met = _ => new HttpResponseMessage(HttpStatusCode.NotModified);

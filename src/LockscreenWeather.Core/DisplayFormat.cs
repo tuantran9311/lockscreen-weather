@@ -3,11 +3,11 @@ using System.Globalization;
 namespace LockscreenWeather.Core;
 
 /// <summary>
-/// Ham dinh dang dung chung giua the lock screen (CardFormatter) va man hinh Thoi tiet (WeatherScreenModel).
+/// Formatting functions shared by the lock screen card (CardFormatter) and the Weather screen (WeatherScreenModel).
 /// </summary>
 internal static class DisplayFormat
 {
-    /// <summary>Nhiet do goc °C -> "5°" theo don vi (lam tron xa 0).</summary>
+    /// <summary>Source temperature in °C -> "5°" in the chosen unit (rounded away from 0).</summary>
     public static string Degrees(double celsius, TemperatureUnit unit) => $"{Round(Convert(celsius, unit))}°";
 
     public static double Convert(double celsius, TemperatureUnit unit) =>
@@ -15,10 +15,10 @@ internal static class DisplayFormat
 
     public static int Round(double value) => (int)Math.Round(value, MidpointRounding.AwayFromZero);
 
-    /// <summary>"HH:mm" cua moc gio DA o mui gio dia diem.</summary>
+    /// <summary>"HH:mm" of a time that is ALREADY in the time zone of the place.</summary>
     public static string Clock(DateTimeOffset local) => local.ToString("HH:mm", CultureInfo.InvariantCulture);
 
-    /// <summary>8 huong, moi huong 45°, 0° = Bac.</summary>
+    /// <summary>8 directions, 45° each, 0° = North.</summary>
     public static string Compass(int degrees, UiLanguage language) =>
         Strings.List(language, "Card.Compass")[(int)Math.Round(((degrees % 360) + 360) % 360 / 45.0, MidpointRounding.AwayFromZero) % 8];
 
@@ -38,7 +38,7 @@ internal static class DisplayFormat
         _ => Round(hPa).ToString(CultureInfo.InvariantCulture),
     }) + " " + Unit(unit, language);
 
-    // Duoi 1 km: met; duoi 10: 1 so le; con lai: so nguyen. Chon khoang SAU khi lam tron (999,6 m -> "1 km", 9.960 m -> "10 km").
+    // Below 1 km: meters; below 10: 1 decimal; otherwise: integer. The range is chosen AFTER rounding (999.6 m -> "1 km", 9,960 m -> "10 km").
     public static string Distance(double meters, DistanceUnit unit, UiLanguage language)
     {
         if (unit == DistanceUnit.Kilometers && Round(meters) < 1_000) return $"{Round(meters)} {Strings.Get(language, "Unit.Meters")}";

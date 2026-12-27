@@ -3,9 +3,9 @@ using System.Text.Json;
 namespace LockscreenWeather.Core;
 
 /// <summary>
-/// Doc response Open-Meteo (timeformat=unixtime) thanh WeatherSnapshot theo mui gio cua dia diem.
-/// Chiu loi theo tung truong: truong tuy chon null/thieu/sai kieu -> null, chi bo rieng truong do.
-/// Missing required field (mui gio, moc gio quan trac, nhiet do, ma thoi tiet) -> JsonException -> tang tren dung cache.
+/// Reads an Open-Meteo response (timeformat=unixtime) into a WeatherSnapshot in the time zone of the place.
+/// Tolerates errors field by field: optional field null/missing/wrong type -> null, only that field is dropped.
+/// Missing required field (time zone, observation time, temperature, weather code) -> JsonException -> the layer above uses the cache.
 /// </summary>
 internal static class OpenMeteoParser
 {
@@ -102,7 +102,7 @@ internal static class OpenMeteoParser
     private static double? OptDouble(JsonElement obj, string name) =>
         obj.TryGetProperty(name, out var v) ? Number(v) : null;
 
-    // So nguyen gui duoi dang thap phan (80.4) van doc duoc: lam tron.
+    // Integers sent as decimals (80.4) can still be read: rounded.
     private static int? OptInt(JsonElement obj, string name) =>
         OptDouble(obj, name) is { } d ? (int)Math.Round(d, MidpointRounding.AwayFromZero) : null;
 
@@ -118,7 +118,7 @@ internal static class OpenMeteoParser
         v.ValueKind == JsonValueKind.Number && v.TryGetDouble(out double d) && double.IsFinite(d) ? d : null;
 }
 
-/// <summary>Doi moc unixtime sang gio dia phuong cua dia diem (co DST neu tim thay mui gio IANA).</summary>
+/// <summary>Converts a unixtime value to the local time of the place (with DST if the IANA time zone is found).</summary>
 internal readonly record struct PlaceZone(string TimeZoneId, int FallbackOffsetSeconds)
 {
     public DateTimeOffset FromUnix(long seconds) => ToLocal(DateTimeOffset.FromUnixTimeSeconds(seconds));

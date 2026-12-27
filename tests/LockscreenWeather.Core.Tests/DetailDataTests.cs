@@ -2,8 +2,8 @@ using System.Net;
 
 namespace LockscreenWeather.Core.Tests;
 
-// du lieu chi tiet cho man hinh Thoi tiet. Fixture forecast-detail.json la response THAT
-//: 23 bien, 24 gio tu gio hien tai, 10 ngay, Bangkok (Asia/Bangkok, +07:00).
+// detail data for the Weather screen. The fixture forecast-detail.json is a REAL response
+//: 23 variables, 24 hours from the current hour, 10 days, Bangkok (Asia/Bangkok, +07:00).
 public class DetailParserTests
 {
     private static readonly DateTimeOffset Now = DateTimeOffset.Parse("2026-12-24T17:40:00+07:00");
@@ -24,7 +24,7 @@ public class DetailParserTests
 
         Assert.Equal(24, w.Hourly.Count);
         Assert.Equal(10, w.Days.Count);
-        // forecast_hours tinh tu GIO HIEN TAI: gio dau = 17:00 khi quan trac 17:30.
+        // forecast_hours counts from the CURRENT HOUR: first hour = 17:00 for an observation at 17:30.
         Assert.Equal(DateTimeOffset.Parse("2026-12-24T17:00:00+07:00"), w.Hourly[0].Time);
         Assert.Equal(DateTimeOffset.Parse("2026-12-24T17:30:00+07:00"), w.Current.ObservedAt);
 
@@ -50,7 +50,7 @@ public class DetailParserTests
 
         Assert.True(w.Hourly[0].IsDay);   // 17:00
         Assert.False(w.Hourly[1].IsDay);  // 18:00
-        Assert.True(w.Hourly[14].IsDay);  // 07:00 hom sau
+        Assert.True(w.Hourly[14].IsDay);  // 07:00 the next day
         Assert.Equal("crescent_moon", WeatherIcons.ImageFor(w.Hourly[1].WeatherCode!.Value, w.Hourly[1].IsDay));
     }
 
@@ -65,7 +65,7 @@ public class DetailParserTests
             .Replace("\"dew_point_2m\":15.9", $"\"dew_point_2m\":{bad}")
             .Replace("\"visibility\":13360.00", $"\"visibility\":{bad}")
             .Replace("\"uv_index_max\":[4.80,", $"\"uv_index_max\":[{bad},");
-        Assert.DoesNotContain("\"visibility\":13360.00", body); // thay the that su xay ra
+        Assert.DoesNotContain("\"visibility\":13360.00", body); // the replacement really happened
         var http = new FakeHttpHandler().RespondWithBody(body);
         using var dir = new TempDir();
         var service = new WeatherService(new HttpClient(http), new JsonFileWeatherCache(dir.Path), new FixedTimeProvider(Now));
@@ -171,7 +171,7 @@ public class DetailRequestTests
     {
         using var dir = new TempDir();
         var widgetCache = new JsonFileWeatherCache(Path.Combine(dir.Path, "cache"));
-        // Cache widget co du lieu nhung KHONG duoc dung lam cache chi tiet.
+        // The widget cache has data but must NOT be used as the detail cache.
         await new WeatherService(new HttpClient(new FakeHttpHandler().RespondWithFixture("forecast-single.json")), widgetCache,
             new FixedTimeProvider(Now)).RefreshAsync([new Place("bangkok", 13.754, 100.5014)], TestMetrics.SpecDefaults);
 
@@ -184,7 +184,7 @@ public class DetailRequestTests
     }
 }
 
-// Cache ghi o 0.3.1.0 (truoc khi model co truong moi) van doc duoc; truong moi = null.
+// A cache written by 0.3.1.0 (before the model had the new fields) can still be read; new fields = null.
 public class CacheCompatibilityTests
 {
     private const string CacheFrom0310 = """

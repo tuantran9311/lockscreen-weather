@@ -1,6 +1,6 @@
 namespace LockscreenWeather.Core.Tests;
 
-// Seam 6: file cau hinh JSON trong LocalState.
+// Seam 6: JSON config file in LocalState.
 public class AppConfigTests
 {
     private const string Tokyo = """
@@ -27,7 +27,7 @@ public class AppConfigTests
         Assert.Equal(139.6917, p.Longitude);
         Assert.Equal(TestMetrics.SpecDefaults, p.Metrics);
         Assert.Equal(TimeSpan.FromMinutes(30), config.RefreshInterval);
-        // Schema v2: don vi + ngon ngu theo tung dia diem (v1 toan cuc duoc chep vao dia diem).
+        // Schema v2: unit + language per place (the global v1 values are copied to the places).
         Assert.Equal(UiLanguage.Vietnamese, p.Language);
         Assert.Equal(TemperatureUnit.Celsius, p.Unit);
     }
@@ -89,9 +89,9 @@ public class AppConfigTests
     }
 
     [Theory]
-    [InlineData(null, true)]   // chua lay lan nao
-    [InlineData(-29, false)]   // moi lay 29 phut truoc
-    [InlineData(-30, true)]    // du 1 chu ky
+    [InlineData(null, true)]   // never fetched
+    [InlineData(-29, false)]   // fetched only 29 minutes ago
+    [InlineData(-30, true)]    // a full interval
     public void Refresh_is_due_when_there_is_no_data_or_a_full_interval_has_passed(int? fetchedMinutesAgo, bool due)
     {
         var now = DateTimeOffset.Parse("2026-12-22T12:00:00Z");

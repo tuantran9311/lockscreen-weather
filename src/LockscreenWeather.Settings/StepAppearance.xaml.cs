@@ -6,15 +6,15 @@ using static LockscreenWeather.Settings.L;
 
 namespace LockscreenWeather.Settings;
 
-/// <summary>Buoc 3 - NGOAI HINH cho dia diem dang chon. Doi num -> AppearanceChanged ngay (xem truoc doi tuc thi, chua luu).</summary>
+/// <summary>Step 3 - APPEARANCE of the selected place. Knob changed -> AppearanceChanged at once (the preview changes immediately, not saved yet).</summary>
 public sealed partial class StepAppearance : UserControl
 {
-    // Thu tu nut radio = thu tu enum (Default, Accent, Good, Warning, Attention) / (Default, Small).
+    // Order of the radio buttons = enum order (Default, Accent, Good, Warning, Attention) / (Default, Small).
     private static readonly CardColor[] ColorOrder = Enum.GetValues<CardColor>();
     private static readonly CardTextSize[] SizeOrder = Enum.GetValues<CardTextSize>();
 
     private bool _syncing;
-    private CardAppearance? _shown; // ngoai hinh dang hien: SelectionChanged tre luc nap (cung gia tri) khong phat su kien
+    private CardAppearance? _shown; // appearance on screen: a late SelectionChanged while loading (same value) raises no event
 
     internal event Action<CardAppearance>? AppearanceChanged;
     internal event Action<CardAppearance>? ApplyToAllRequested;
@@ -40,7 +40,7 @@ public sealed partial class StepAppearance : UserControl
         Show(null, null);
     }
 
-    /// <summary>Hien num cua dia diem dang chon; null = chua co dia diem (buoc mo).</summary>
+    /// <summary>Shows the knobs of the selected place; null = no place yet (step dimmed).</summary>
     internal void Show(string? placeName, CardAppearance? look)
     {
         _syncing = true;
@@ -49,7 +49,7 @@ public sealed partial class StepAppearance : UserControl
             bool has = placeName is not null && look is not null;
             Title.Text = has ? T("Edit.StepFor", T("Edit.Step3"), placeName!) : T("Edit.Step3");
             EmptyNote.Visibility = has ? Visibility.Collapsed : Visibility.Visible;
-            // IsEnabled (khong chi chan chuot): chua co dia diem thi ban phim cung khong doi duoc num.
+            // IsEnabled (not just blocking the mouse): without a place the keyboard cannot change the knobs either.
             foreach (var control in new Control[] { ColorChoice, SizeChoice, BoldSwitch, ApplyAll }) control.IsEnabled = has;
             var l = look ?? CardAppearance.Default;
             _shown = has ? l : null;
@@ -78,7 +78,7 @@ public sealed partial class StepAppearance : UserControl
         AppearanceChanged?.Invoke(look);
     }
 
-    // O mau = cung khoa mau + bang mau gan dung cua xem truoc (1 anh xa duy nhat trong Core).
+    // Color swatch = same color key + approximate palette as the preview (1 single mapping in Core).
     private void UpdateSwatch(CardColor color) =>
         Swatch.Background = new SolidColorBrush(UiKit.ToColor(CardPreview.Argb(CardPreview.ColorFor(color))));
 }

@@ -7,7 +7,7 @@ using static LockscreenWeather.Settings.UiKit;
 
 namespace LockscreenWeather.Settings;
 
-/// <summary>1 dia diem trong danh sach.</summary>
+/// <summary>1 place in the list.</summary>
 internal sealed record PlaceItem(PlaceConfig Config)
 {
     public override string ToString() =>
@@ -15,29 +15,29 @@ internal sealed record PlaceItem(PlaceConfig Config)
 }
 
 /// <summary>
-/// Trang thai dung chung cua man hinh CHINH SUA WIDGET: danh sach dia diem (thu tu = o widget) + dia diem dang chon.
-/// Buoc 2 va 3 ap cho dia diem dang chon o buoc 1. Moi thay doi -> Changed (xem truoc + "chua luu").
+/// Shared state of the EDIT WIDGETS screen: list of places (order = widget slot) + selected place.
+/// Steps 2 and 3 apply to the place selected in step 1. Every change -> Changed (preview + "not saved").
 /// </summary>
 internal sealed class EditorState
 {
     public ObservableCollection<PlaceItem> Places { get; } = new();
-    // Moi thu ngoai danh sach dia diem do trang Cai dat quan ly; giu o day de Luu khong ghi de.
+    // Everything except the list of places is managed by the Settings page; kept here so that Save does not overwrite it.
     public AppConfig Globals { get; set; } = AppConfig.Empty;
 
-    // Lua chon theo ID dia diem (khong theo chi so): keo tha trong ListView = Remove + Insert, chi so trung gian
-    // khong con dung; ID thi van chi dung dia diem sau khi chen lai.
+    // Selection by place ID (not by index): drag and drop in a ListView = Remove + Insert, the index in between
+    // is no longer right; the ID still points to the right place after it is inserted again.
     private string? _selectedId;
 
-    /// <summary>Dang thay 1 phan tu (Update): ListView tam bo chon (-1) - khong coi la doi lua chon.</summary>
+    /// <summary>1 element is being replaced (Update): the ListView drops the selection for a moment (-1) - not treated as a change of selection.</summary>
     public bool IsReplacing { get; private set; }
 
-    /// <summary>Doi dia diem dang chon (buoc 2, 3, xem truoc ve lai).</summary>
+    /// <summary>The selected place changed (steps 2, 3 and the preview are redrawn).</summary>
     public event Action? SelectionChanged;
 
-    /// <summary>Noi dung dia diem doi (them/xoa/doi thu tu/sua).</summary>
+    /// <summary>The content of the places changed (add/delete/reorder/edit).</summary>
     public event Action? Changed;
 
-    /// <summary>Danh sach doi cau truc (them/xoa/doi thu tu) - KHONG gom sua 1 dia diem.</summary>
+    /// <summary>The structure of the list changed (add/delete/reorder) - does NOT include editing 1 place.</summary>
     public event Action? ListChanged;
 
     public EditorState() => Places.CollectionChanged += (_, _) =>
@@ -47,7 +47,7 @@ internal sealed class EditorState
         Changed?.Invoke();
     };
 
-    /// <summary>Chi so cua dia diem dang chon; -1 neu chua chon hoac dia diem tam vang (giua Remove va Insert khi keo tha).</summary>
+    /// <summary>Index of the selected place; -1 if none is selected or the place is absent for a moment (between Remove and Insert during drag and drop).</summary>
     public int SelectedIndex
     {
         get => IndexOf(_selectedId);
@@ -71,8 +71,8 @@ internal sealed class EditorState
     public PlaceConfig? Selected => SelectedIndex is int i and >= 0 ? Places[i].Config : null;
 
     /// <summary>
-    /// Thay cau hinh 1 dia diem (giu lua chon). Bao Changed 1 lan. Cau hinh khong doi -> bo qua: control WinUI
-    /// (RadioButtons/ComboBox) co the phat SelectionChanged tre luc nap, khong duoc coi la "co thay doi chua luu".
+    /// Replaces the config of 1 place (keeps the selection). Raises Changed once. Config unchanged -> ignored: WinUI controls
+    /// (RadioButtons/ComboBox) may raise SelectionChanged late while loading, which must not count as "unsaved changes".
     /// </summary>
     public void Update(int index, PlaceConfig config)
     {
@@ -83,8 +83,8 @@ internal sealed class EditorState
         Changed?.Invoke();
     }
 
-    // Record so sanh Metrics theo tham chieu: so them noi dung danh sach. Ngoai hinh null va Default (vd. config
-    // sua tay co "appearance": {}) la mot - deu ghi ra file nhu nhau (Serialize bo appearance khi la mac dinh).
+    // Records compare Metrics by reference: the content of the list is compared as well. Appearance null and Default (e.g. a config
+    // edited by hand with "appearance": {}) are the same - both are written to the file in the same way (Serialize leaves out appearance when it is the default).
     private static bool Same(PlaceConfig a, PlaceConfig b)
     {
         static PlaceConfig Norm(PlaceConfig c) => c with { Appearance = c.Appearance == CardAppearance.Default ? null : c.Appearance };
@@ -97,9 +97,9 @@ internal sealed class EditorState
 }
 
 /// <summary>
-/// Man hinh CHINH SUA WIDGET: trang thai gon, thanh buoc, cot trai 3 buoc (cuon),
-/// cot phai xem truoc (co dinh; cua so hep -> len dau cot trai), thanh Luu. Luu tuong minh:
-/// 1 lan ghi config.json, provider nap lai qua watcher.
+/// EDIT WIDGETS screen: compact status, step bar, left column with 3 steps (scrolls),
+/// right column with the preview (fixed; narrow window -> moves to the top of the left column), Save bar. Saving is explicit:
+/// config.json is written once, the provider reloads it through its watcher.
 /// </summary>
 internal sealed class EditWidgetPage : Grid
 {
@@ -129,7 +129,7 @@ internal sealed class EditWidgetPage : Grid
 
     private bool IsDirty => _saveButton.IsEnabled;
 
-    /// <param name="previous">Trang cu (doi ngon ngu): giu thay doi chua luu.</param>
+    /// <param name="previous">Old page (language changed): keeps unsaved changes.</param>
     public EditWidgetPage(EditWidgetPage? previous)
     {
         LoadConfig();
@@ -161,7 +161,7 @@ internal sealed class EditWidgetPage : Grid
         var refresh = new Button { Content = T("Edit.RefreshStatus") };
         refresh.Click += (_, _) => RefreshSystem();
 
-        // ---- Dau trang: trang thai gon + thanh buoc ----
+        // ---- Top of the page: compact status + step bar ----
         var top = new StackPanel { Spacing = 6, Padding = new Thickness(24, 16, 24, 8) };
         top.Children.Add(Header(T("Edit.Title"), 24));
         top.Children.Add(_summary);
@@ -169,7 +169,7 @@ internal sealed class EditWidgetPage : Grid
         top.Children.Add(refresh);
         top.Children.Add(StepBar());
 
-        // ---- Cot trai: 3 buoc ----
+        // ---- Left column: 3 steps ----
         _leftColumn.Children.Add(_previewSlotTop);
         _leftColumn.Children.Add(_places);
         _leftColumn.Children.Add(PinCluster());
@@ -185,7 +185,7 @@ internal sealed class EditWidgetPage : Grid
         SetColumn(_rightColumn, 1);
         body.Children.Add(_rightColumn);
 
-        // ---- Thanh Luu ----
+        // ---- Save bar ----
         var bottom = new StackPanel { Spacing = 4, Padding = new Thickness(24, 8, 24, 12) };
         bottom.Children.Add(Row(_saveButton, _saveStatus));
         bottom.Children.Add(Text(ProviderCatalog.Get(null).Attribution, subtle: true));
@@ -199,7 +199,7 @@ internal sealed class EditWidgetPage : Grid
         SetRow(bottom, 2);
         Children.Add(bottom);
 
-        // Nguong hep tinh theo cua so, khong theo trang (tru pane NavigationView).
+        // The narrow threshold is computed from the window, not from the page (minus the NavigationView pane).
         SizeChanged += (_, e) => ApplyWidth(XamlRoot?.Size.Width ?? e.NewSize.Width);
 
         RefreshSystem();
@@ -210,14 +210,14 @@ internal sealed class EditWidgetPage : Grid
         if (previous is { IsDirty: true }) MarkDirty();
     }
 
-    // null khi trung mac dinh: file cua nguoi khong chinh ngoai hinh giu y nguyen (khong ghi "appearance").
+    // null when equal to the default: the file of someone who never changed the appearance stays exactly the same ("appearance" is not written).
     private static CardAppearance? Normalize(CardAppearance look) => look == CardAppearance.Default ? null : look;
 
     private void ShowAppearance() =>
         _appearance.Show(_state.Selected?.DisplayName, _state.Selected?.EffectiveAppearance);
 
-    // Cum gan/ghim widget (hau du an, 0.4.3.0): bang "widget theo o" + nut mo Settings → Lock screen (chuyen tu dau
-    // trang xuong day) + dong "app khong tu ghim/go". Nut luon hien, ke ca khi chua co dia diem.
+    // Group for assigning/pinning widgets (after the project, 0.4.3.0): table "widgets by slot" + button that opens Settings → Lock screen (moved from the top
+    // of the page to here) + line "the app does not pin/unpin by itself". The button is always shown, even without any place.
     private UIElement PinCluster()
     {
         var launchStatus = Text("", wrap: true);
@@ -253,7 +253,7 @@ internal sealed class EditWidgetPage : Grid
         return Row(Step(T("Edit.Step1"), _places), Text("›", subtle: true), Step(T("Edit.Step2"), _info), Text("›", subtle: true), Step(T("Edit.Step3"), _appearance));
     }
 
-    // Cua so hep (< ~1000 px): xem truoc len dau cot trai, tren buoc 1.
+    // Narrow window (< ~1000 px): preview at the top of the left column, above step 1.
     private void ApplyWidth(double width)
     {
         bool narrow = width < NarrowWidth;
@@ -273,7 +273,7 @@ internal sealed class EditWidgetPage : Grid
         }
     }
 
-    // ---- Cau hinh ----
+    // ---- Config ----
 
     private void LoadConfig()
     {
@@ -289,7 +289,7 @@ internal sealed class EditWidgetPage : Grid
         AppLog.Write($"config loaded: {config.Places.Count} places");
     }
 
-    // Trang Cai dat co the vua ghi: doc lai phan do truoc khi uoc tinh va truoc khi Luu.
+    // The Settings page may have just written: read that part again before estimating and before saving.
     private void ReloadGlobals()
     {
         if (ConfigFile.Read().Config is { } config) _state.Globals = config;
@@ -325,10 +325,10 @@ internal sealed class EditWidgetPage : Grid
         _saveStatus.Text = T("Edit.Unsaved");
     }
 
-    // ---- Trang thai ----
+    // ---- Status ----
 
-    // Doc he thong (WidgetManager COM + assignments.json + app-calls.json): chi khi nap trang, them/xoa/doi thu tu,
-    // luu, hoac bam "Lam moi trang thai" - KHONG moi lan bam num.
+    // Reads the system (WidgetManager COM + assignments.json + app-calls.json): only when loading the page, adding/deleting/reordering,
+    // saving, or pressing "Refresh status" - NOT on every change of a knob.
     internal void RefreshSystem()
     {
         ReloadGlobals();
@@ -350,7 +350,7 @@ internal sealed class EditWidgetPage : Grid
     private WidgetAssignments _map = new();
     private double _appCallsToday;
 
-    // Ve lai dong trang thai tu gia tri da doc + uoc tinh quota (tinh thuan, re) - moi lan chinh.
+    // Redraws the status line from the values already read + quota estimate (pure and cheap calculation) - on every edit.
     private void RefreshStatus()
     {
         var q = QuotaEstimate.For(_state.CurrentConfig());

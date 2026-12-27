@@ -2,8 +2,8 @@ using System.Net;
 
 namespace LockscreenWeather.Core.Tests;
 
-// dem luot app o TANG HTTP - moi request that (ke ca thu lai ben trong
-// WeatherService va request bi 4xx/5xx/timeout) = AppQuota.CallsPerDetailRequest (2,3). Dung WeatherService that.
+// app calls are counted at the HTTP LAYER - every real request (including the retry inside
+// WeatherService and requests answered with 4xx/5xx/timeout) = AppQuota.CallsPerDetailRequest (2.3). Uses the real WeatherService.
 public class DetailCallCountingHandlerTests
 {
     private static readonly DateTimeOffset Now = DateTimeOffset.Parse("2026-12-25T10:00:00+09:00");
@@ -111,12 +111,12 @@ public class DetailCallCountingHandlerTests
         await Assert.ThrowsAnyAsync<OperationCanceledException>(() =>
             rig.Service.FetchDetailAsync(Bangkok, new JsonFileWeatherCache(Path.Combine(rig.Dir.Path, "cache-detail")), cts.Token));
 
-        // HttpClient kiem token TRUOC khi goi handler -> khong co request nao that su gui di.
+        // HttpClient checks the token BEFORE calling the handler -> no real request is sent.
         Assert.Equal(0, rig.Counter.Today());
         Assert.Empty(rig.Log);
     }
 
-    // Gia lap HttpClient.Timeout: TaskCanceledException khi token nguoi goi chua huy.
+    // Simulates HttpClient.Timeout: TaskCanceledException while the caller's token is not cancelled.
     private sealed class TimeoutHandler : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken) =>

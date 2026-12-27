@@ -4,8 +4,8 @@ using System.Text;
 namespace LockscreenWeather.Core;
 
 /// <summary>
-/// Tran cung luot/ngay (UTC), dung chung giua 2 tien trinh qua 1 file mo doc quyen. Vuot tran co the mat tien nen
-/// moi truong hop khong chac chan (file bi khoa mai, khong ghi duoc, noi dung hong) deu tra false = KHONG gui.
+/// Hard limit of calls/day (UTC), shared by 2 processes through 1 file opened exclusively. Going over the limit may cost money, so
+/// every uncertain case (file stays locked, cannot be written, broken content) returns false = do NOT send.
 /// </summary>
 public sealed class CappedCallCounter(string path, int cap, TimeProvider time)
 {
@@ -24,9 +24,9 @@ public sealed class CappedCallCounter(string path, int cap, TimeProvider time)
                 if (text.Length > 0)
                 {
                     var parts = text.Split(' ');
-                    // Hong -> khoa het hom nay, mai tu tinh lai.
+                    // Broken -> locked for the rest of today, counting starts again tomorrow.
                     if (parts.Length != 2 || parts[0].Length != today.Length || !int.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out int n)) used = cap;
-                    else if (string.CompareOrdinal(parts[0], today) >= 0) (today, used) = (parts[0], n); // dong ho may lui: giu ngay cu
+                    else if (string.CompareOrdinal(parts[0], today) >= 0) (today, used) = (parts[0], n); // PC clock set back: keep the old day
                 }
                 bool ok = used < cap;
                 file.SetLength(0);

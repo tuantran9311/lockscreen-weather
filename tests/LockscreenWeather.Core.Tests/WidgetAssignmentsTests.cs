@@ -1,6 +1,6 @@
 namespace LockscreenWeather.Core.Tests;
 
-// gan instance widget -> o (chi so dia diem) theo thu tu tao instance; luu trong LocalState/assignments.json.
+// assigns widget instance -> slot (place index) in the order the instances were created; stored in LocalState/assignments.json.
 public class WidgetAssignmentsTests
 {
     [Fact]
@@ -35,7 +35,7 @@ public class WidgetAssignmentsTests
         a.Release("w2");
 
         Assert.Null(a.SlotOf("w2"));
-        Assert.Equal(1, a.Assign("w4")); // o con trong nho nhat
+        Assert.Equal(1, a.Assign("w4")); // lowest free slot
         Assert.Equal(3, a.Assign("w5"));
     }
 

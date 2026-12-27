@@ -4,29 +4,29 @@ using Microsoft.Windows.Widgets.Providers;
 
 namespace LockscreenWeather.App;
 
-// CLSID phai trung voi AppxManifest.xml (com:Class Id va CreateInstance ClassId).
+// The CLSID must match AppxManifest.xml (com:Class Id and CreateInstance ClassId).
 [ComVisible(true)]
 [ClassInterface(ClassInterfaceType.None)]
 [Guid("FCFF6F21-A0DE-4885-AC76-7AD38341775D")]
 internal sealed class WidgetProvider : IWidgetProvider
 {
-    // Moi 5 phut: kiem tra can lay moi chua (>= 1 chu ky tu lan lay truoc) va day lai the neu noi dung doi
-    // (vd. nhan "Cu" khi du lieu qua 2 chu ky). Lay du lieu that chi khi da qua tron chu ky -> giu quota.
+    // Every 5 minutes: check whether a fetch is due (>= 1 interval since the last one) and push the card again if its content changed
+    // (e.g. the "Stale" label when the data is older than 2 intervals). Real data is fetched only after a full interval -> saves quota.
     private static readonly TimeSpan TickInterval = TimeSpan.FromMinutes(5);
 
     public static readonly ManualResetEvent NoWidgetsLeft = new(false);
 
     private static readonly object Gate = new();
-    private static readonly Dictionary<string, string?> Widgets = new(); // id -> JSON da day gan nhat
+    private static readonly Dictionary<string, string?> Widgets = new(); // id -> JSON pushed last
     private static readonly SemaphoreSlim TickLock = new(1, 1);
     private static readonly Lazy<Engine> Shared = new(Engine.Create);
     private static Timer? _timer;
 
-    // instance -> o (chi so dia diem) theo thu tu tao instance, luu LocalState/assignments.json (app quan ly doc).
+    // instance -> slot (place index) in the order the instances were created, stored in LocalState/assignments.json (the management app reads it).
     private static readonly string AssignmentsPath = Path.Combine(Log.Folder, "assignments.json");
     private static readonly WidgetAssignments Assignments = LoadAssignments();
 
-    // app quan ly luu config.json -> provider (neu dang chay) nap lai va day lai ngay.
+    // the management app saves config.json -> the provider (if running) reloads it and pushes again at once.
     private static FileSystemWatcher? _configWatcher;
     private static Timer? _configDebounce;
     private static volatile bool _reloadRequested;
@@ -42,7 +42,7 @@ internal sealed class WidgetProvider : IWidgetProvider
         }
     }
 
-    // ---- Gan instance -> dia diem ----
+    // ---- Assign instance -> place ----
 
     private static WidgetAssignments LoadAssignments()
     {
@@ -62,7 +62,7 @@ internal sealed class WidgetProvider : IWidgetProvider
     private static string Describe(WidgetAssignments a) =>
         a.Count == 0 ? "(empty)" : string.Join(", ", a.Slots.Select(kv => $"slot{kv.Value}={kv.Key}"));
 
-    // Goi khi dang giu Gate.
+    // Call while holding Gate.
     private static void SaveAssignments(string why)
     {
         try
@@ -78,7 +78,7 @@ internal sealed class WidgetProvider : IWidgetProvider
         Log.Write($"assigned ({why}): {Describe(Assignments)}");
     }
 
-    // Lay lai cac widget da ghim (neu host tat roi bat lai provider) va dong bo ban do gan theo thu tu host bao.
+    // Recover the pinned widgets (if the host stopped and restarted the provider) and sync the assignment map in the order reported by the host.
     private static void RecoverRunningWidgets()
     {
         try
@@ -102,7 +102,7 @@ internal sealed class WidgetProvider : IWidgetProvider
         }
     }
 
-    // ---- Theo doi config.json ----
+    // ---- Watch config.json ----
 
     private static FileSystemWatcher? WatchConfig()
     {
@@ -127,7 +127,7 @@ internal sealed class WidgetProvider : IWidgetProvider
         }
     }
 
-    // Ghi file sinh nhieu su kien lien tiep: gom lai, 500 ms sau lan cuoi moi nap lai.
+    // Writing a file raises several events in a row: collect them, reload only 500 ms after the last one.
     private static void ConfigTouched(string kind)
     {
         Log.Write($"config changed ({kind})");
@@ -151,7 +151,7 @@ internal sealed class WidgetProvider : IWidgetProvider
             int? slot = Assignments.Assign(widgetContext.Id);
             SaveAssignments($"create {widgetContext.Id} -> {(slot is null ? "no free slot" : "slot" + slot)}");
         }
-        NoWidgetsLeft.Reset(); // go widget cuoi roi them lai nhanh: khong de Main thoat
+        NoWidgetsLeft.Reset(); // last widget removed and quickly added again: do not let Main exit
         Log.Write($"CreateWidget id={widgetContext.Id} def={widgetContext.DefinitionId} size={widgetContext.Size}");
         _ = TickAsync("create");
     }
@@ -203,9 +203,9 @@ internal sealed class WidgetProvider : IWidgetProvider
     }
 
     /// <summary>
-    /// Day the hien co ngay (khong de trong), lay moi neu den han, roi day lai.
-    /// Ca tick chay noi tiep duoi TickLock: Engine chi duoc dung boi 1 luong, va the cu
-    /// khong the day de len the vua lam moi.
+    /// Push the current card at once (never leave it empty), fetch if due, then push again.
+    /// Whole ticks run one after another under TickLock: Engine may be used by 1 thread only, and an old card
+    /// cannot be pushed over a card that was just refreshed.
     /// </summary>
     private static async Task TickAsync(string reason)
     {
@@ -236,7 +236,7 @@ internal sealed class WidgetProvider : IWidgetProvider
         }
     }
 
-    // Moi instance nhan the cua dia diem o o duoc gan; chi day khi noi dung doi.
+    // Each instance gets the card of the place in its assigned slot; pushed only when the content changes.
     private static void PushAll(Engine engine, string reason)
     {
         (string Id, string Json)[] pending;
@@ -268,8 +268,8 @@ internal sealed class WidgetProvider : IWidgetProvider
 }
 
 /// <summary>
-/// Noi cau hinh + WeatherService + cache + the.
-/// Chi dung duoi TickLock. Moi request that duoc ghi vao refresh-log.txt (de dem quota).
+/// Connects config + WeatherService + cache + card.
+/// Use only under TickLock. Every real request is written to refresh-log.txt (to count quota).
 /// </summary>
 internal sealed class Engine
 {
@@ -281,12 +281,12 @@ internal sealed class Engine
     private (string Provider, string? Key) _source = (ProviderCatalog.OpenMeteo, null);
     private readonly Dictionary<string, PlaceWeatherResult> _results = new();
     private AppConfig? _config;
-    // Ngon ngu + don vi cua Windows, cho muc nguoi dung chua chon.
+    // Language + units of Windows, for settings the user has not chosen.
     private DisplaySettings _system = DisplaySettings.FromWindows();
     private bool _newPlacePending;
 
-    // Chu ky tinh tu lan THU gan nhat (thanh cong hay that bai): mat mang lau cung chi 1 lan thu/chu ky
-    // (+1 retry ben trong WeatherService) -> dung ngan sach. Provider vua khoi dong: tinh tu moc cache cu nhat.
+    // The interval counts from the last ATTEMPT (success or failure): during a long offline period there is still only 1 attempt per interval
+    // (+1 retry inside WeatherService) -> within budget. Provider just started: count from the oldest cache time.
     private DateTimeOffset? _lastAttempt;
 
     private Engine()
@@ -301,7 +301,7 @@ internal sealed class Engine
         return engine;
     }
 
-    /// <summary>Doc lai config.json. Dia diem moi chua co cache -> lay ngay.</summary>
+    /// <summary>Reloads config.json. New place without cache -> fetch at once.</summary>
     public void Reload()
     {
         _system = DisplaySettings.FromWindows();
@@ -315,7 +315,7 @@ internal sealed class Engine
             var (config, error) = AppConfig.TryParse(File.ReadAllText(ConfigPath));
             if (config is null)
             {
-                // Cau hinh hong: giu cau hinh dang chay (neu co) de the khong trong.
+                // Broken config: keep the running config (if any) so that the card is not empty.
                 Log.Write($"config error: {SafeLog.WithoutQuoted(error?.ToString())}" + (_config is null ? "" : " -> keeping the previous config"));
                 return;
             }
@@ -328,7 +328,7 @@ internal sealed class Engine
                 _source = source;
                 _service = _factory.Service(source.Provider, source.Item2, _cache);
             }
-            // Dia diem moi, doi nguon, hoac cache la cua nguon khac -> lay ngay.
+            // New place, source changed, or the cache belongs to another source -> fetch at once.
             _newPlacePending = (sourceChanged && _lastAttempt is not null)
                 || config.Places.Any(p => _cache.TryLoad(p.Id) is not { } c || !ProviderCatalog.Matches(config.Provider, c.Provider));
             Log.Write($"config: {config.Places.Count} places, interval={config.RefreshInterval.TotalMinutes} min, language={config.Language?.ToString() ?? "auto"}, source={config.Provider}{(ProviderCatalog.Get(config.Provider).NeedsKey && _source.Key is null ? " (no key yet)" : "")}" +
@@ -369,13 +369,13 @@ internal sealed class Engine
         Log.Write($"refresh reason={reason} places={results.Count} source={first.Provider ?? "-"} result={first.Freshness} failure={first.Failure} data-at={dataAt} error={first.Error ?? "-"}");
     }
 
-    /// <summary>JSON the cho 1 o. Khong bao gio trong: chua cau hinh / o chua co dia diem cung co the huong dan.</summary>
+    /// <summary>Card JSON for 1 slot. Never empty: not configured / slot without a place still gets a guide card.</summary>
     public string CardFor(int? slot)
     {
         var now = DateTimeOffset.UtcNow;
         if (_config is null)
         {
-            // Cau hinh hong tu dau: van khong de the trong.
+            // Config broken from the start: still do not leave the card empty.
             var noData = new PlaceWeatherResult("", Freshness.NoData, null, null, null);
             var settings = new CardSettings("", TemperatureUnit.Celsius, _system.Language, AppConfig.DefaultMetrics);
             return WidgetCard.ToAdaptiveCardJson(CardFormatter.Format(noData, settings, now, TimeSpan.FromMinutes(30)), language: _system.Language);
@@ -388,7 +388,7 @@ internal sealed class Engine
         var place = _config.Places[s];
         var result = _results.TryGetValue(place.Id, out var r) ? r : PlaceWeatherResult.FromStoredCache(place.Id, _cache);
         var card = _config.CardSettingsFor(place, _system);
-        // ngoai hinh theo tung dia diem (mac dinh = the cu). The huong dan (o trong, chua cau hinh) khong co nui.
+        // appearance per place (default = the old card). Guide cards (empty slot, not configured) have no knobs.
         return WidgetCard.ToAdaptiveCardJson(CardFormatter.Format(result, card, now, _config.RefreshInterval), place.Appearance, card.Language);
     }
 

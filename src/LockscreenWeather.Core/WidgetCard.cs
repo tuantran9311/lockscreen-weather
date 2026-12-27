@@ -4,8 +4,8 @@ using System.Text.Json.Nodes;
 namespace LockscreenWeather.Core;
 
 /// <summary>
-/// Icon trang thai theo ma WMO + ngay/dem: anh PNG Fluent Emoji 3D cua Microsoft (MIT, xem THIRD-PARTY-NOTICES.md),
-/// nhung vao the duoi dang data URI - host Widgets la tien trinh khac, khong doc duoc ms-appx:/// cua goi nay.
+/// Condition icon by WMO code + day/night: PNG images of Microsoft's Fluent Emoji 3D (MIT, see THIRD-PARTY-NOTICES.md),
+/// embedded in the card as data URIs - the Widgets host is another process and cannot read ms-appx:/// of this package.
 /// </summary>
 public static class WeatherIcons
 {
@@ -38,7 +38,7 @@ public static class WeatherIcons
             .Order(StringComparer.Ordinal)
             .ToList();
 
-    /// <summary>Byte PNG cua icon. Ten khong co -&gt; ArgumentException.</summary>
+    /// <summary>PNG bytes of an icon. Unknown name -&gt; ArgumentException.</summary>
     public static byte[] PngBytes(string name)
     {
         using var stream = Assembly.GetManifestResourceStream($"Icons.{name}.png")
@@ -52,28 +52,28 @@ public static class WeatherIcons
 }
 
 /// <summary>
-/// SmallCard -> JSON Adaptive Card 1.5 cho host Widgets.
-/// Bo cuc: than the CHI 1 HANG:
-///   [anh icon 64px] [so to + "°C" nho]  |  cot phai can phai: trang thai (trang, dam, co thuong) / Cao·Thap / Mua / moc du lieu
-///   (dong "Cap nhat" vao cot phai de danh chieu cao cho icon + nhiet do).
-///   dong DAU cot phai = ten dia diem (Small, dam) - nhieu instance dung chung DisplayName "Thoi tiet" o thanh tieu de host.
-/// Anh xa style:
-///   nhiet do 28px Semibold        -&gt; TextRun ExtraLarge Bolder + "°C" Small
+/// SmallCard -> Adaptive Card 1.5 JSON for the Widgets host.
+/// Layout: the card body has ONLY 1 ROW:
+///   [icon image 64px] [large number + small "°C"]  |  right column, right-aligned: condition (white, bold, normal size) / High·Low / Rain / data time
+///   (the "Updated" line is in the right column to leave the height to icon + temperature).
+///   FIRST line of the right column = place name (Small, bold) - several instances share the DisplayName "Weather" in the title bar of the host.
+/// Style mapping:
+///   temperature 28px Semibold     -&gt; TextRun ExtraLarge Bolder + "°C" Small
 ///   icon                          -&gt; Image 64x64 px (PNG Fluent Emoji 3D 96px, data URI)
-///   chu trang thai                -&gt; Default, Bolder, can phai
-///   dong phu 12px, opacity 80%    -&gt; Small, isSubtle, can phai
-///   "Cu" ho phach #FFB900         -&gt; color Warning   (Adaptive Card khong nhan ma mau hex)
-///   loi/mat mang do nhat #FF99A4  -&gt; color Attention
-/// Khong dat nen / style / bong: de host ve.
+///   condition text                -&gt; Default, Bolder, right-aligned
+///   secondary line 12px, opacity 80% -&gt; Small, isSubtle, right-aligned
+///   "Stale" amber #FFB900         -&gt; color Warning   (Adaptive Cards do not accept hex colors)
+///   error/offline light red #FF99A4 -&gt; color Attention
+/// No background / style / shadow is set: the host draws them.
 /// </summary>
 public static class WidgetCard
 {
     /// <param name="appearance">
-    /// Ngoai hinh; null = mac dinh = JSON giong tung byte ban chua co num ngoai hinh.
-    /// Ap cho so nhiet do + dong trang thai; the huong dan (NoData / o chua co dia diem) bo qua nui.
+    /// Appearance; null = default = JSON byte for byte the same as the version before the appearance knobs.
+    /// Applies to the temperature number + condition line; guide cards (NoData / slot without a place) ignore the knobs.
     /// </param>
     /// <param name="language">
-    /// Ghi "lang" cua the. Do tren lock screen that: host KHONG chon phong theo "lang", kieu chu Han theo ngon ngu cua Windows. Tieng Viet va tieng Anh khong ghi: JSON giong tung byte ban cu.
+    /// Writes "lang" of the card. Measured on a real lock screen: the host does NOT choose the font by "lang", the style of Chinese characters follows the language of Windows. Not written for Vietnamese and English: JSON byte for byte the same as the old version.
     /// </param>
     public static string ToAdaptiveCardJson(SmallCard card, CardAppearance? appearance = null, UiLanguage? language = null)
     {
@@ -128,7 +128,7 @@ public static class WidgetCard
             right.Add(Line(detail, size: "Small", subtle: true, spacing: "None"));
         if (card.FreshnessText is not null)
         {
-            // Mau canh bao cua dong moc du lieu: KHONG lay tu nui ngoai hinh.
+            // Warning color of the data time line: NOT taken from the appearance knobs.
             string? alert = card.State switch
             {
                 CardState.Stale => "Warning",
@@ -146,8 +146,8 @@ public static class WidgetCard
 
     private static JsonObject NameLine(string name) => Line(name, size: "Small", bolder: true, spacing: null);
 
-    // "5°C" -> so to + don vi nho (nhu widget Weather cua Windows). Khong tach duoc thi hien nguyen chuoi.
-    // Mau ap cho ca so lan "°C"; co + dam chi ap cho so ("°C" von Small, khong dam).
+    // "5°C" -> large number + small unit (like the Weather widget of Windows). If it cannot be split, the whole text is shown.
+    // The color applies to both number and "°C"; size + bold apply to the number only ("°C" has always been Small, not bold).
     private static JsonObject Temperature(string text, string numberSize, bool bolder, string? color)
     {
         var m = System.Text.RegularExpressions.Regex.Match(text, @"^(-?\d+)(°[CF])$");
@@ -183,7 +183,7 @@ public static class WidgetCard
             ["size"] = size,
             ["wrap"] = wrap,
         };
-        if (!wrap) block["maxLines"] = 1; // 1 dong, host cat "..."
+        if (!wrap) block["maxLines"] = 1; // 1 line, the host cuts it with "..."
         if (bolder) block["weight"] = "Bolder";
         if (subtle) block["isSubtle"] = true;
         if (color is not null) block["color"] = color;
@@ -191,7 +191,7 @@ public static class WidgetCard
         return block;
     }
 
-    // Host ap template Adaptive Card len JSON: "${" trong du lieu nguoi dung se bi hieu la binding.
-    // Chen ky tu noi khong do rong (U+2060) de vo hieu hoa ma van hien thi y nguyen.
+    // The host applies the Adaptive Card template to the JSON: "${" in user data would be taken as a binding.
+    // A zero-width no-break character (U+2060) is inserted to disable it while it still looks exactly the same.
     private static string Literal(string text) => text.Replace("${", "$\u2060{");
 }

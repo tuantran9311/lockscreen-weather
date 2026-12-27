@@ -2,60 +2,60 @@ using System.Globalization;
 
 namespace LockscreenWeather.Core;
 
-/// <summary>Trang thai du lieu cua man hinh Thoi tiet (cung quy tac voi the: Cu = qua 2 x chu ky).</summary>
-// AppError them o CUOI: loi bat ngo cua app, co Thu lai.
+/// <summary>Data status of the Weather screen (same rule as the card: Stale = older than 2 x interval).</summary>
+// AppError was added at the END: unexpected error of the app, has Try again.
 public enum ScreenStatus { Fresh, Stale, Offline, DataError, NoData, AppError }
 
 /// <summary>
-/// Noi dung DA DINH DANG cua man hinh Thoi tiet: UI chi gan chuoi, logic hien thi co test.
-/// Moi moc gio theo MUI GIO DIA DIEM (giong the lock screen). Ngon ngu + don vi theo DisplaySettings.
-/// Truong / muc thieu du lieu = null / khong co trong danh sach (chiu loi tung truong, khong bia so).
+/// ALREADY FORMATTED content of the Weather screen: the UI only assigns texts, the display logic has tests.
+/// Every time is in the TIME ZONE OF THE PLACE (like the lock screen card). Language + units follow DisplaySettings.
+/// Field / item without data = null / not in the list (tolerates errors field by field, makes up no numbers).
 /// </summary>
 public sealed record WeatherScreen(
     string PlaceName,
     ScreenStatus Status,
-    // Nhan trang thai cho InfoBar ("Dữ liệu cũ · 17:30", "Mất mạng · dữ liệu 17:30"...); null khi du lieu moi.
+    // Status label for the InfoBar ("Old data · 17:30", "Offline · data 17:30"...); null when the data is fresh.
     string? StatusText,
-    // Ly do loi goc (vd. ly do Open-Meteo tra ve khi 4xx); null khi khong co loi.
+    // Original error reason (e.g. the reason returned by Open-Meteo for a 4xx); null when there is no error.
     string? ErrorDetail,
-    // "Cập nhật 17:30"; null khi chua co du lieu.
+    // "Updated 17:30"; null when there is no data yet.
     string? UpdatedText,
-    // "giờ Bangkok" khi mui gio dia diem khac mui gio may; null neu trung.
+    // "Bangkok time" when the time zone of the place differs from that of the PC; null if they are the same.
     string? ZoneNote,
     ScreenCurrent? Current,
     IReadOnlyList<ScreenChip> Chips,
     IReadOnlyList<ScreenHour> Hours,
     IReadOnlyList<ScreenDay> Days,
     ScreenSun? Sun,
-    // hien nut Thu lai? Chi khi bam lai CO THE thanh cong - loi mang/timeout/5xx, hoac chua
-    // lay lan nao. Loi du lieu (4xx, 200 hong) la xac dinh: bam lai van loi ma ton 2,3 luot -> an (Lam moi van con).
+    // show the Try again button? Only when another try MAY succeed - network error/timeout/5xx, or never
+    // fetched. A data error (4xx, broken 200) is deterministic: another try fails again and costs 2.3 calls -> hidden (Refresh is still there).
     bool CanRetry = false,
     UiLanguage Language = UiLanguage.English);
 
-/// <summary>Khoi hien tai: so to + don vi tach rieng ("19" + "°C"), trang thai, dong tom tat (cam nhan · cao · thap).</summary>
+/// <summary>Current block: large number + unit split off ("19" + "°C"), condition, summary line (feels like · high · low).</summary>
 public sealed record ScreenCurrent(string Number, string Unit, string Condition, int WeatherCode, bool? IsDay, string? Summary);
 
 public sealed record ScreenChip(string Label, string Value);
 
-/// <summary>1 cot du bao gio. Label = "Screen.Now" cho gio dang dien ra, con lai "HH:00".</summary>
+/// <summary>1 column of the hourly forecast. Label = "Screen.Now" for the hour in progress, otherwise "HH:00".</summary>
 public sealed record ScreenHour(string Label, string? Temperature, string? Rain, int? WeatherCode, bool? IsDay);
 
 /// <summary>
-/// 1 hang du bao ngay. BarStart/BarEnd: vi tri thap/cao tren thanh khoang nhiet (0..1) so voi
-/// min/max cua moi ngay dang hien; null khi thieu cao hoac thap.
+/// 1 row of the daily forecast. BarStart/BarEnd: position of low/high on the temperature range bar (0..1) relative to
+/// the min/max of all days on screen; null when high or low is missing.
 /// </summary>
-// IsToday: UI to dam hang hom nay ma khong so chuoi nhan "Hôm nay".
+// IsToday: the UI makes today's row bold without comparing the label text "Today".
 public sealed record ScreenDay(string Label, int? WeatherCode, string? Rain, string? Low, string? High, double? BarStart, double? BarEnd, bool IsToday = false);
 
 public sealed record ScreenSun(string Sunrise, string Sunset, string DayLength);
 
 public static class WeatherScreenModel
 {
-    // Cung so voi request chi tiet (1 cho duy nhat: WeatherService) - doi mot ben khong cat man hinh am tham.
+    // Same numbers as the detail request (1 single place: WeatherService) - changing one side does not silently cut the screen.
     public const int MaxHours = WeatherService.DetailForecastHours;
     public const int MaxDays = WeatherService.DetailForecastDays;
 
-    /// <param name="machineZone">Mui gio may (de ghi chu "giờ {dia diem}" khi lech); null = TimeZoneInfo.Local.</param>
+    /// <param name="machineZone">Time zone of the PC (for the note "{place} time" when it differs); null = TimeZoneInfo.Local.</param>
     public static WeatherScreen Build(
         PlaceWeatherResult result, PlaceConfig place, DisplaySettings display, DateTimeOffset now, TimeSpan refreshInterval, TimeZoneInfo? machineZone = null)
     {
@@ -65,8 +65,8 @@ public static class WeatherScreenModel
         string? error = result.ErrorText?.In(language) ?? result.Error;
         if (result.Weather is null || result.FetchedAt is null)
             return new WeatherScreen(place.DisplayName, ScreenStatus.NoData,
-                // Van tach Mat mang / Loi du lieu (4xx), ke ca khi chua tung co du lieu.
-                // 200 du lieu hong cung la "lỗi dữ liệu" (RefreshFailure.IsDataError, chung voi the).
+                // Offline / Data error (4xx) stay separate, even when there has never been any data.
+                // Broken 200 data is also a "data error" (RefreshFailure.IsDataError, shared with the card).
                 result.Failure is RefreshFailure.None or RefreshFailure.MissingKey ? Text("Screen.NoData")
                 : result.Failure.Classify() switch
                 {
@@ -105,8 +105,8 @@ public static class WeatherScreenModel
         var mz = machineZone ?? TimeZoneInfo.Local;
         string? zoneNote = localNow.Offset == mz.GetUtcOffset(now) ? null : Text("Screen.Zone", place.DisplayName);
 
-        // KHOP DUNG NGAY (khong lay ngay gan nhat nhu DayFor): cache cu nhieu ngay khong duoc ghi so cua ngay khac
-        // duoi nhan "hôm nay" -> thieu ngay hom nay thi cac muc theo ngay bi an.
+        // EXACT DAY MATCH (not the nearest day like DayFor): a cache several days old must not show the numbers of another day
+        // under the label "today" -> if today is missing, the items of the day are hidden.
         var todayDate = DateOnly.FromDateTime(localNow.DateTime);
         var today = w.Days.FirstOrDefault(d => d.Date == todayDate);
         var c = w.Current;
@@ -125,7 +125,7 @@ public static class WeatherScreenModel
             place.DisplayName, status, statusText, status == ScreenStatus.Fresh ? null : error,
             Text("Card.Updated", dataTime), zoneNote, current,
             Chips(c, today, display), Hours(w, localNow, display), Days(w, localNow, display), Sun(today, language),
-            // Cung quy tac voi nhanh NoData (!IsDataError): Mat mang / Loi app = FromCache va khong phai loi du lieu.
+            // Same rule as the NoData branch (!IsDataError): Offline / App error = FromCache and not a data error.
             CanRetry: status is ScreenStatus.Offline or ScreenStatus.AppError, Language: language);
     }
 
@@ -138,14 +138,14 @@ public static class WeatherScreenModel
         if (c.RelativeHumidity is { } h) Add("Screen.Humidity", Text("Unit.Percent", h));
         if (c.WindSpeedKmh is { } kmh)
         {
-            // Dang "12 km/h ĐB (giật 25)".
+            // Form "12 km/h NE (gusts 25)".
             string value = DisplayFormat.Wind(kmh, units.Wind, language);
             if (c.WindDirectionDegrees is { } deg) value += " " + DisplayFormat.Compass(deg, language);
             if (c.WindGustsKmh is { } gust) value = Text("Screen.Gust", value, DisplayFormat.Round(DisplayFormat.ConvertWind(gust, units.Wind)));
             Add("Screen.Wind", value);
         }
         if (c.PressureHpa is { } p) Add("Screen.Pressure", DisplayFormat.Pressure(p, units.Pressure, language));
-        // Wireframe: "UV 6 (max 9)"; thieu chi so hien tai thi chi con "max 9".
+        // Form "6 (max 9)"; if the current index is missing, only "max 9" remains.
         string? uvMax = today?.UvIndexMax is { } m ? Text("Screen.UvMax", DisplayFormat.Round(m)) : null;
         if (c.UvIndex is { } u)
             Add("Screen.Uv", uvMax is null ? $"{DisplayFormat.Round(u)}" : $"{DisplayFormat.Round(u)} ({uvMax})");
@@ -157,7 +157,7 @@ public static class WeatherScreenModel
         return chips;
     }
 
-    // Tu gio dang dien ra (moc gio + 1h > bay gio) toi da 24 cot. Cache cu -> it cot hon, khong bia.
+    // From the hour in progress (time + 1h > now), at most 24 columns. Old cache -> fewer columns, nothing made up.
     private static List<ScreenHour> Hours(WeatherSnapshot w, DateTimeOffset localNow, DisplaySettings display) =>
         w.Hourly
             .Where(h => h.Time.AddHours(1) > localNow)
@@ -176,7 +176,7 @@ public static class WeatherScreenModel
         var unit = display.Units.Temperature;
         string[] weekDays = Strings.List(language, "Screen.WeekDays"); // DayOfWeek.Sunday = 0
         string pattern = Strings.Get(language, "Screen.DayPattern");
-        // Culture co dinh: "/" trong mau la dau gach, khong phai dau ngay cua tung vung.
+        // Fixed culture: "/" in the pattern is a slash, not the date separator of each region.
         string Label(DateOnly date) => Strings.Get(language, "Screen.DayLabel", weekDays[(int)date.DayOfWeek], date.ToString(pattern, CultureInfo.InvariantCulture));
         var todayDate = DateOnly.FromDateTime(localNow.DateTime);
         var days = w.Days.Where(d => d.Date >= todayDate).Take(MaxDays).ToList();

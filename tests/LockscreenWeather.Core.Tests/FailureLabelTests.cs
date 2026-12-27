@@ -1,9 +1,9 @@
 namespace LockscreenWeather.Core.Tests;
 
 /// <summary>
-/// HTTP 200 nhung du lieu hong (InvalidResponse) mang nhan "Lỗi dữ liệu",
-/// khong phai "Mất mạng" - cho CA the widget lan man hinh Thoi tiet (1 quy tac dung chung: RefreshFailure.IsDataError).
-/// Nut Thu lai chi hien cho loi co the tu het (mang/timeout/5xx); loi du lieu/4xx bam lai van loi ma ton 2,3 luot.
+/// HTTP 200 with broken data (InvalidResponse) has the label "Data error",
+/// not "Offline" - for BOTH the widget card and the Weather screen (1 shared rule: RefreshFailure.IsDataError).
+/// The Try again button is shown only for errors that may go away by themselves (network/timeout/5xx); for data errors/4xx another try fails again and costs 2.3 calls.
 /// </summary>
 public class FailureLabelTests
 {
@@ -22,7 +22,7 @@ public class FailureLabelTests
     public void Data_error_rule_covers_4xx_and_unreadable_200(RefreshFailure failure, bool dataError) =>
         Assert.Equal(dataError, failure.IsDataError());
 
-    /// <summary>Lan 1 lay thanh cong (co cache), lan 2 HTTP 200 voi than khong phai JSON -> FromCache/InvalidResponse.</summary>
+    /// <summary>Fetch 1 succeeds (cache exists), fetch 2 is HTTP 200 with a body that is not JSON -> FromCache/InvalidResponse.</summary>
     private static async Task<PlaceWeatherResult> GarbledAfterGoodAsync()
     {
         using var dir = new TempDir();
@@ -47,7 +47,7 @@ public class FailureLabelTests
         Assert.Equal(CardState.DataError, vi.State);
         Assert.Equal("Lỗi dữ liệu · dữ liệu 19:46", vi.FreshnessText);
         Assert.Equal("Data error · data 19:46", en.FreshnessText);
-        Assert.Equal("16°C", vi.Temperature); // van giu so lieu cache
+        Assert.Equal("16°C", vi.Temperature); // keeps the cached values
     }
 
     [Fact]
@@ -56,7 +56,7 @@ public class FailureLabelTests
         var settings = new CardSettings("Tokyo", TemperatureUnit.Celsius, UiLanguage.Vietnamese, TestMetrics.All);
         var garbled = CardFormatter.Format(await GarbledAfterGoodAsync(), settings, FetchedAt.AddMinutes(30), Interval);
 
-        // Cung mau canh bao Attention nhu moi loi; chi khac chu nhan.
+        // Same warning color Attention as every error; only the label differs.
         string json = WidgetCard.ToAdaptiveCardJson(garbled);
         Assert.Contains("Lỗi dữ liệu · dữ liệu 19:46", json);
         Assert.DoesNotContain("Mất mạng", json);
@@ -83,12 +83,12 @@ public class FailureLabelTests
         Assert.Equal(failure.IsDataError(), screen.Status == ScreenStatus.DataError);
     }
 
-    // ---- Nut Thu lai ----
+    // ---- Try again button ----
 
     [Theory]
-    [InlineData(RefreshFailure.Network, true)]          // mang/timeout/5xx: co the tu het -> cho thu lai
-    [InlineData(RefreshFailure.ApiRejected, false)]     // 4xx: request sai, bam lai van loi ma ton 2,3 luot
-    [InlineData(RefreshFailure.InvalidResponse, false)] // 200 du lieu hong: cung xac dinh nhu 4xx
+    [InlineData(RefreshFailure.Network, true)]          // network/timeout/5xx: may go away by itself -> trying again is allowed
+    [InlineData(RefreshFailure.ApiRejected, false)]     // 4xx: wrong request, another try fails again and costs 2.3 calls
+    [InlineData(RefreshFailure.InvalidResponse, false)] // 200 with broken data: deterministic like 4xx
     public async Task Retry_is_offered_only_when_retrying_can_help_with_cached_data(RefreshFailure failure, bool canRetry)
     {
         using var dir = new TempDir();
@@ -99,7 +99,7 @@ public class FailureLabelTests
     }
 
     [Theory]
-    [InlineData(RefreshFailure.None, true)] // chua lay lan nao (vd. lan lay bi huy) -> van cho lay
+    [InlineData(RefreshFailure.None, true)] // never fetched (e.g. the fetch was cancelled) -> fetching is still allowed
     [InlineData(RefreshFailure.Network, true)]
     [InlineData(RefreshFailure.ApiRejected, false)]
     [InlineData(RefreshFailure.InvalidResponse, false)]

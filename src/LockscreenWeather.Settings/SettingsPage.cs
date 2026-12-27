@@ -8,8 +8,8 @@ using static LockscreenWeather.Settings.UiKit;
 namespace LockscreenWeather.Settings;
 
 /// <summary>
-/// Trang CAI DAT. Moi thay doi ghi ngay (config.json; key -> provider-keys.dat ma hoa); provider widget nap lai qua watcher.
-/// Key da luu khong bao gio hien lai tren man hinh.
+/// SETTINGS page. Every change is written at once (config.json; key -> provider-keys.dat, encrypted); the widget provider reloads through its watcher.
+/// A stored key is never shown on screen again.
 /// </summary>
 internal sealed class SettingsPage : Grid
 {
@@ -18,7 +18,7 @@ internal sealed class SettingsPage : Grid
 #else
     private const bool IncludeUnverified = false;
 #endif
-    // Toa do trung tinh de kiem tra key: khong gui dia diem cua nguoi dung.
+    // Neutral coordinates for testing a key: the user's places are not sent.
     private static readonly Place TestPlace = new("key-test", 51.4779, 0, "Europe/London");
     private static readonly int[] Minutes = [30, 45, 60];
 
@@ -124,7 +124,7 @@ internal sealed class SettingsPage : Grid
     private void On(ComboBox combo, Action changed) =>
         combo.SelectionChanged += (_, _) => { if (!_loading && combo.SelectedIndex >= 0) changed(); };
 
-    // Thu tu = thu tu enum.
+    // Order = enum order.
     private static ComboBox UnitCombo(string name, params string[] units) => Combo(T("Settings." + name), [.. units.Select(u => T("Unit." + u))], 0);
 
     private static UIElement About()
@@ -147,7 +147,7 @@ internal sealed class SettingsPage : Grid
 
     private ProviderInfo Selected => _provider.SelectedIndex is >= 0 and var i && i < _items.Count ? _items[i] : ProviderCatalog.Get(null);
 
-    /// <summary>Vao trang: doc lai config.json.</summary>
+    /// <summary>Entering the page: reads config.json again.</summary>
     internal void Activate()
     {
         _loading = true;
@@ -158,11 +158,11 @@ internal sealed class SettingsPage : Grid
             var (config, error) = ConfigFile.Read();
             _config = config ?? AppConfig.Empty;
             _status.Text = error is null ? "" : T("Settings.ConfigBroken", error.In(L.Language));
-            // Khong ghi de file hong tu day.
+            // Do not overwrite a broken file from here.
             foreach (var control in _choices.Children.OfType<StackPanel>().SelectMany(p => p.Children).Concat(_choices.Children).OfType<Control>())
                 control.IsEnabled = error is null;
 
-            // Nguon dang chon luon co trong danh sach, ke ca khi ban nay khong cho chon moi.
+            // The selected source is always in the list, even if this version does not offer it for new selection.
             var items = ProviderCatalog.Available(IncludeUnverified).ToList();
             if (items.All(p => p.Id != _config.Provider)) items.Add(ProviderCatalog.Get(_config.Provider));
             _items = items;
@@ -176,7 +176,7 @@ internal sealed class SettingsPage : Grid
             _color.SelectedIndex = (int)look.Color;
             _size.SelectedIndex = (int)look.Size;
             _bold.IsOn = look.Bold;
-            // File sua tay co the co so phut khac: hien muc gan nhat, chi ghi khi nguoi dung doi.
+            // A file edited by hand may have another number of minutes: the nearest item is shown, written only when the user changes it.
             _interval.SelectedIndex = Array.IndexOf(Minutes, Minutes.MinBy(m => Math.Abs(m - _config.RefreshInterval.TotalMinutes)));
             var units = _config.Units ?? L.System.Units;
             _temperature.SelectedIndex = (int)units.Temperature;
@@ -197,7 +197,7 @@ internal sealed class SettingsPage : Grid
     private void ApplyUnits(Func<UnitSettings, UnitSettings> change) =>
         Apply(c => c with { Units = change(c.Units ?? L.System.Units) });
 
-    // Doc lai file ngay truoc khi ghi: trang Chinh sua widget co the vua luu dia diem. Chi doi dung muc vua bam.
+    // Read the file again right before writing: the Edit widgets page may have just saved places. Only the item just pressed is changed.
     private void Apply(Func<AppConfig, AppConfig> change)
     {
         var (current, error) = ConfigFile.Read();

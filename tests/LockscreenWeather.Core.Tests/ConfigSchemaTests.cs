@@ -1,9 +1,9 @@
 namespace LockscreenWeather.Core.Tests;
 
-// doc cau hinh schema v1/v2 (don vi/ngon ngu theo tung dia diem, thu tu uu tien thong so), migrate tu v1.
+// reads config schema v1/v2 (unit/language per place, priority order of the metrics), migrates from v1.
 public class ConfigSchemaTests
 {
-    // File cau hinh v1.
+    // v1 config file.
     private const string V1Tokyo = """
     {
       "places": [

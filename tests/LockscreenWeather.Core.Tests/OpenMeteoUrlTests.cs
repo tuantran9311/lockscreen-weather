@@ -1,6 +1,6 @@
 namespace LockscreenWeather.Core.Tests;
 
-// Tach adapter khong duoc doi mot ky tu nao trong request Open-Meteo: chuoi duoi day chay dat tren ma truoc khi tach.
+// Splitting off the adapter must not change a single character of the Open-Meteo request: the string below passed on the code before the split.
 public class OpenMeteoUrlTests
 {
     private static readonly Place[] Places = [new("a", 35.6895, 139.6917), new("b", -33.8688, 151.2093)];

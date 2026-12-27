@@ -1,13 +1,13 @@
 namespace LockscreenWeather.Core;
 
 /// <summary>
-/// Ma / ten icon cua tung nha -> ma WMO noi bo (bang WeatherCodes). Ma la -> Unknown ("Không rõ", nen mac dinh), khong doan.
+/// Codes / icon names of each provider -> internal WMO code (WeatherCodes table). Unknown code -> Unknown ("Unknown", default backdrop), no guessing.
 /// </summary>
 internal static class ConditionCodes
 {
     public const int Unknown = -1;
 
-    /// <summary>symbol_code cua MET, vd. "partlycloudy_night", "heavyrainandthunder".</summary>
+    /// <summary>symbol_code of MET, e.g. "partlycloudy_night", "heavyrainandthunder".</summary>
     public static int FromMet(string? symbol)
     {
         string s = (symbol ?? "").Split('_')[0];
@@ -64,8 +64,8 @@ internal static class ConditionCodes
     };
 
     /// <summary>
-    /// Icon chu cua Visual Crossing (icons2) va Pirate Weather. "rain"/"showers" khong noi cuong do -> xet mm/gio neu co.
-    /// "wind" khong noi troi the nao -> xet do phu may (%) neu co, theo dung nguong 20/90% cua Visual Crossing.
+    /// Icon names of Visual Crossing (icons2) and Pirate Weather. "rain"/"showers" do not tell the intensity -> mm/h is checked if available.
+    /// "wind" does not tell what the sky looks like -> cloud cover (%) is checked if available, with the same 20/90% thresholds as Visual Crossing.
     /// </summary>
     public static int FromIcon(string? icon, double? rainMmPerHour, double? cloudPercent)
     {
@@ -87,7 +87,7 @@ internal static class ConditionCodes
         };
     }
 
-    /// <summary>Hau to icon -day / -night; khong co -> null.</summary>
+    /// <summary>Icon suffix -day / -night; none -> null.</summary>
     public static bool? IsDayFromSuffix(string? icon) =>
         icon is null ? null
         : icon.EndsWith("day", StringComparison.Ordinal) ? true

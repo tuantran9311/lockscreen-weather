@@ -5,8 +5,8 @@ using System.Text.Json;
 namespace LockscreenWeather.Core;
 
 /// <summary>
-/// Key cua nguoi dung: LocalState/provider-keys.dat, ma hoa DPAPI theo tai khoan Windows. Tach khoi config.json nen
-/// chep config cho nguoi khac khong keo theo key. App quan ly ghi, provider widget chi doc. KHONG BAO GIO ghi key vao log.
+/// Keys of the user: LocalState/provider-keys.dat, encrypted with DPAPI for the Windows account. Separate from config.json, so
+/// copying the config to someone else does not take the keys along. The management app writes, the widget provider only reads. NEVER write a key to the log.
 /// </summary>
 [SupportedOSPlatform("windows")]
 public sealed class ProviderKeyStore(string path)
@@ -16,14 +16,14 @@ public sealed class ProviderKeyStore(string path)
 
     public string? Get(string providerId) => Load().GetValueOrDefault(providerId);
 
-    /// <summary>Key da cat khoang trang neu hop le; null neu khong (rong, qua dai, co ky tu ngoai ASCII in duoc).</summary>
+    /// <summary>The key without surrounding spaces if valid; null if not (empty, too long, has characters outside printable ASCII).</summary>
     public static string? Normalize(string? key)
     {
         key = key?.Trim();
         return string.IsNullOrEmpty(key) || key.Length > MaxKeyLength || key.Any(c => c is <= ' ' or > '~') ? null : key;
     }
 
-    /// <summary>null = xoa key. Loi ghi -> nem IOException / UnauthorizedAccessException / CryptographicException.</summary>
+    /// <summary>null = delete the key. Write error -> throws IOException / UnauthorizedAccessException / CryptographicException.</summary>
     public void Set(string providerId, string? key)
     {
         var keys = Load();
@@ -39,7 +39,7 @@ public sealed class ProviderKeyStore(string path)
         File.Move(tmp, path, overwrite: true);
     }
 
-    // Thieu file / file hong / chep tu may khac (khong giai ma duoc) -> coi nhu chua nhap key.
+    // File missing / broken / copied from another PC (cannot be decrypted) -> treated as no key entered.
     private Dictionary<string, string> Load()
     {
         try

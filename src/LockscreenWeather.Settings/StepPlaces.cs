@@ -8,8 +8,8 @@ using static LockscreenWeather.Settings.UiKit;
 namespace LockscreenWeather.Settings;
 
 /// <summary>
-/// Buoc 1 - DIA DIEM: them (tim geocoding), danh sach (keo tha / ▲ ▼ / Xoa), ten hien thi + don vi + ngon ngu
-/// cua dia diem dang chon.
+/// Step 1 - PLACES: add (geocoding search), list (drag and drop / ▲ ▼ / Remove), display name + unit + language
+/// of the selected place.
 /// </summary>
 internal sealed class StepPlaces : StackPanel
 {
@@ -32,9 +32,9 @@ internal sealed class StepPlaces : StackPanel
 
         _placeList.ItemsSource = _state.Places;
         _resultList.ItemsSource = _results;
-        // Nguon lua chon duy nhat = EditorState (theo ID). ListView chi: (1) bao khi NGUOI DUNG chon 1 dong (>= 0),
-        // (2) duoc dong bo lai sau moi thay doi. Su kien -1 cua ListView (thay phan tu, xoa/keo tha dong dang chon)
-        // khong bao gio xoa lua chon.
+        // Only source of the selection = EditorState (by ID). The ListView only: (1) reports when the USER selects a row (>= 0),
+        // (2) is synced again after every change. The -1 event of the ListView (element replaced, selected row deleted/dragged)
+        // never clears the selection.
         _placeList.SelectionChanged += (_, _) =>
         {
             if (!_state.IsReplacing && _placeList.SelectedIndex >= 0) _state.SelectedIndex = _placeList.SelectedIndex;
@@ -44,8 +44,8 @@ internal sealed class StepPlaces : StackPanel
             SyncList();
             RenderEditor();
         };
-        _state.Changed += SyncList; // sua 1 dia diem: ListView bo chon dong vua thay -> chon lai
-        // Them/xoa/doi thu tu/keo tha: dong bo sau khi ListView xu ly xong thao tac cua no; tieu de "o N" doi theo.
+        _state.Changed += SyncList; // 1 place edited: the ListView deselects the row just replaced -> select it again
+        // Add/delete/reorder/drag and drop: sync after the ListView has finished its own operation; the title "slot N" follows.
         _state.ListChanged += () => DispatcherQueue.TryEnqueue(() => { SyncList(); RenderEditor(); });
         _resultList.SelectionChanged += (_, _) => RefreshAddButton();
         _searchButton.Click += async (_, _) => await SearchAsync();
@@ -79,14 +79,14 @@ internal sealed class StepPlaces : StackPanel
         if (want >= 0 && _placeList.SelectedIndex != want) _placeList.SelectedIndex = want;
     }
 
-    // ---- Danh sach ----
+    // ---- List ----
 
     private void MovePlace(int delta)
     {
         int i = _state.SelectedIndex;
         int j = i + delta;
         if (i < 0 || j < 0 || j >= _state.Places.Count) return;
-        _state.Places.Move(i, j); // lua chon theo ID: van la dia diem vua di chuyen
+        _state.Places.Move(i, j); // selection by ID: still the place that was just moved
     }
 
     private void RemovePlace()
@@ -97,7 +97,7 @@ internal sealed class StepPlaces : StackPanel
         _state.SelectedIndex = _state.Places.Count > 0 ? Math.Min(i, _state.Places.Count - 1) : -1;
     }
 
-    // ---- Dia diem dang chon: ten, don vi, ngon ngu ----
+    // ---- Selected place: name, unit, language ----
 
     private void RenderEditor()
     {
@@ -119,7 +119,7 @@ internal sealed class StepPlaces : StackPanel
         };
         _editor.Children.Add(name);
 
-        // Muc 0 = theo app; con lai theo thu tu enum / Languages.All.
+        // Item 0 = same as the app; the rest in the order of the enum / Languages.All.
         var app = _state.Globals.DisplayFor(null, L.System);
         string[] units = [T("Unit.C"), T("Unit.F")];
         var unit = Combo(T("Settings.Temperature"), [T("Edit.FollowApp", units[(int)app.Units.Temperature]), .. units], place.Unit is { } u ? (int)u + 1 : 0);
@@ -130,7 +130,7 @@ internal sealed class StepPlaces : StackPanel
         _editor.Children.Add(Row(unit, lang));
     }
 
-    // ---- Tim dia diem ----
+    // ---- Place search ----
 
     private async Task SearchAsync()
     {
@@ -155,7 +155,7 @@ internal sealed class StepPlaces : StackPanel
         }
     }
 
-    /// <summary>Them mo khi chua chon ket qua hoac da du 4 dia diem.</summary>
+    /// <summary>Add is dimmed while no result is selected or there are already 4 places.</summary>
     public void RefreshAddButton() =>
         _addButton.IsEnabled = _resultList.SelectedItem is GeoItem && _state.Places.Count < WeatherService.MaxPlaces;
 
@@ -176,7 +176,7 @@ internal sealed class StepPlaces : StackPanel
             $"   ({Place.Latitude:0.###}, {Place.Longitude:0.###})";
     }
 
-    /// <summary>Moi request that tu app (geocoding) duoc ghi vao settings-log.txt de dem quota.</summary>
+    /// <summary>Every real request of the app (geocoding) is written to settings-log.txt to count quota.</summary>
     private sealed class LoggingHandler(HttpMessageHandler inner) : DelegatingHandler(inner)
     {
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)

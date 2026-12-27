@@ -3,25 +3,25 @@ using System.Text.Json;
 namespace LockscreenWeather.Core;
 
 /// <summary>
-/// Phan chung cua moi nha cung cap: cache, phan loai loi, du phong. Nha cu the nam sau IWeatherProvider.
-/// fallback chi duoc hoi khi provider chinh loi mang/timeout/5xx hoac 429 (ShouldFallBack).
+/// Common part of all providers: cache, error classes, backup. The specific provider is behind IWeatherProvider.
+/// fallback is asked only when the main provider has a network error/timeout/5xx or 429 (ShouldFallBack).
 /// </summary>
 public sealed class WeatherService(IWeatherProvider provider, IWeatherProvider? fallback, JsonFileWeatherCache cache, TimeProvider time)
 {
-    /// <summary>Open-Meteo, khong du phong.</summary>
+    /// <summary>Open-Meteo, without backup.</summary>
     public WeatherService(HttpClient http, JsonFileWeatherCache cache, TimeProvider time)
         : this(new OpenMeteoProvider(http), null, cache, time) { }
 
-    /// <summary>Tran tong widget tren lock screen = so dia diem toi da.</summary>
+    /// <summary>Limit of all widgets on the lock screen = maximum number of places.</summary>
     public const int MaxPlaces = 4;
 
     public const int DetailForecastDays = 10;
     public const int DetailForecastHours = 24;
 
     /// <summary>
-    /// Luon tra dung 1 ket qua cho moi dia diem, cung thu tu. Loi mang/API khong nem ra ngoai:
-    /// dia diem co cache -> FromCache, chua co cache -> NoData; Failure cho biet loai loi.
-    /// metrics: hop cac thong so dang bat cua moi dia diem -> quyet dinh danh sach bien xin API.
+    /// Always returns exactly 1 result per place, in the same order. Network/API errors are not thrown to the caller:
+    /// place with a cache -> FromCache, without a cache -> NoData; Failure tells the kind of error.
+    /// metrics: union of the metrics that are on for all places -> decides which variables are requested from the API.
     /// </summary>
     public async Task<IReadOnlyList<PlaceWeatherResult>> RefreshAsync(
         IReadOnlyList<Place> places, IReadOnlyCollection<Metric> metrics, CancellationToken cancellationToken = default)
@@ -33,8 +33,8 @@ public sealed class WeatherService(IWeatherProvider provider, IWeatherProvider? 
     }
 
     /// <summary>
-    /// Man hinh Thoi tiet cua app: 1 dia diem, them du bao gio. Ghi vao detailCache do nguoi goi truyen
-    /// (LocalState/cache-detail), KHONG ghi cache widget cua provider. Loi xu ly giong RefreshAsync.
+    /// Weather screen of the app: 1 place, plus the hourly forecast. Written to the detailCache passed by the caller
+    /// (LocalState/cache-detail), NOT to the widget cache of the provider. Errors are handled like in RefreshAsync.
     /// </summary>
     public async Task<PlaceWeatherResult> FetchDetailAsync(
         Place place, JsonFileWeatherCache detailCache, CancellationToken cancellationToken = default)
@@ -47,7 +47,7 @@ public sealed class WeatherService(IWeatherProvider provider, IWeatherProvider? 
         IReadOnlyList<Place> places, WeatherRequest request, JsonFileWeatherCache target, CancellationToken ct)
     {
         var results = new List<PlaceWeatherResult>(places.Count);
-        Exception? stop = null; // loi chung cho moi dia diem (mang, key, han muc) -> khong hoi tiep, khong ton luot
+        Exception? stop = null; // error common to all places (network, key, quota) -> ask no further, spend no calls
         foreach (var chunk in places.Chunk(provider.MaxPlacesPerFetch))
         {
             var failure = stop;
@@ -77,13 +77,13 @@ public sealed class WeatherService(IWeatherProvider provider, IWeatherProvider? 
         return places.Zip(data, (place, d) =>
         {
             var fetchedAt = d.FetchedAt ?? now;
-            // Ghi cache hong (day dia, mat quyen, file bi khoa) khong duoc lam mat du lieu vua lay.
+            // A failed cache write (disk full, no permission, file locked) must not lose the data just fetched.
             string? cacheError = target.TrySave(place.Id, d.Weather, fetchedAt, source.Info.Id);
             return new PlaceWeatherResult(place.Id, Freshness.Fresh, d.Weather, fetchedAt, cacheError, Provider: source.Info.Id);
         }).ToList();
     }
 
-    // Tung dia diem: hoi nha du phong neu duoc phep, khong duoc nua thi dung cache voi LOI CUA NHA CHINH.
+    // Place by place: ask the backup provider if allowed; if that fails too, use the cache with the ERROR OF THE MAIN PROVIDER.
     private async Task<IReadOnlyList<PlaceWeatherResult>> FallBackAsync(
         IReadOnlyList<Place> places, WeatherRequest request, JsonFileWeatherCache target, Exception primary, CancellationToken ct)
     {
@@ -98,7 +98,7 @@ public sealed class WeatherService(IWeatherProvider provider, IWeatherProvider? 
                 {
                     var zoned = place.TimeZone is null ? place with { TimeZone = cached?.Weather.TimeZoneId } : place;
                     var data = (await fallback!.FetchAsync([zoned], request, ct))[0];
-                    // Ban luu cua nha du phong cu hon du lieu dang co -> giu du lieu dang co.
+                    // The stored copy of the backup provider is older than the data at hand -> keep the data at hand.
                     if (cached is null || data.FetchedAt is not { } at || at > cached.FetchedAt || cached.Provider == fallback.Info.Id)
                     {
                         var fetchedAt = data.FetchedAt ?? time.GetUtcNow();
@@ -109,7 +109,7 @@ public sealed class WeatherService(IWeatherProvider provider, IWeatherProvider? 
                 }
                 catch (Exception ex) when (IsFetchFailure(ex, ct))
                 {
-                    // Mat mang that su: khong thu tiep cho cac dia diem con lai.
+                    // Really offline: do not try the remaining places.
                     if (ProviderHttp.IsTransient(ex, ct) || ex is ProviderApiException { AffectsEveryPlace: true }) ask = false;
                 }
             }
@@ -136,8 +136,8 @@ public sealed class WeatherService(IWeatherProvider provider, IWeatherProvider? 
             : new PlaceWeatherResult(place.Id, Freshness.FromCache, cached.Weather, cached.FetchedAt, ex.Message, failure, cached.Provider, text);
     }
 
-    // Huy do nguoi goi (cancellationToken) thi de nem ra; timeout/loi mang/loi API/du lieu la thi xu ly bang cache.
-    // Danh sach tuong minh (khong bat moi Exception) de loi lap trinh khong bi nuot.
+    // Cancelled by the caller (cancellationToken): let it throw; timeout/network error/API error/unknown data are handled with the cache.
+    // Explicit list (not every Exception is caught) so that programming errors are not swallowed.
     private static bool IsFetchFailure(Exception ex, CancellationToken ct) =>
         ex is ProviderApiException or JsonException or KeyNotFoundException or InvalidOperationException
             or FormatException or IndexOutOfRangeException or ArgumentException

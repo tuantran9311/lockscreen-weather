@@ -5,22 +5,22 @@ using System.Text.Json.Nodes;
 namespace LockscreenWeather.Core;
 
 /// <summary>
-/// Ngan sach goi Open-Meteo cua APP (man hinh Thoi tiet), tach khoi ngan sach widget.
-/// Moc mem: chi canh bao, KHONG chan.
+/// Budget of Open-Meteo calls of the APP (Weather screen), separate from the widget budget.
+/// Soft limit: warns only, does NOT block.
 /// </summary>
 public static class AppQuota
 {
-    /// <summary>Moc mem cua app (luot/ngay). Widget giu moc an toan rieng QuotaEstimate.SafeBudgetPerDay = 240.</summary>
+    /// <summary>Soft limit of the app (calls/day). The widget keeps its own safe level QuotaEstimate.SafeBudgetPerDay = 240.</summary>
     public const int SoftBudgetPerDay = 100;
 
-    /// <summary>Luot tinh cho 1 request chi tiet: &gt; 10 bien tinh theo phan le (23 bien -> 2,3).</summary>
+    /// <summary>Calls counted for 1 detail request: &gt; 10 variables count fractionally (23 variables -> 2.3).</summary>
     public static double CallsPerDetailRequest => Math.Max(1.0, OpenMeteoVariables.Detail.Count / 10.0);
 }
 
 /// <summary>
-/// Dem luot goi that cua app trong ngay (theo ngay cua mui gio may) vao 1 file JSON nho
-/// (LocalState/app-calls.json). Sang ngay moi -> 0. File hong / khong doc duoc -> 0, khong nem.
-/// Ghi nguyen tu (file tam roi doi ten). Chi app quan ly ghi file nay (1 tien trinh).
+/// Counts the real calls of the app per day (day in the time zone of the PC) in 1 small JSON file
+/// (LocalState/app-calls.json). New day -> 0. File broken / unreadable -> 0, does not throw.
+/// Atomic write (temporary file, then rename). Only the management app writes this file (1 process).
 /// </summary>
 public sealed class DailyCallCounter(string path, TimeProvider time, TimeZoneInfo? zone = null)
 {
@@ -29,7 +29,7 @@ public sealed class DailyCallCounter(string path, TimeProvider time, TimeZoneInf
     private string TodayKey() =>
         DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(time.GetUtcNow(), _zone).DateTime).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 
-    /// <summary>So luot da dem hom nay.</summary>
+    /// <summary>Calls counted today.</summary>
     public double Today() => Read(TodayKey());
 
     private double Read(string key)
@@ -48,15 +48,15 @@ public sealed class DailyCallCounter(string path, TimeProvider time, TimeZoneInf
     }
 
     /// <summary>
-    /// Cong them luot; tra tong hom nay. Ghi loi -> van tra tong, khong nem.
-    /// Don vi dem: MOI request HTTP that gui toi Open-Meteo (ke ca lan thu lai ben trong WeatherService va request
-    /// bi 4xx/5xx), moi request = AppQuota.CallsPerDetailRequest. App dem o tang HTTP (handler), khong dem theo lan goi
-    /// FetchDetailAsync, de khong dem thieu khi co retry.
+    /// Adds calls; returns today's total. Write error -> still returns the total, does not throw.
+    /// What is counted: EVERY real HTTP request sent to Open-Meteo (including the retry inside WeatherService and requests
+    /// answered with 4xx/5xx), each request = AppQuota.CallsPerDetailRequest. The app counts at the HTTP layer (handler), not per call of
+    /// FetchDetailAsync, so that retries are not missed.
     /// </summary>
     public double Add(double calls)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(calls);
-        string key = TodayKey(); // tinh 1 lan: qua nua dem giua doc va ghi khong ghi tong hom qua vao ngay moi
+        string key = TodayKey(); // computed once: crossing midnight between read and write does not put yesterday's total into the new day
         double total = Math.Round(Read(key) + calls, 2);
         try
         {

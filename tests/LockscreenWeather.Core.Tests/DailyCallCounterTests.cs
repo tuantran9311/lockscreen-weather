@@ -1,6 +1,6 @@
 namespace LockscreenWeather.Core.Tests;
 
-// luot goi cua app dem theo ngay (moc mem 100/ngay, chi canh bao).
+// calls of the app are counted per day (soft limit 100/day, warns only).
 public class DailyCallCounterTests
 {
     private static readonly TimeZoneInfo Plus9 = TimeZoneInfo.CreateCustomTimeZone("may+9", TimeSpan.FromHours(9), "may+9", "may+9");
@@ -70,7 +70,7 @@ public class DailyCallCounterTests
 
         counter.Add(100);
         Assert.False(counter.AboveSoftBudget);
-        Assert.Equal(102.3, counter.Add(2.3)); // van dem, khong chan
+        Assert.Equal(102.3, counter.Add(2.3)); // still counts, does not block
         Assert.True(counter.AboveSoftBudget);
     }
 }
@@ -91,7 +91,7 @@ public class AppQuotaTests
     [Fact]
     public void Widget_budget_is_untouched_by_the_app_detail_set()
     {
-        // Provider van xin bien theo thong so bat (192 luot/ngay voi tap mac dinh, 4 dia diem)
+        // The provider still requests variables by the metrics that are on (192 calls/day with the default set, 4 places)
         var places = Enumerable.Range(0, 4).Select(i => new PlaceConfig($"p{i}", $"P{i}", i, i, null, AppConfig.DefaultMetrics)).ToList();
         var q = QuotaEstimate.For(new AppConfig(2, places, TimeSpan.FromMinutes(30)));
 

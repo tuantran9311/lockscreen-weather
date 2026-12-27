@@ -7,12 +7,12 @@ using static LockscreenWeather.Settings.UiKit;
 namespace LockscreenWeather.Settings;
 
 /// <summary>
-/// Buoc 2 - THONG TIN cho dia diem dang chon: trang thai bang chu + muc phu theo thu tu uu tien (▲ ▼ + bat/tat),
-/// muc khong du cho tren the small duoc danh dau canh bao.
+/// Step 2 - INFORMATION for the selected place: condition as text + details in priority order (▲ ▼ + on/off),
+/// items without room on the small card are marked with a warning.
 /// </summary>
 internal sealed class StepInfo : StackPanel
 {
-    // Muc phu chon duoc cho the small (thong so loi da ho tro). HF/DF khong vua size small -> khong dua vao.
+    // Details that can be chosen for the small card (supported core metrics). HF/DF do not fit size small -> not offered.
     private static readonly Metric[] DetailCatalog =
     [
         Metric.HighLow, Metric.PrecipitationChance, Metric.FeelsLike, Metric.Humidity,
@@ -88,7 +88,7 @@ internal sealed class StepInfo : StackPanel
         }
     }
 
-    /// <summary>Muc phu theo thu tu uu tien: muc dang bat (thu tu trong Metrics) truoc, muc tat sau (thu tu danh muc).</summary>
+    /// <summary>Details in priority order: items that are on (order in Metrics) first, items that are off after them (catalog order).</summary>
     private static List<(Metric Metric, bool Enabled)> OrderedDetails(PlaceConfig place)
     {
         var enabled = place.Metrics.Where(DetailCatalog.Contains).ToList();
@@ -103,7 +103,7 @@ internal sealed class StepInfo : StackPanel
         SetMetrics(index, _state.Places[index].Config.Metrics.Contains(Metric.Condition), list);
     }
 
-    // Metrics luu = [T, C?, muc phu dang bat theo thu tu uu tien..., U]; muc tat khong luu (thu tu cua chung khong can giu).
+    // Stored Metrics = [T, C?, details that are on in priority order..., U]; items that are off are not stored (their order does not need to be kept).
     private void SetMetrics(int index, bool condition, List<(Metric Metric, bool Enabled)> details)
     {
         List<Metric> metrics = [Metric.Temperature];

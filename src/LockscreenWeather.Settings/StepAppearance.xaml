@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Buoc 3 NGOAI HINH. Trang MOI -> XAML.
-     Bo num cuoi cung: mau 5 / co Mac dinh-Nho / dam bat-tat. Font: KHONG co num (host bo qua). -->
+<!-- Step 3 APPEARANCE. NEW page -> XAML.
+     Final set of knobs: 5 colors / size Default-Small / bold on-off. Font: NO knob (the host ignores it). -->
 <UserControl
     x:Class="LockscreenWeather.Settings.StepAppearance"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"

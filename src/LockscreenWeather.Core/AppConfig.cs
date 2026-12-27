@@ -5,8 +5,8 @@ using System.Text.Json.Serialization;
 namespace LockscreenWeather.Core;
 
 /// <summary>
-/// 1 dia diem trong file cau hinh. Metrics = thong so bat, THEO THU TU UU TIEN nguoi dung xep:
-/// muc phu dau tien trong danh sach duoc hien truoc tren the small.
+/// 1 place in the config file. Metrics = metrics that are on, IN THE PRIORITY ORDER set by the user:
+/// the first detail in the list is shown first on the small card.
 /// </summary>
 public sealed record PlaceConfig(
     string Id,
@@ -15,52 +15,52 @@ public sealed record PlaceConfig(
     double Longitude,
     string? TimeZone,
     IReadOnlyList<Metric> Metrics,
-    // null = theo app.
+    // null = same as the app.
     TemperatureUnit? Unit = null,
     UiLanguage? Language = null,
     CardAppearance? Appearance = null)
 {
     public Place ToPlace() => new(Id, Latitude, Longitude, TimeZone);
 
-    /// <summary>Ngoai hinh the; null (file cu / chua chinh) = mac dinh = the hien tai.</summary>
+    /// <summary>Card appearance; null (old file / never changed) = default = the current card.</summary>
     public CardAppearance EffectiveAppearance => Appearance ?? CardAppearance.Default;
 }
 
-/// <summary>Giao dien app (khong phai the).</summary>
+/// <summary>Theme of the app (not of the card).</summary>
 public enum AppTheme { System, Light, Dark }
 
 /// <summary>
-/// Cau hinh app trong LocalState/config.json, dung chung giua provider va app quan ly (cung goi).
-/// Schema v3. File khong co schemaVersion = v1. v1/v2 -> doi khi doc: don vi + ngon ngu (kem mac dinh cu °C, tieng Viet, km/h, hPa, km)
-/// duoc ghi ro, nen the giu y nguyen.
-/// Doc bang TryParse: cau hinh sai tra loi mo ta, khong nem.
+/// App config in LocalState/config.json, shared by the provider and the management app (same package).
+/// Schema v3. A file without schemaVersion = v1. v1/v2 -> converted on read: units + language (with the old defaults °C, Vietnamese, km/h, hPa, km)
+/// are written out explicitly, so the card stays exactly the same.
+/// Read with TryParse: a wrong config returns a descriptive error, it does not throw.
 /// </summary>
 public sealed record AppConfig(
     int SchemaVersion,
     IReadOnlyList<PlaceConfig> Places,
     TimeSpan RefreshInterval,
-    // Nha cung cap dang chon (ProviderCatalog). Key KHONG nam o day: xem ProviderKeyStore.
+    // Selected provider (ProviderCatalog). The key is NOT here: see ProviderKeyStore.
     string Provider = ProviderCatalog.OpenMeteo,
-    // null = theo Windows.
+    // null = same as Windows.
     UiLanguage? Language = null,
     UnitSettings? Units = null,
     AppTheme Theme = AppTheme.System,
-    // Ngoai hinh cho dia diem THEM MOI; null = mac dinh.
+    // Appearance for NEWLY ADDED places; null = default.
     CardAppearance? DefaultAppearance = null)
 {
     public const int CurrentSchemaVersion = 3;
     public const int MaxDisplayNameLength = 20;
 
-    /// <summary>Tap mac dinh: T, C, HL, PR, U (U = thoi diem cap nhat).</summary>
+    /// <summary>Default set: T, C, HL, PR, U (U = time of the update).</summary>
     public static readonly IReadOnlyList<Metric> DefaultMetrics =
         [Metric.Temperature, Metric.Condition, Metric.HighLow, Metric.PrecipitationChance, Metric.UpdatedAt];
 
     public static AppConfig Empty { get; } = new(CurrentSchemaVersion, [], TimeSpan.FromMinutes(30));
 
-    /// <summary>Hop thong so cua moi dia diem: quyet dinh bien xin Open-Meteo (1 request gop moi dia diem).</summary>
+    /// <summary>Union of the metrics of all places: decides which variables are requested from Open-Meteo (1 request for all places).</summary>
     public IReadOnlyCollection<Metric> AllMetrics => Places.SelectMany(p => p.Metrics).ToHashSet();
 
-    /// <summary>Lua chon cua dia diem -> cua app -> cua Windows (system). place null = the / man hinh khong thuoc dia diem nao.</summary>
+    /// <summary>Choice of the place -> of the app -> of Windows (system). place null = a card / screen that belongs to no place.</summary>
     public DisplaySettings DisplayFor(PlaceConfig? place, DisplaySettings system)
     {
         var units = Units ?? system.Units;
@@ -68,8 +68,8 @@ public sealed record AppConfig(
     }
 
     /// <summary>
-    /// Cai dat the cho 1 dia diem. Dong moc du lieu LUON co,
-    /// ke ca khi file cau hinh khong bat U.
+    /// Card settings for 1 place. The data time line is ALWAYS there,
+    /// even if the config file does not turn on U.
     /// </summary>
     public CardSettings CardSettingsFor(PlaceConfig place, DisplaySettings system)
     {
@@ -97,7 +97,7 @@ public sealed record AppConfig(
     private sealed record RawPlace(string? Id, string? DisplayName, double? Latitude, double? Longitude, string? TimeZone,
         List<Metric>? Metrics, TemperatureUnit? Unit, string? Language, RawAppearance? Appearance);
 
-    // Nui thieu trong "appearance" giu mac dinh. Enum chi nhan ten (allowIntegerValues: false): gia tri la -> loi.
+    // Knobs missing in "appearance" keep the default. Enums accept names only (allowIntegerValues: false): unknown value -> error.
     private sealed record RawAppearance(CardColor? Color, CardTextSize? Size, bool? Bold)
     {
         public CardAppearance ToAppearance() => new(
@@ -110,7 +110,7 @@ public sealed record AppConfig(
             Pressure ?? UnitSettings.Metric.Pressure, Distance ?? UnitSettings.Metric.Distance);
     }
 
-    // Unit, Language: chi v1 co o goc.
+    // Unit, Language: only v1 has them at the root.
     private sealed record RawConfig(int? SchemaVersion, List<RawPlace>? Places, TemperatureUnit? Unit, string? Language, int? RefreshMinutes, string? Provider,
         string? UiLanguage, RawUnits? Units, AppTheme? Theme, RawAppearance? DefaultAppearance);
 
@@ -131,7 +131,7 @@ public sealed record AppConfig(
         }
         if (raw is null) return Bad("Empty");
 
-        // v1: khong co schemaVersion, unit/language toan cuc, bat buoc co it nhat 1 dia diem.
+        // v1: no schemaVersion, global unit/language, at least 1 place required.
         int version = raw.SchemaVersion ?? 1;
         if (version is < 1 or > CurrentSchemaVersion)
             return Bad("Schema", version, CurrentSchemaVersion);
@@ -161,7 +161,7 @@ public sealed record AppConfig(
                 return Bad("BadName", p.Id, MaxDisplayNameLength);
             if (p.Latitude is not { } lat || lat is < -90 or > 90) return Bad("BadLatitude", p.Id);
             if (p.Longitude is not { } lon || lon is < -180 or > 180) return Bad("BadLongitude", p.Id);
-            // v1: gia tri toan cuc; v2: gia tri cua dia diem, thieu -> mac dinh cu; v3: thieu -> theo app.
+            // v1: global value; v2: value of the place, missing -> old default; v3: missing -> same as the app.
             string? languageText = version == 1 ? raw.Language : p.Language;
             UiLanguage? language = languageText is null ? null : Languages.Parse(languageText);
             if (languageText is not null && language is null) return Bad("Language", languageText);
@@ -183,8 +183,8 @@ public sealed record AppConfig(
     }
 
     /// <summary>
-    /// JSON schema v3 (app quan ly ghi; provider doc). "appearance" chi ghi khi khac mac dinh:
-    /// file cua nguoi chua chinh ngoai hinh giu y nguyen nhu khi chua co num ngoai hinh (test golden).
+    /// JSON schema v3 (written by the management app; read by the provider). "appearance" is written only when it differs from the default:
+    /// the file of someone who never changed the appearance stays exactly as it was before the appearance knobs existed (golden test).
     /// </summary>
     public string Serialize() => JsonSerializer.Serialize(new ConfigDto(
         CurrentSchemaVersion, (int)RefreshInterval.TotalMinutes,
@@ -193,7 +193,7 @@ public sealed record AppConfig(
         Provider == ProviderCatalog.OpenMeteo ? null : Provider,
         AppearanceDto.From(DefaultAppearance), Places.Select(PlaceDto.From)), WriteOptions);
 
-    // Muc con o mac dinh thi khong ghi.
+    // An item at its default is not written.
     private sealed record ConfigDto(
         int SchemaVersion,
         int RefreshMinutes,
@@ -204,8 +204,8 @@ public sealed record AppConfig(
         [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] AppearanceDto? DefaultAppearance,
         IEnumerable<PlaceDto> Places);
 
-    // Dang ghi cua 1 dia diem. Thu tu thuoc tinh = thu tu trong file (golden). "unit", "language" (theo app) va "appearance" bi bo khi null;
-    // cac truong khac (vd. timeZone: null) van ghi nhu truoc.
+    // Written form of 1 place. Property order = order in the file (golden). "unit", "language" (same as the app) and "appearance" are left out when null;
+    // other fields (e.g. timeZone: null) are still written as before.
     private sealed record PlaceDto(
         string Id,
         string DisplayName,
@@ -227,7 +227,7 @@ public sealed record AppConfig(
         public static AppearanceDto? From(CardAppearance? a) => a is null || a == CardAppearance.Default ? null : new(a.Color, a.Size, a.Bold);
     }
 
-    /// <summary>Ghi nguyen tu: file tam roi doi ten (provider doc cung luc khong thay file do dang).</summary>
+    /// <summary>Atomic write: temporary file, then rename (a provider reading at the same time never sees a half-written file).</summary>
     public void SaveTo(string path)
     {
         string tmp = path + ".tmp";
@@ -238,19 +238,19 @@ public sealed record AppConfig(
 
 public static class RefreshPolicy
 {
-    /// <summary>Can lay moi khi chua co du lieu hoac da qua tron 1 chu ky (giu quota: khong lay lai som).</summary>
+    /// <summary>A fetch is due when there is no data yet or a full interval has passed (saves quota: no early fetch).</summary>
     public static bool IsDue(DateTimeOffset? lastFetchedAt, DateTimeOffset now, TimeSpan interval) =>
         lastFetchedAt is null || now - lastFetchedAt.Value >= interval;
 
-    /// <summary>Chu ky that: lay lai som 10 phut truoc khi du lieu het han giu, de the khong chop "chua co du lieu".</summary>
+    /// <summary>Effective interval: refresh 10 minutes before the data reaches its retention limit, so that the card does not flash "no data yet".</summary>
     public static TimeSpan IntervalFor(AppConfig config) =>
         ProviderCatalog.Get(config.Provider).MaxCacheAge is { } max && config.RefreshInterval > max - TimeSpan.FromMinutes(10)
             ? max - TimeSpan.FromMinutes(10) : config.RefreshInterval;
 }
 
 /// <summary>
-/// Uoc tinh luot widget/ngay. Open-Meteo: request &gt; 10 bien tinh nhieu luot theo phan le (bien/10).
-/// Tinh cach xau nhat: moi dia diem 1 request (tai lieu khong noi request gop toa do tinh the nao).
+/// Estimate of widget calls per day. Open-Meteo: a request with &gt; 10 variables counts as several calls, fractionally (variables/10).
+/// Worst case is assumed: 1 request per place (the documentation does not say how a request with several coordinates is counted).
 /// </summary>
 public sealed record QuotaEstimate(int Variables, double CallsPerRequest, int CallsPerDay, int BudgetPerDay = QuotaEstimate.SafeBudgetPerDay, bool AboveHourlyBudget = false)
 {

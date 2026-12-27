@@ -1,7 +1,7 @@
 namespace LockscreenWeather.Core.Tests;
 
-// tu lay khi cache chi tiet cu hon 15 phut; Lam moi khoa 60 giay chong bam dup
-// (theo tung dia diem); khi app dang mo tu lam moi dia diem dang xem moi 30 phut.
+// fetches by itself when the detail cache is older than 15 minutes; Refresh is locked for 60 seconds against double clicks
+// (per place); an open app refreshes the viewed place by itself every 30 minutes.
 public class DetailFetchPolicyTests
 {
     private static readonly DateTimeOffset T0 = DateTimeOffset.Parse("2026-12-25T10:00:00+09:00");
@@ -25,7 +25,7 @@ public class DetailFetchPolicyTests
     [InlineData(14 * 60 + 59, false)]
     [InlineData(15 * 60, false)]
     [InlineData(15 * 60 + 1, true)]
-    [InlineData(-600, false)] // dong ho may lui: du lieu "tu tuong lai" khong lay lien tuc
+    [InlineData(-600, false)] // PC clock set back: data "from the future" is not fetched over and over
     public void Fetches_only_when_detail_cache_is_older_than_15_minutes(int ageSeconds, bool expected)
     {
         var policy = new DetailFetchPolicy(new FixedTimeProvider(T0));

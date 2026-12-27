@@ -29,7 +29,7 @@ public class StringTableTests
         static IEnumerable<string> Parameters(string s) => Regex.Matches(s, @"\{\d\}").Select(m => m.Value).Distinct().Order();
     }
 
-    // Thieu satellite thi ResourceManager am tham tra tieng Anh: kiem dung chuoi cua tung ngon ngu.
+    // If a satellite is missing, ResourceManager silently returns English: check the exact texts of each language.
     [Fact]
     public void Each_language_really_uses_its_own_table()
     {
@@ -40,8 +40,8 @@ public class StringTableTests
     }
 
     /// <summary>
-    /// Do tren lock screen that (nhiet do "-22°C", co chu mac dinh): "Faible bruine vergla…" = 143 px con vua, dai hon bi cat.
-    /// Khong co Segoe UI (khong phai Windows) thi khong do duoc.
+    /// Measured on a real lock screen (temperature "-22°C", default text size): "Faible bruine vergla…" = 143 px still fits, anything longer is cut.
+    /// Without Segoe UI (not Windows) it cannot be measured.
     /// </summary>
     [Fact]
     public void Condition_names_on_the_card_fit_one_line()
@@ -52,7 +52,7 @@ public class StringTableTests
         var tooWide = Languages.All.SelectMany(l => codes.Select(c => (l.Code, Text: WeatherCodes.DescribeShort(c, l.Language))))
             .Select(x => (x.Code, x.Text, Width: TextWidth.SegoeBold14(x.Text))).Where(x => x.Width > 141);
         Assert.Empty(tooWide);
-        Assert.InRange(TextWidth.SegoeBold14("Faible bruine verglaçante"), 160, 172); // chuoi da bi cat that
+        Assert.InRange(TextWidth.SegoeBold14("Faible bruine verglaçante"), 160, 172); // a text that was really cut
     }
 
     [Fact]
@@ -97,7 +97,7 @@ public class StringTableTests
     }
 }
 
-/// <summary>Ma nguon duoc chep vao Source khi build test.</summary>
+/// <summary>The source code is copied to Source when the tests are built.</summary>
 public class SourceTextTests
 {
     private static readonly string Root = Path.Combine(AppContext.BaseDirectory, "Source");
@@ -119,7 +119,7 @@ public class SourceTextTests
         Assert.Contains(Files("*.cs"), f => f.Name == "SettingsPage.cs");
         foreach (var (name, text) in Files("*.cs"))
         {
-            if (name == "Localization.cs") continue; // ten ban ngu cua cac ngon ngu
+            if (name == "Localization.cs") continue; // native names of the languages
             foreach (string line in text.Split('\n').Where(l => !l.TrimStart().StartsWith("//")))
                 Assert.False(Regex.IsMatch(line.Split(" // ")[0], "\"[^\"]*[À-ỹĐđ][^\"]*\""), $"{name}: {line}");
         }
@@ -133,7 +133,7 @@ public class SourceTextTests
         var used = Regex.Matches(code, @"""((?:Card|Screen|Weather|Edit|Look|Metric|Preview|Settings|Error|Config|Unit)\.[A-Z]\w*)""").Select(m => m.Groups[1].Value).ToHashSet();
         Assert.True(used.Count > 100);
         Assert.Empty(used.Except(keys));
-        // Khoa ghep luc chay.
+        // Keys composed at run time.
         string[] dynamic = ["Code.", "CodeShort.", "Unit.", "Look.", "Metric.", "Provider.", "Config.", "Settings.Temperature", "Settings.Wind", "Settings.Pressure", "Settings.Distance"];
         Assert.Equal([], keys.Except(used).Where(k => !dynamic.Any(k.StartsWith)));
         Assert.All(keys.Where(k => k.StartsWith("Config.")), k => Assert.Contains($"\"{k[7..]}\"", code.Replace(k, k[7..])));
@@ -151,7 +151,7 @@ public class LocalizedCardTests
     private static string Label(UiLanguage language, Freshness freshness, RefreshFailure failure, int minutesAgo = 5) =>
         CardFormatter.Format(Result(freshness, failure, minutesAgo), new CardSettings("X", TemperatureUnit.Celsius, language, [Metric.UpdatedAt]), Now, Interval).FreshnessText!;
 
-    // Bang nhan trong ke hoach: Cap nhat | Cu | Mat mang | Loi du lieu | Loi app.
+    // Label table: Updated | Stale | Offline | Data error | App error.
     [Theory]
     [InlineData(UiLanguage.English, "Updated 17:35", "Stale · 15:40", "Offline · data 17:35", "Data error · data 17:35", "App error · data 17:35")]
     [InlineData(UiLanguage.Vietnamese, "Cập nhật 17:35", "Cũ · 15:40", "Mất mạng · dữ liệu 17:35", "Lỗi dữ liệu · dữ liệu 17:35", "Lỗi app · dữ liệu 17:35")]
@@ -174,7 +174,7 @@ public class LocalizedCardTests
 
     public static TheoryData<UiLanguage> All() => [.. Languages.All.Select(l => l.Language)];
 
-    // Cot phai cua the hep: khong nhan nao duoc rong hon nhan tieng Viet dai nhat (chu Han/Kana/Hangul tinh 2).
+    // The right column of the card is narrow: no label may be wider than the longest Vietnamese label (Chinese characters/Kana/Hangul count as 2).
     [Theory, MemberData(nameof(All))]
     public void Status_labels_are_no_wider_than_the_longest_accepted_one(UiLanguage language)
     {
@@ -282,7 +282,7 @@ public class ConfigV3Tests
 
     private const string Place = """{ "id": "a", "displayName": "A", "latitude": 1, "longitude": 1 }""";
 
-    /// <summary>config-golden-v2.json: file do chinh ban schema 2 ghi ra.</summary>
+    /// <summary>config-golden-v2.json: file written by the schema 2 version itself.</summary>
     [Fact]
     public void File_written_by_schema_2_becomes_the_v3_golden() =>
         Assert.Equal(Fixtures.Read(GoldenCards.ConfigFileName), Parse(Fixtures.Read("config-golden-v2.json")).Serialize());

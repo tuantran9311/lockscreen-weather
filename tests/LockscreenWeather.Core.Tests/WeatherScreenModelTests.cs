@@ -1,7 +1,7 @@
 namespace LockscreenWeather.Core.Tests;
 
-// chuoi da dinh dang cho man hinh Thoi tiet, dung tu fixture THAT forecast-detail.json
-// Moi gia tri mong doi tinh tay tu fixture.
+// formatted texts for the Weather screen, built from the REAL fixture forecast-detail.json
+// Every expected value is computed by hand from the fixture.
 public class WeatherScreenModelTests
 {
     private static readonly DateTimeOffset FetchedAt = DateTimeOffset.Parse("2026-12-24T10:35:00Z"); // 17:35 Bangkok
@@ -32,7 +32,7 @@ public class WeatherScreenModelTests
         Assert.Equal("Cập nhật 17:35", s.UpdatedText);
         var c = s.Current!;
         Assert.Equal(("19", "°C", "Gần như quang", 1, (bool?)false), (c.Number, c.Unit, c.Condition, c.WeatherCode, c.IsDay));
-        // 20.6 -> 21; cao 20.5 -> 21 (lam tron xa 0); thap 15.1 -> 15.
+        // 20.6 -> 21; high 20.5 -> 21 (rounded away from 0); low 15.1 -> 15.
         Assert.Equal("Cảm nhận 21° · Cao 21° · Thấp 15°", c.Summary);
     }
 
@@ -55,9 +55,9 @@ public class WeatherScreenModelTests
         Assert.Equal(
         [
             new ScreenChip("Độ ẩm", "81%"),
-            new ScreenChip("Gió", "5 km/h ĐB (giật 9)"),   // 64° -> ĐB; giat 9.4 -> 9 (dang wireframe §1.1)
+            new ScreenChip("Gió", "5 km/h ĐB (giật 9)"),   // 64° -> northeast; gusts 9.4 -> 9
             new ScreenChip("Áp suất", "1018 hPa"),
-            new ScreenChip("UV", "0 (max 5)"),             // hien tai 0; max ngay 4.8 -> 5 (dang wireframe §1.1)
+            new ScreenChip("UV", "0 (max 5)"),             // current 0; max of the day 4.8 -> 5
             new ScreenChip("Điểm sương", "16°"),
             new ScreenChip("Tầm nhìn", "13 km"),
             new ScreenChip("Mưa hôm nay", "4%"),
@@ -126,7 +126,7 @@ public class WeatherScreenModelTests
         Assert.Equal(10, s.Days.Count);
         Assert.Equal(["Hôm nay", "T6 25/12", "T7 26/12", "CN 27/12", "T2 28/12"], s.Days.Take(5).Select(d => d.Label));
         Assert.Equal(("15°", "21°", "4%", 3), (s.Days[0].Low, s.Days[0].High, s.Days[0].Rain, s.Days[0].WeatherCode));
-        // Thanh khoang: min cac ngay 8.2, max 22.4 (30/12).
+        // Range bar: min of all days 8.2, max 22.4 (30 December).
         Assert.Equal((15.1 - 8.2) / 14.2, s.Days[0].BarStart!.Value, 6);
         Assert.Equal((20.5 - 8.2) / 14.2, s.Days[0].BarEnd!.Value, 6);
         Assert.Equal(0.0, s.Days[4].BarStart!.Value, 6);
@@ -138,7 +138,7 @@ public class WeatherScreenModelTests
     {
         var s = await Screen();
 
-        // 06:30:xx -> 17:21:xx = 39080 s = 10 gio 51 phut.
+        // 06:30:xx -> 17:21:xx = 39080 s = 10 hours 51 minutes.
         Assert.Equal(new ScreenSun("06:30", "17:21", "10 giờ 51 phút"), s.Sun);
     }
 
@@ -156,12 +156,12 @@ public class WeatherScreenModelTests
 
         Assert.Equal(ScreenStatus.Stale, s.Status);
         Assert.Equal("Dữ liệu cũ · 17:35", s.StatusText);
-        Assert.NotNull(s.Current); // van hien so lieu
+        Assert.NotNull(s.Current); // still shows the numbers
     }
 
     [Theory]
     [InlineData(RefreshFailure.Network, ScreenStatus.Offline, "Mất mạng · dữ liệu 17:35")]
-    [InlineData(RefreshFailure.InvalidResponse, ScreenStatus.DataError, "Lỗi dữ liệu · dữ liệu 17:35")] // 200 du lieu hong = Loi du lieu
+    [InlineData(RefreshFailure.InvalidResponse, ScreenStatus.DataError, "Lỗi dữ liệu · dữ liệu 17:35")] // 200 with broken data = Data error
     [InlineData(RefreshFailure.ApiRejected, ScreenStatus.DataError, "Lỗi dữ liệu · dữ liệu 17:35")]
     public async Task Failed_refresh_keeps_cached_numbers_with_a_labelled_status(RefreshFailure failure, ScreenStatus status, string text)
     {
@@ -179,15 +179,15 @@ public class WeatherScreenModelTests
     [Fact]
     public async Task Cache_from_days_ago_hides_today_items_instead_of_showing_another_day()
     {
-        // Mo app khi mat mang, cache chi tiet tu 3 ngay truoc nhung du bao 10 ngay van con ngay "hom nay"?
-        // Ngay 2027-01-03 nam NGOAI 10 ngay cua fixture -> khong duoc lay so ngay 02/01 ghi la "hom nay".
+        // App opened while offline, detail cache from 3 days ago, but does the 10-day forecast still contain "today"?
+        // The day 2027-01-03 is OUTSIDE the 10 days of the fixture -> the numbers of 2 January must not be shown as "today".
         var fresh = await Fresh();
         var old = fresh with { Freshness = Freshness.FromCache, Failure = RefreshFailure.Network };
 
         var s = Screens.Build(old, Place(), DateTimeOffset.Parse("2027-01-03T09:00:00+07:00"), Interval, BangkokMachine);
 
-        Assert.Equal("Cảm nhận 21°", s.Current!.Summary);            // khong co Cao/Thap cua ngay khac
-        Assert.Equal("0", s.Chips.Single(ch => ch.Label == "UV").Value); // khong co max cua ngay khac
+        Assert.Equal("Cảm nhận 21°", s.Current!.Summary);            // no High/Low of another day
+        Assert.Equal("0", s.Chips.Single(ch => ch.Label == "UV").Value); // no max of another day
         Assert.DoesNotContain(s.Chips, ch => ch.Label == "Mưa hôm nay");
         Assert.Null(s.Sun);
         Assert.Empty(s.Days);
@@ -225,7 +225,7 @@ public class WeatherScreenModelTests
     [Fact]
     public async Task Widget_cache_without_detail_fields_still_builds_the_current_block()
     {
-        // Buoc "hien ngay": app doc cache widget (it bien) truoc khi co du lieu chi tiet.
+        // The "show at once" step: the app reads the widget cache (few variables) before detail data is available.
         using var dir = new TempDir();
         var widgetCache = new JsonFileWeatherCache(dir.Path);
         await new WeatherService(new HttpClient(new FakeHttpHandler().RespondWithFixture("forecast-default-metrics.json")), widgetCache,

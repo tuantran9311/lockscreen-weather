@@ -1,7 +1,7 @@
 namespace LockscreenWeather.Core.Tests;
 
-// ngoai hinh the theo tung dia diem trong config v2 (truong tuy chon "appearance",
-// khong tang schemaVersion). Chi 5 mau / 2 co / dam bat-tat da chung minh tren lock screen; gia tri khac bao loi.
+// card appearance per place in config v2 (optional field "appearance",
+// schemaVersion is not increased). Only the 5 colors / 2 sizes / bold on-off proven on the lock screen; any other value is an error.
 public class AppearanceConfigTests
 {
     private const string V1Tokyo = """
@@ -55,12 +55,12 @@ public class AppearanceConfigTests
     }
 
     [Theory]
-    [InlineData("""{ "color": "Light" }""")]   // P09: khong phan biet duoc -> da loai
-    [InlineData("""{ "color": "Dark" }""")]    // P10: khong doc duoc -> da loai
+    [InlineData("""{ "color": "Light" }""")]   // cannot be told apart -> dropped
+    [InlineData("""{ "color": "Dark" }""")]    // cannot be read -> dropped
     [InlineData("""{ "color": "#FF0000" }""")]
     [InlineData("""{ "color": 1 }""")]
-    [InlineData("""{ "size": "Large" }""")]    // khong do -> khong dua vao
-    [InlineData("""{ "size": "Medium" }""")]   // P14: khong phan biet duoc
+    [InlineData("""{ "size": "Large" }""")]    // not measured -> not included
+    [InlineData("""{ "size": "Medium" }""")]   // cannot be told apart
     [InlineData("""{ "size": "ExtraLarge" }""")]
     [InlineData("""{ "bold": "yes" }""")]
     [InlineData("\"Accent\"")]

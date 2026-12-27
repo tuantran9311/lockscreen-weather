@@ -4,10 +4,10 @@ using System.Text.Json.Nodes;
 namespace LockscreenWeather.Core;
 
 /// <summary>
-/// Ban do instance widget -> o (chi so dia diem 0..3), theo THU TU TAO INSTANCE:
-/// instance moi nhan o trong nho nhat; instance bi xoa giai phong o. O >= so dia diem -> the "chua co dia diem".
-/// Gan theo chi so (khong theo id dia diem): doi thu tu dia diem trong app doi dia diem ma moi o hien.
-/// Luu o LocalState/assignments.json. Lop thuan, khong I/O.
+/// Map widget instance -> slot (place index 0..3), in the ORDER THE INSTANCES WERE CREATED:
+/// a new instance gets the lowest free slot; a deleted instance frees its slot. Slot >= number of places -> the "no place yet" card.
+/// Assigned by index (not by place id): reordering the places in the app changes which place each slot shows.
+/// Stored in LocalState/assignments.json. Pure class, no I/O.
 /// </summary>
 public sealed class WidgetAssignments
 {
@@ -17,12 +17,12 @@ public sealed class WidgetAssignments
 
     public int Count => _slots.Count;
 
-    /// <summary>Theo thu tu o.</summary>
+    /// <summary>In slot order.</summary>
     public IReadOnlyList<KeyValuePair<string, int>> Slots => _slots.OrderBy(kv => kv.Value).ToList();
 
     public int? SlotOf(string widgetId) => _slots.TryGetValue(widgetId, out int s) ? s : null;
 
-    /// <summary>Gan o trong nho nhat; instance da co o giu nguyen; het o -> null.</summary>
+    /// <summary>Assigns the lowest free slot; an instance that already has a slot keeps it; no slot left -> null.</summary>
     public int? Assign(string widgetId)
     {
         if (_slots.TryGetValue(widgetId, out int existing)) return existing;
@@ -37,7 +37,7 @@ public sealed class WidgetAssignments
 
     public bool Release(string widgetId) => _slots.Remove(widgetId);
 
-    /// <summary>Dong bo voi danh sach instance dang song (host bao lai): bo id chet, gan id song chua co o. True neu co thay doi.</summary>
+    /// <summary>Syncs with the list of live instances (reported by the host): drops dead ids, assigns live ids without a slot. True if anything changed.</summary>
     public bool Reconcile(IEnumerable<string> liveIds)
     {
         var live = liveIds.ToList();
@@ -55,7 +55,7 @@ public sealed class WidgetAssignments
         ["slots"] = new JsonObject(Slots.Select(kv => KeyValuePair.Create<string, JsonNode?>(kv.Key, kv.Value))),
     }.ToJsonString(new JsonSerializerOptions { WriteIndented = true });
 
-    /// <summary>File hong / sai (o ngoai 0..3, trung o) -> ban do rong; provider se reconcile lai tu host.</summary>
+    /// <summary>File broken / wrong (slot outside 0..3, duplicate slot) -> empty map; the provider reconciles it again from the host.</summary>
     public static WidgetAssignments FromJson(string json)
     {
         var result = new WidgetAssignments();

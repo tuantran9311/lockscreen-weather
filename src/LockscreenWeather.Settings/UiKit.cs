@@ -6,7 +6,7 @@ using Microsoft.UI.Xaml.Media.Imaging;
 
 namespace LockscreenWeather.Settings;
 
-/// <summary>Tien ich dung UI bang code.</summary>
+/// <summary>Helpers for building UI in code.</summary>
 internal static class UiKit
 {
     public static TextBlock Text(string text, bool subtle = false, bool wrap = false) => new()
@@ -35,7 +35,7 @@ internal static class UiKit
         return combo;
     }
 
-    /// <summary>Mau canh bao (cam do) / dat (xanh) cua app quan ly - khong lien quan mau the.</summary>
+    /// <summary>Warning (orange red) / ok (green) color of the management app - unrelated to the card colors.</summary>
     public static Brush WarnBrush { get; } = new SolidColorBrush(Microsoft.UI.Colors.OrangeRed);
     public static Brush OkBrush { get; } = new SolidColorBrush(Microsoft.UI.Colors.SeaGreen);
 
@@ -48,15 +48,15 @@ internal static class UiKit
         else block.ClearValue(TextBlock.ForegroundProperty);
     }
 
-    // ---- Anh PNG (icon Fluent Emoji 3D trong Core) -> BitmapImage. tach tu CardPreview.cs de 2 trang dung chung.
-    // Giai ma 1 lan / PNG (bo icon co dinh, it): doi num / ve lai lien tuc khong nap lai PNG.
+    // ---- PNG image (Fluent Emoji 3D icon in Core) -> BitmapImage. split from CardPreview.cs so that 2 pages can share it.
+    // Decoded once per PNG (small, fixed icon set): changing knobs / redrawing repeatedly does not load the PNG again.
     private static readonly Dictionary<string, BitmapImage> Bitmaps = new();
 
-    /// <summary>BitmapImage cho byte PNG (khoa = sha256); nap bat dong bo, loi chi ghi log.</summary>
+    /// <summary>BitmapImage for PNG bytes (key = sha256); loaded asynchronously, errors are only logged.</summary>
     public static BitmapImage Bitmap(byte[] png) =>
         Cached(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(png)), () => png);
 
-    /// <summary>BitmapImage cho icon thoi tiet theo ten (WeatherIcons.ImageFor).</summary>
+    /// <summary>BitmapImage for a weather icon by name (WeatherIcons.ImageFor).</summary>
     public static BitmapImage Icon(string name) =>
         Cached("icon:" + name, () => LockscreenWeather.Core.WeatherIcons.PngBytes(name));
 
@@ -64,7 +64,7 @@ internal static class UiKit
     {
         if (!Bitmaps.TryGetValue(key, out var bitmap))
         {
-            byte[] bytes = png(); // lay byte TRUOC khi cache: ten icon la -> nem, khong de lai bitmap rong trong cache
+            byte[] bytes = png(); // get the bytes BEFORE caching: unknown icon name -> throws, leaves no empty bitmap in the cache
             bitmap = new BitmapImage();
             Bitmaps[key] = bitmap;
             _ = LoadAsync(bitmap, bytes);

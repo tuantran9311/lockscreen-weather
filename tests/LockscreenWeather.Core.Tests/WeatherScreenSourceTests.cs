@@ -1,7 +1,7 @@
 namespace LockscreenWeather.Core.Tests;
 
-// chon du lieu cho man hinh Thoi tiet.
-// Hien ngay: cache chi tiet -> (khong co) cache widget (CHI DOC) -> NoData. Lay that bai: KHONG xoa trang noi dung dang hien.
+// chooses the data for the Weather screen.
+// Shown at once: detail cache -> (none) widget cache (READ ONLY) -> NoData. Failed fetch: the content on screen does NOT go blank.
 public class WeatherScreenSourceTests
 {
     private static readonly DateTimeOffset T0 = DateTimeOffset.Parse("2026-12-24T10:35:00Z"); // 17:35 Bangkok
@@ -10,7 +10,7 @@ public class WeatherScreenSourceTests
     private static readonly TimeZoneInfo BangkokMachine = TimeZoneInfo.CreateCustomTimeZone("may+7", TimeSpan.FromHours(7), "may+7", "may+7");
     private static readonly PlaceConfig BangkokConfig = new("bangkok", "Bangkok", 13.754, 100.5014, "Asia/Bangkok", AppConfig.DefaultMetrics);
 
-    // Dang cache widget cua provider voi tap mac dinh: 2 ngay, khong co du bao gio (khong bat HF).
+    // Shape of the provider's widget cache with the default set: 2 days, no hourly forecast (HF is off).
     private static WeatherSnapshot WidgetSnapshot() => new(
         "Asia/Bangkok", 7 * 3600,
         new CurrentConditions(DateTimeOffset.Parse("2026-12-24T17:30:00+07:00"), 18.6, null, 1, null, null, null, null, null, false),
@@ -27,7 +27,7 @@ public class WeatherScreenSourceTests
     public async Task Initial_prefers_the_detail_cache()
     {
         using var dir = new TempDir();
-        await DetailParserTests.FetchFixture(dir, T0); // ghi cache-detail
+        await DetailParserTests.FetchFixture(dir, T0); // writes cache-detail
         var (detail, widget) = Caches(dir);
         widget.Save("bangkok", WidgetSnapshot(), T0.AddMinutes(3));
 
@@ -87,7 +87,7 @@ public class WeatherScreenSourceTests
 
     [Theory]
     [InlineData(RefreshFailure.Network, ScreenStatus.Offline, "Mất mạng · dữ liệu 17:35")]
-    [InlineData(RefreshFailure.InvalidResponse, ScreenStatus.DataError, "Lỗi dữ liệu · dữ liệu 17:35")] // 200 du lieu hong = Loi du lieu
+    [InlineData(RefreshFailure.InvalidResponse, ScreenStatus.DataError, "Lỗi dữ liệu · dữ liệu 17:35")] // 200 with broken data = Data error
     [InlineData(RefreshFailure.ApiRejected, ScreenStatus.DataError, "Lỗi dữ liệu · dữ liệu 17:35")]
     public void Failed_fetch_without_detail_cache_keeps_the_widget_data_on_screen(RefreshFailure failure, ScreenStatus status, string text)
     {
@@ -102,7 +102,7 @@ public class WeatherScreenSourceTests
         var screen = Screens.Build(r, BangkokConfig, Now, Interval, BangkokMachine);
         Assert.Equal((status, text), (screen.Status, screen.StatusText));
         Assert.Equal("Cannot parse range", screen.ErrorDetail);
-        // Noi dung van con: khoi hien tai + 2 ngay cua cache widget; khong co gio (khong bia).
+        // The content is still there: current block + 2 days of the widget cache; no hours (nothing is made up).
         Assert.Equal("19", screen.Current!.Number);
         Assert.Equal(2, screen.Days.Count);
         Assert.Empty(screen.Hours);

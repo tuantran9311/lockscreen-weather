@@ -3,7 +3,7 @@ using System.Runtime.Versioning;
 
 namespace LockscreenWeather.Core;
 
-// Ten gia tri = khoa chuoi "Unit.*" va gia tri trong config.json.
+// Value names = text keys "Unit.*" and values in config.json.
 public enum WindUnit { KilometersPerHour, MetersPerSecond, MilesPerHour }
 public enum PressureUnit { Hectopascal, InchOfMercury, MillimeterOfMercury }
 public enum DistanceUnit { Kilometers, Miles }
@@ -14,10 +14,10 @@ public sealed record UnitSettings(
     PressureUnit Pressure = PressureUnit.Hectopascal,
     DistanceUnit Distance = DistanceUnit.Kilometers)
 {
-    /// <summary>Don vi cua the truoc schema v3.</summary>
+    /// <summary>Units of the card before schema v3.</summary>
     public static UnitSettings Metric { get; } = new();
 
-    /// <param name="region">Ma vung 2 chu cua Windows (ISO 3166).</param>
+    /// <param name="region">2-letter region code of Windows (ISO 3166).</param>
     public static UnitSettings ForRegion(string? region) => region?.ToUpperInvariant() switch
     {
         "US" or "PR" or "GU" or "VI" or "AS" or "MP" or "LR" or "BS" or "BZ" or "KY" or "PW" or "FM" or "MH" =>
@@ -29,10 +29,10 @@ public sealed record UnitSettings(
     };
 }
 
-/// <summary>Ngon ngu + don vi da chot de hien 1 man hinh / 1 the.</summary>
+/// <summary>Resolved language + units for showing 1 screen / 1 card.</summary>
 public sealed record DisplaySettings(UiLanguage Language, UnitSettings Units)
 {
-    /// <summary>Theo ngon ngu hien thi va vung cua Windows: dung cho muc nguoi dung chua chon.</summary>
+    /// <summary>From the display language and the region of Windows: used for settings the user has not chosen.</summary>
     [SupportedOSPlatform("windows")]
     public static DisplaySettings FromWindows() => new(Languages.Match(PreferredLanguages()), UnitSettings.ForRegion(Region()));
 
@@ -51,7 +51,7 @@ public sealed record DisplaySettings(UiLanguage Language, UnitSettings Units)
     private static string? Region()
     {
         var buffer = new char[16];
-        int length = GetUserDefaultGeoName(buffer, buffer.Length); // gom ky tu 0 cuoi
+        int length = GetUserDefaultGeoName(buffer, buffer.Length); // includes the trailing 0 character
         return length > 1 ? new string(buffer, 0, length - 1) : null;
     }
 

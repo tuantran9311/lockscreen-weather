@@ -2,7 +2,7 @@ using LockscreenWeather.Core;
 
 namespace LockscreenWeather.Settings;
 
-/// <summary>Nha cung cap dung chung cho trang Thoi tiet va trang Cai dat: moi request deu duoc dem va ghi log (chi ten may chu).</summary>
+/// <summary>Provider shared by the Weather page and the Settings page: every request is counted and logged (server name only).</summary>
 internal static class AppProviders
 {
     public static ProviderFactory Factory { get; } = ProviderFactory.Create(

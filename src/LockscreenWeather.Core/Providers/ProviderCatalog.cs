@@ -1,6 +1,6 @@
 namespace LockscreenWeather.Core;
 
-/// <summary>Thong tin 1 nha cung cap: hien duoi o nhap key + uoc tinh luot + ghi cong.</summary>
+/// <summary>Information about 1 provider: shown below the key box + call estimate + credit.</summary>
 public sealed record ProviderInfo(
     string Id,
     string Name,
@@ -8,27 +8,27 @@ public sealed record ProviderInfo(
     string ApiBase,
     int DailyDays,
     int HourlyHours,
-    // Ghi cong bat buoc, hien theo NGUON CUA DU LIEU dang hien.
+    // Required credit, shown for the SOURCE OF THE DATA on screen.
     string Attribution,
     string AttributionUrl,
     string? KeyUrl = null,
     string? SignupUrl = null,
     int CallsPerCard = 1,
-    // Han muc luot/ngay de so voi uoc tinh (0 = Open-Meteo, dung QuotaEstimate.SafeBudgetPerDay).
+    // Limit of calls/day to compare the estimate with (0 = Open-Meteo, uses QuotaEstimate.SafeBudgetPerDay).
     int DailyLimit = 0,
     int? HourlyBudget = null,
-    // Dieu khoan gioi han thoi gian giu du lieu; qua han -> khong hien so cu.
+    // The terms limit how long data may be kept; past that -> old values are not shown.
     TimeSpan? MaxCacheAge = null,
-    // Da lay du lieu that bang 1 tai khoan that chua? Chua -> khong cho chon trong ban phat hanh.
+    // Has real data been fetched with 1 real account? If not -> it cannot be selected in the release version.
     bool Verified = false)
 {
     public string About(UiLanguage language) => Strings.Get(language, $"Provider.{Id}.About");
     public string FreeLimits(UiLanguage language) => Strings.Get(language, $"Provider.{Id}.Limits");
 
-    /// <summary>Canh bao / luu y ngay duoi o key (nha khong can key thi khong co).</summary>
+    /// <summary>Warning / note right below the key box (none for providers without a key).</summary>
     public string? KeyNote(UiLanguage language) => NeedsKey ? Strings.Get(language, $"Provider.{Id}.Note") : null;
 
-    /// <summary>Cau ghi cong nha do bat buoc giu nguyen van; WeatherAPI doi them loi mien tru.</summary>
+    /// <summary>Credit line that the provider requires word for word; WeatherAPI also requires a disclaimer.</summary>
     public string Credit(UiLanguage language) =>
         Id == ProviderCatalog.WeatherApi ? $"{Attribution} · {Strings.Get(language, "Provider.weatherapi.Disclaimer")}" : Attribution;
 }
@@ -46,14 +46,14 @@ public static class ProviderCatalog
     public const string Tomorrow = "tomorrow-io";
     public const string PirateWeather = "pirate-weather";
 
-    /// <summary>Tran cung tu dat cho OpenWeather: qua 1.000 luot/ngay la bi tinh tien.</summary>
+    /// <summary>Hard limit set by this app for OpenWeather: more than 1,000 calls/day is charged.</summary>
     public const int OpenWeatherDailyCap = 900;
 
     private static readonly ProviderInfo Met = new(MetNorway, "MET Norway", false, "https://api.met.no/weatherapi/",
         9, 48,
         "Data from MET Norway (CC BY 4.0)", "https://api.met.no/", Verified: true);
 
-    /// <summary>Cac nha nguoi dung chon duoc (MET Norway chi la du phong, khong co o day).</summary>
+    /// <summary>Providers the user can select (MET Norway is only the backup and not listed here).</summary>
     public static IReadOnlyList<ProviderInfo> Selectable { get; } =
     [
         new(OpenMeteo, "Open-Meteo", false, "https://api.open-meteo.com/v1/",
@@ -86,17 +86,17 @@ public static class ProviderCatalog
             DailyLimit: 10_000 / 31),
     ];
 
-    /// <summary>Danh sach cho trang Cai dat. includeUnverified chi bat o ban thu (PREVIEW_PROVIDERS).</summary>
+    /// <summary>List for the Settings page. includeUnverified is on only in preview builds (PREVIEW_PROVIDERS).</summary>
     public static IReadOnlyList<ProviderInfo> Available(bool includeUnverified) =>
         Selectable.Where(p => p.Verified || includeUnverified).ToList();
 
     public static bool IsSelectable(string id) => Selectable.Any(p => p.Id == id);
 
-    /// <summary>null (cache cu, truoc khi co nhieu nha) = Open-Meteo.</summary>
+    /// <summary>null (old cache, before there were several providers) = Open-Meteo.</summary>
     public static ProviderInfo Get(string? id) =>
         id == MetNorway ? Met : Selectable.FirstOrDefault(p => p.Id == (id ?? OpenMeteo)) ?? Selectable[0];
 
-    /// <summary>Du lieu nay co dung la cua nha dang chon (gom du phong cua no) khong? Khong -> can lay lai ngay.</summary>
+    /// <summary>Does this data belong to the selected provider (including its backup)? If not -> fetch again at once.</summary>
     public static bool Matches(string selected, string? dataProvider) =>
         (dataProvider ?? OpenMeteo) == selected || (selected == OpenMeteo && dataProvider == MetNorway);
 }

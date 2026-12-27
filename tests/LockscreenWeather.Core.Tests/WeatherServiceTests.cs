@@ -1,6 +1,6 @@
 namespace LockscreenWeather.Core.Tests;
 
-// Seam 1: WeatherService.RefreshAsync. HTTP gia tra response that da ghi; cache la file that trong thu muc tam.
+// Seam 1: WeatherService.RefreshAsync. Fake HTTP returns recorded real responses; the cache is real files in a temporary folder.
 public class WeatherServiceTests
 {
     private static readonly DateTimeOffset Now = DateTimeOffset.Parse("2026-12-22T12:46:00Z");
@@ -24,7 +24,7 @@ public class WeatherServiceTests
         Assert.Equal(15.7, r.Weather.Current.Temperature);
         Assert.Equal(15.3, r.Weather.Current.ApparentTemperature);
         Assert.Equal(3, r.Weather.Current.WeatherCode);
-        // 1797943500 = 2026-12-22 19:45 tai Bangkok (+07:00), tinh tay tu fixture.
+        // 1797943500 = 2026-12-22 19:45 in Bangkok (+07:00), computed by hand from the fixture.
         Assert.Equal(DateTimeOffset.Parse("2026-12-22T19:45:00+07:00"), r.Weather.Current.ObservedAt);
     }
 
@@ -49,7 +49,7 @@ public class WeatherServiceTests
         Assert.Contains("longitude=100.5014,139.6917,-74.006,151.2093", uri.Query);
         Assert.Equal(["bangkok", "tokyo", "newyork", "sydney"], results.Select(r => r.PlaceId));
         Assert.All(results, r => Assert.Equal(Freshness.Fresh, r.Freshness));
-        // Cung mot thoi diem 1797943500, gio dia phuong khac nhau (tinh tay).
+        // The same moment 1797943500, different local times (computed by hand).
         Assert.Equal(DateTimeOffset.Parse("2026-12-22T21:45:00+09:00"), results[1].Weather!.Current.ObservedAt);
         Assert.Equal(DateTimeOffset.Parse("2026-12-22T07:45:00-05:00"), results[2].Weather!.Current.ObservedAt);
         Assert.Equal(DateTimeOffset.Parse("2026-12-22T23:45:00+11:00"), results[3].Weather!.Current.ObservedAt);
@@ -65,7 +65,7 @@ public class WeatherServiceTests
 
         var w = (await service.RefreshAsync([Bangkok], TestMetrics.All))[0].Weather!;
 
-        // Gia tri lay tu fixture forecast-single.json.
+        // Values from the fixture forecast-single.json.
         Assert.Equal(80, w.Current.RelativeHumidity);
         Assert.Equal(8.1, w.Current.WindSpeedKmh);
         Assert.Equal(72, w.Current.WindDirectionDegrees);
@@ -193,7 +193,7 @@ public class WeatherServiceTests
     {
         using var dir = new TempDir();
         string notADirectory = Path.Combine(dir.Path, "la-file");
-        File.WriteAllText(notADirectory, "x"); // thu muc cache tro vao mot file -> ghi cache that bai
+        File.WriteAllText(notADirectory, "x"); // the cache folder points to a file -> writing the cache fails
         var http = new FakeHttpHandler().RespondWithFixture("forecast-single.json");
         var service = new WeatherService(new HttpClient(http), new JsonFileWeatherCache(notADirectory), new FixedTimeProvider(Now));
 
@@ -222,7 +222,7 @@ public class WeatherServiceTests
     [Fact]
     public async Task Unexpected_value_type_in_a_required_field_falls_back_instead_of_throwing()
     {
-        // Bien the cua fixture that: nhiet do (truong bat buoc) la chuoi.
+        // Variant of the real fixture: the temperature (required field) is a string.
         string body = Fixtures.Read("forecast-single.json").Replace("\"temperature_2m\":15.7", "\"temperature_2m\":\"15.7\"");
         Assert.Contains("\"15.7\"", body);
         using var dir = new TempDir();
@@ -236,7 +236,7 @@ public class WeatherServiceTests
         Assert.NotNull(r.Error);
     }
 
-    // --- chiu loi theo tung truong ---
+    // --- tolerating errors field by field ---
 
     private static async Task<PlaceWeatherResult> RefreshWithBodyAsync(string body)
     {
@@ -346,7 +346,7 @@ public class WeatherServiceTests
         Assert.Equal(RefreshFailure.Network, net.Failure);
     }
 
-    // --- danh sach bien dung theo thong so dang bat ---
+    // --- list of variables built from the metrics that are on ---
 
     private static async Task<string> QueryForAsync(IReadOnlyCollection<Metric> metrics)
     {
@@ -437,7 +437,7 @@ public class WeatherServiceTests
         Assert.Contains("forecast_days=2", q);
         Assert.Contains("forecast_hours=12", q);
         Assert.DoesNotContain("apikey", q, StringComparison.OrdinalIgnoreCase);
-        // 17 bien: bo precipitation_probability hien tai (the dung so cua ngay), them is_day (icon ngay/dem) -> van 17.
+        // 17 variables: without the current precipitation_probability (the card uses the value of the day), plus is_day (day/night icon) -> still 17.
         Assert.Equal(17, OpenMeteoVariables.For(TestMetrics.All).Count);
     }
 }

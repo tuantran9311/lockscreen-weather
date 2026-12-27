@@ -6,8 +6,8 @@ using static LockscreenWeather.Settings.L;
 namespace LockscreenWeather.Settings;
 
 /// <summary>
-/// vo NavigationView: THOI TIET, CHINH SUA WIDGET, CAI DAT.
-/// Mo app -> Thoi tiet; chua co dia diem -> Chinh sua widget. Doi ngon ngu -> dung lai ca 3 trang.
+/// NavigationView shell: WEATHER, EDIT WIDGETS, SETTINGS.
+/// Opening the app -> Weather; no places yet -> Edit widgets. Language changed -> all 3 pages are built again.
 /// </summary>
 internal sealed class MainWindow : Window
 {
@@ -39,20 +39,20 @@ internal sealed class MainWindow : Window
             IsBackButtonVisible = NavigationViewBackButtonVisible.Collapsed,
             PaneDisplayMode = NavigationViewPaneDisplayMode.Left,
             IsPaneOpen = false,
-            Language = L.Language.Info().Code, // chon dung kieu chu Han
+            Language = L.Language.Info().Code, // choose the right style of Chinese characters
         };
         nav.MenuItems.Add(weatherItem);
         nav.MenuItems.Add(editItem);
-        // Muc Cai dat co san cua WinUI theo ngon ngu Windows: dat lai theo ngon ngu app.
+        // The built-in Settings item of WinUI follows the language of Windows: set it to the language of the app.
         nav.Loaded += (_, _) => { if (nav.SettingsItem is NavigationViewItem item) item.Content = T("Settings.Title"); };
         nav.SelectionChanged += (_, e) =>
         {
             string? tag = e.IsSettingsSelected ? "settings" : (e.SelectedItem as NavigationViewItem)?.Tag as string;
             nav.Content = tag switch { "edit" => _edit, "settings" => _settings, _ => (UIElement)_weather };
             AppLog.Write($"page: {tag}");
-            // vao trang Thoi tiet -> nap lai config (thay dia diem vua Luu), hien ngay, tu lay neu cu;
-            // roi trang -> dung tu lam moi 30 phut.
-            // Vao Chinh sua widget -> doc lai trang thai (gom luot app hom nay vua tang o trang Thoi tiet).
+            // entering the Weather page -> reload the config (sees places just saved), show at once, fetch if old;
+            // leaving the page -> stop the 30-minute auto refresh.
+            // Entering Edit widgets -> read the status again (including today's app calls, which the Weather page has just increased).
             if (tag == "edit") { _weather.Deactivate(); _edit.RefreshSystem(); }
             else if (tag == "settings") { _weather.Deactivate(); _settings.Activate(); }
             else _weather.Activate();
@@ -60,7 +60,7 @@ internal sealed class MainWindow : Window
         _weather.SettingsRequested += () => nav.SelectedItem = nav.SettingsItem;
         _weather.EditRequested += () => nav.SelectedItem = editItem;
         _settings.ThemeChanged += ApplyTheme;
-        // Ra khoi su kien cua ComboBox truoc khi bo trang chua no.
+        // Leave the ComboBox event before removing the page that contains it.
         _settings.LanguageChanged += () => DispatcherQueue.TryEnqueue(() =>
         {
             _weather.Close();
@@ -68,7 +68,7 @@ internal sealed class MainWindow : Window
             Build(_edit, openSettings: true);
             ((FrameworkElement)Content).RequestedTheme = theme;
         });
-        // Nen dac theo giao dien: nen cua WinUI ban trong suot, thieu lop nay thi giao dien Sang bi xam/den.
+        // Solid background in the theme color: the WinUI background is semi-transparent, without this layer the Light theme becomes gray/black.
         var root = (Grid)Microsoft.UI.Xaml.Markup.XamlReader.Load(
             "<Grid xmlns=\"http://schemas.microsoft.com/winfx/2006/xaml/presentation\" Background=\"{ThemeResource SolidBackgroundFillColorBaseBrush}\" />");
         root.Children.Add(nav);

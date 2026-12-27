@@ -2,7 +2,7 @@ using System.Text.Json.Nodes;
 
 namespace LockscreenWeather.Core.Tests;
 
-// Seam 5: SmallCard -> JSON Adaptive Card ma host Widgets ve tren lock screen.
+// Seam 5: SmallCard -> Adaptive Card JSON that the Widgets host draws on the lock screen.
 public class WidgetCardTests
 {
     private static SmallCard Card(CardState state, string? freshness, params string[] details) =>
@@ -34,11 +34,11 @@ public class WidgetCardTests
         Assert.DoesNotContain("style", root.Select(kv => kv.Key));
     }
 
-    // Bo cuc lan 3:
-    //   [icon] [so to + "°C" nho]  |  cot phai can phai: trang thai (dam) / Cao·Thap / Mua
-    //   dong moc du lieu can giua o day the.
-    // nhieu instance dung chung DisplayName "Thoi tiet" o thanh tieu de host
-    // -> ten dia diem quay lai than the, la dong DAU cua cot phai (nho, dam), 1 dong, cat "...".
+    // Layout, round 3:
+    //   [icon] [large number + small "°C"]  |  right column, right-aligned: condition (bold) / High·Low / Rain
+    //   data time line centered at the bottom of the card.
+    // several instances share the DisplayName "Weather" in the title bar of the host
+    // -> the place name is back in the card body, as the FIRST line of the right column (small, bold), 1 line, cut with "...".
 
     private static JsonObject Row(SmallCard card) =>
         Assert.Single(Body(card).OfType<JsonObject>(), o => (string?)o["type"] == "ColumnSet");
@@ -50,7 +50,7 @@ public class WidgetCardTests
     {
         var card = Card(CardState.Fresh, "Cập nhật 19:46");
 
-        Assert.Single(Body(card)); // van 1 hang
+        Assert.Single(Body(card)); // still 1 row
         var name = TextBlocks(Columns(card)[^1]!).First();
         Assert.Equal("Tokyo", (string?)name["text"]);
         Assert.Equal("Small", (string?)name["size"]);
@@ -96,7 +96,7 @@ public class WidgetCardTests
             Assert.Equal("Right", (string?)l["horizontalAlignment"]);
             Assert.Equal(1, (int?)l["maxLines"]);
         });
-        // Trang thai: chu trang dam co thuong nhu mau Windows; cac muc: nho, mo.
+        // Condition: white bold text in normal size like the Windows sample; details: small, dimmed.
         Assert.Equal("Default", (string?)lines[1]["size"]);
         Assert.Equal("Bolder", (string?)lines[1]["weight"]);
         Assert.Null(lines[1]["isSubtle"]);
@@ -110,7 +110,7 @@ public class WidgetCardTests
     [Fact]
     public void Update_line_is_the_last_line_of_the_right_column_so_the_body_is_one_row()
     {
-        // Lan 5: bo dong "Cap nhat" rieng o day the -> chieu cao danh cho icon + nhiet do.
+        // Round 5: the separate "Updated" line at the bottom of the card was removed -> the height goes to icon + temperature.
         var card = Card(CardState.Fresh, "Cập nhật 22:46", "Cao 11° · Thấp 1°", "Mưa 2%");
 
         Assert.Single(Body(card));
@@ -143,7 +143,7 @@ public class WidgetCardTests
         var card = Card(CardState.Fresh, "Cập nhật 19:46") with { Condition = null };
 
         Assert.DoesNotContain(TextBlocks(Body(card)), t => (string?)t["text"] == "U ám");
-        Assert.Equal("Image", (string?)Columns(card)[0]!["items"]![0]!["type"]); // icon van con
+        Assert.Equal("Image", (string?)Columns(card)[0]!["items"]![0]!["type"]); // the icon is still there
     }
 
     [Theory]
@@ -187,9 +187,9 @@ public class WidgetCardTests
     {
         var card = Card(CardState.Fresh, "Cập nhật 19:46") with { Condition = "A \"B\" ${x}" };
 
-        // Host co the ap template Adaptive Card: "${" phai duoc vo hieu hoa.
+        // The host may apply the Adaptive Card template: "${" must be disabled.
         string json = WidgetCard.ToAdaptiveCardJson(card);
-        Assert.DoesNotContain("${", json, StringComparison.Ordinal); // so sanh culture bo qua U+2060
+        Assert.DoesNotContain("${", json, StringComparison.Ordinal); // culture-aware comparison ignores U+2060
         Assert.Contains(TextBlocks(Body(card)), t => ((string?)t["text"])!.StartsWith("A \"B\""));
     }
 

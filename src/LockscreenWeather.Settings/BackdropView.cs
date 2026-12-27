@@ -10,24 +10,24 @@ using Windows.UI;
 namespace LockscreenWeather.Settings;
 
 /// <summary>
-/// Nen man hinh Thoi tiet. Dung yen sau ScrollViewer cua trang.
-/// Moi lop: gradient doc -> hoa tiet -> lop phu den tu canh trai.
-/// Moi so lieu va hinh lay tu Core.BackdropStyles (co test); lop nay chi dung lai thanh XAML.
-/// Chuyen nen:
-/// - nen -> nen khac (doi dia diem / doi nhom): chuyen mo ~300 ms, lop moi hien dan TREN lop cu, xong moi bo lop cu.
-///   Giao dien trang van toi o ca hai dau nen chu luon doc duoc.
-/// - mac dinh &lt;-> nen: doi NGAY, cung luc trang doi giao dien - mo dan o day se de chu toi tren nen toi
-///   (hoac nguoc lai) trong luc chuyen khi Windows de giao dien sang.
-/// - Doi nen khi dang chuyen, hoac doi co cua so: ket thuc ngay lan chuyen dang chay roi moi lam tiep.
-/// Cung style -> khong dung lai.
+/// Backdrop of the Weather screen. Stays still behind the ScrollViewer of the page.
+/// Each layer: vertical gradient -> texture -> black scrim from the left edge.
+/// All numbers and shapes come from Core.BackdropStyles (tested); this class only turns them into XAML.
+/// Changing the backdrop:
+/// - backdrop -> other backdrop (place / group changed): cross-fade ~300 ms, the new layer fades in ON TOP of the old one, which is removed afterwards.
+///   The page keeps the dark theme at both ends, so the text is always readable.
+/// - default &lt;-> backdrop: changes AT ONCE, together with the theme of the page - a fade here would put dark text on a dark backdrop
+///   (or the reverse) during the change when Windows uses the light theme.
+/// - Backdrop changed during a fade, or window resized: the running fade is finished at once, then the change continues.
+/// Same style -> not rebuilt.
 /// </summary>
 public sealed class BackdropView : Grid
 {
     private static readonly TimeSpan Fade = TimeSpan.FromMilliseconds(300);
 
-    private Grid? _layer;          // lop dang hien (lop tren cung)
+    private Grid? _layer;          // layer on screen (the top one)
     private BackdropStyle? _style;
-    private Storyboard? _fading;   // lan chuyen mo dang chay (neu co)
+    private Storyboard? _fading;   // running fade (if any)
 
     public BackdropView()
     {
@@ -35,16 +35,16 @@ public sealed class BackdropView : Grid
         SizeChanged += (_, e) =>
         {
             Clip = new RectangleGeometry { Rect = new Rect(0, 0, e.NewSize.Width, e.NewSize.Height) };
-            // Doi co: bo lop cu dang mo (no van mang co cu), ve lai lop dang hien tai cho.
+            // Resized: drop the old layer that is fading (it still has the old size), redraw the current layer in place.
             FinishFade();
             if (_layer is not null && _style is not null) Redraw(_layer, _style, e.NewSize);
         };
     }
 
-    /// <summary>null -> nen mac dinh cua app.</summary>
+    /// <summary>null -> default backdrop of the app.</summary>
     public void Show(BackdropStyle? style)
     {
-        if (style == _style) return; // khong dung lai brush moi lan Render
+        if (style == _style) return; // do not build the brush again on every Render
         FinishFade();
         _style = style;
         var old = _layer;
@@ -68,7 +68,7 @@ public sealed class BackdropView : Grid
         sb.Children.Add(anim);
         sb.Completed += (_, _) =>
         {
-            if (_fading != sb) return; // da bi FinishFade ket thuc
+            if (_fading != sb) return; // already ended by FinishFade
             _fading = null;
             layer.Opacity = 1;
             Children.Remove(old);
@@ -77,7 +77,7 @@ public sealed class BackdropView : Grid
         sb.Begin();
     }
 
-    // Ket thuc ngay lan chuyen dang chay: chi con lop dang hien, mo hoan toan.
+    // Ends the running fade at once: only the current layer remains, at full opacity.
     private void FinishFade()
     {
         if (_fading is { } sb)

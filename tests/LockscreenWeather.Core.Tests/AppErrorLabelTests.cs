@@ -1,9 +1,9 @@
 namespace LockscreenWeather.Core.Tests;
 
 /// <summary>
-/// Sua nho sau loi bat ngo cua chinh app (ngoai le noi bo, khong phai loi
-/// mang/du lieu) mang nhan rieng "Lỗi app" va CO nut Thu lai. Cung quy tac trang thai dung chung (RefreshFailure.Classify)
-/// cho the widget va man hinh Thoi tiet.
+/// Small fix afterwards: an unexpected error of the app itself (internal exception, not a
+/// network/data error) has its own label "App error" and DOES have the Try again button. Same shared status rule (RefreshFailure.Classify)
+/// for the widget card and the Weather screen.
 /// </summary>
 public class AppErrorLabelTests
 {
@@ -40,7 +40,7 @@ public class AppErrorLabelTests
         Assert.Equal((ScreenStatus.AppError, "Lỗi app · dữ liệu 19:46"), (s.Status, s.StatusText));
         Assert.Equal("NullReferenceException", s.ErrorDetail);
         Assert.True(s.CanRetry);
-        Assert.NotNull(s.Current); // khong xoa trang
+        Assert.NotNull(s.Current); // the page does not go blank
         Assert.Equal(24, s.Hours.Count);
     }
 
@@ -58,7 +58,7 @@ public class AppErrorLabelTests
     [Fact]
     public async Task App_error_on_a_widget_cache_only_screen_keeps_the_widget_data()
     {
-        // Nhanh "chi co cache widget": loi app khi lay chi tiet khong duoc xoa trang noi dung dang hien.
+        // Branch "widget cache only": an app error while fetching details must not blank the content on screen.
         using var dir = new TempDir();
         var shown = await DetailParserTests.FetchFixture(dir, FetchedAt) with { Freshness = Freshness.Stored };
         var fail = new PlaceWeatherResult("bangkok", Freshness.NoData, null, null, "boom", RefreshFailure.AppError);

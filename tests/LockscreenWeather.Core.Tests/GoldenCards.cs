@@ -1,10 +1,10 @@
 namespace LockscreenWeather.Core.Tests;
 
 /// <summary>
-/// bo the co dinh de doi chieu JSON tung byte.
-/// Fixtures/card-golden-*.json duoc sinh tu WidgetCard O HEAD 2f8a6e8 (TRUOC khi them CardAppearance)
-/// bang mot cong cu tam ngoai repo bien dich chung file nay. KHONG sinh lai tu code moi:
-/// muc dich la chung minh ngoai hinh mac dinh cho ra dung JSON cu.
+/// fixed set of cards for comparing the JSON byte by byte.
+/// Fixtures/card-golden-*.json were generated from WidgetCard AS IT WAS BEFORE CardAppearance was added,
+/// by a temporary tool (not in this repository) that compiled this same file. Do NOT generate them again from newer code:
+/// their purpose is to prove that the default appearance produces exactly the old JSON.
 /// </summary>
 internal static class GoldenCards
 {
@@ -26,7 +26,7 @@ internal static class GoldenCards
 
     public static string FileName(string name) => $"card-golden-{name}.json";
 
-    /// <summary>Config v2 khong co appearance: AppConfig.Serialize() ghi ra dung Fixtures/config-golden-v3.json.</summary>
+    /// <summary>Config v2 without appearance: AppConfig.Serialize() writes exactly Fixtures/config-golden-v3.json.</summary>
     public const string ConfigV2 = """
     { "schemaVersion": 2, "refreshMinutes": 45, "places": [
         { "id": "tokyo", "displayName": "Tokyo", "latitude": 35.6895, "longitude": 139.6917, "timeZone": "Asia/Tokyo" },

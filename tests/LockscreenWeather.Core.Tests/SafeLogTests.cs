@@ -26,7 +26,7 @@ public class SafeLogTests
 
 public class DefaultConfigTests
 {
-    // File that dong trong goi: lan chay dau khong co dia diem nao.
+    // The real file shipped in the package: the first run has no places.
     [Fact]
     public void Shipped_default_config_has_no_places()
     {

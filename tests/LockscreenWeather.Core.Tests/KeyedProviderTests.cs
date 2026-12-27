@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace LockscreenWeather.Core.Tests;
 
-// Response viet tay theo tai lieu cua tung nha - CHUA ghi tu tai khoan that (xem Fixtures/README.md).
+// Responses written by hand from the documentation of each provider - NOT YET recorded with a real account (see Fixtures/README.md).
 public class KeyedProviderTests
 {
     internal const string Key = "FAKE-KEY-0123456789";
@@ -76,7 +76,7 @@ public class KeyedProviderTests
         return (Assert.Single(data).Weather, http);
     }
 
-    // Moi nha cung mo ta MOT thoi tiet -> sau khi quy doi don vi phai ra cung so.
+    // Every provider describes THE SAME weather -> after unit conversion the values must be equal.
     [Theory, MemberData(nameof(Ids))]
     public async Task Units_and_fields_are_normalised(string id)
     {
@@ -97,7 +97,7 @@ public class KeyedProviderTests
         Assert.Equal(DateTimeOffset.Parse("2026-12-27T06:49:00+09:00"), d.Sunrise);
         Assert.Equal(DateTimeOffset.Parse("2026-12-27T16:34:00+09:00"), d.Sunset);
 
-        var h = Assert.Single(w.Hourly); // gio da qua bi bo
+        var h = Assert.Single(w.Hourly); // past hours are dropped
         Assert.Equal((DateTimeOffset.Parse("2026-12-27T12:00:00+09:00"), 10.4, 40, 61), (h.Time, h.Temperature, h.PrecipitationProbability, h.WeatherCode));
     }
 
@@ -129,7 +129,7 @@ public class KeyedProviderTests
         });
     }
 
-    // Truong tuy chon thieu -> null, khong bia, khong lam hong ca the.
+    // Optional field missing -> null, nothing is made up, the rest of the card stays intact.
     [Theory, MemberData(nameof(Ids))]
     public async Task Missing_optional_fields_become_null(string id)
     {
@@ -166,7 +166,7 @@ public class KeyedProviderTests
         Assert.Empty(http.Sent);
     }
 
-    // Tung nha, moi nhanh loi: nhan dung, khong thu lai 4xx, va thong bao khong chua key du may chu nhac lai key.
+    // Each provider, every error branch: right label, no retry for 4xx, and the message does not contain the key even if the server repeats it.
     [Theory]
     [InlineData(ProviderCatalog.WeatherApi, 401, """{"error":{"code":2006,"message":"FAKE-KEY-0123456789"}}""", "không hợp lệ")]
     [InlineData(ProviderCatalog.WeatherApi, 403, """{"error":{"code":2007,"message":"quota"}}""", "Hết hạn mức")]
@@ -191,7 +191,7 @@ public class KeyedProviderTests
         Assert.Contains(reason, r.ErrorText!.In(UiLanguage.Vietnamese));
         Assert.DoesNotContain(Key, r.Error);
         Assert.All(Languages.All, l => Assert.DoesNotContain(Key, r.ErrorText.In(l.Language)));
-        Assert.Single(http.Sent); // khong thu lai, khong chuyen sang nguon khac
+        Assert.Single(http.Sent); // no retry, no change to another source
     }
 
     [Theory, MemberData(nameof(Ids))]
@@ -202,7 +202,7 @@ public class KeyedProviderTests
         var results = await factory.Service(id, Key, new JsonFileWeatherCache(dir.Path)).RefreshAsync([Tokyo, Tokyo with { Id = "b" }], []);
 
         Assert.All(results, r => Assert.Equal((Freshness.NoData, RefreshFailure.Network), (r.Freshness, r.Failure)));
-        Assert.Equal(2, http.Sent.Count); // 1 lan + 1 thu lai; dia diem thu 2 khong hoi nua
+        Assert.Equal(2, http.Sent.Count); // 1 try + 1 retry; the 2nd place is not asked any more
         Assert.All(http.Urls, u => Assert.StartsWith(ProviderCatalog.Get(id).ApiBase, u));
     }
 
@@ -261,7 +261,7 @@ public class KeyedProviderTests
 
 public class ConditionCodeTests
 {
-    // Moi ma trong tai lieu cua tung nha phai co nghia trong app; ma la -> khong doan.
+    // Every code in the documentation of each provider must have a meaning in the app; unknown code -> no guessing.
     [Fact]
     public void Every_documented_code_is_known()
     {

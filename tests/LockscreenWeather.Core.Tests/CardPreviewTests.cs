@@ -1,8 +1,8 @@
 namespace LockscreenWeather.Core.Tests;
 
-// xem truoc the = XAML mo phong doc tu CHINH JSON
-// cua formatter. Phan thuan (khong WinUI) nam trong Core: JSON -> mo hinh hien thi da anh xa
-// (Small/Default/ExtraLarge -> 12/14/28 px; Bolder -> SemiBold; mau -> khoa mau; isSubtle -> do mo 0,8).
+// card preview = XAML simulation read from THE VERY JSON
+// of the formatter. The pure part (without WinUI) is in Core: JSON -> mapped display model
+// (Small/Default/ExtraLarge -> 12/14/28 px; Bolder -> SemiBold; color -> color key; isSubtle -> opacity 0.8).
 public class CardPreviewParseTests
 {
     private static string Golden(string name) => Fixtures.Read(GoldenCards.FileName(name));
@@ -55,7 +55,7 @@ public class CardPreviewParseTests
     public void Spacing_maps_none_small_and_default()
     {
         var right = RightLines(CardPreview.Parse(Golden("fresh-c-condition-2details")));
-        Assert.Equal(CardPreview.DefaultSpacingPx, right[0].SpacingTop); // ten: khong dat spacing -> mac dinh
+        Assert.Equal(CardPreview.DefaultSpacingPx, right[0].SpacingTop); // name: spacing not set -> default
         Assert.All(right.Skip(1), l => Assert.Equal(0, l.SpacingTop)); // "None"
     }
 
@@ -92,8 +92,8 @@ public class CardPreviewParseTests
 
         var right = RightLines(card);
         Assert.Equal((CardPreview.SmallPx, PreviewColor.Accent), (right[1].Runs[0].FontSize, right[1].Runs[0].Color));
-        Assert.Equal(PreviewColor.Default, right[0].Runs[0].Color); // ten
-        Assert.All(right.Skip(2), l => Assert.Equal(PreviewColor.Default, l.Runs[0].Color)); // muc phu + moc
+        Assert.Equal(PreviewColor.Default, right[0].Runs[0].Color); // name
+        Assert.All(right.Skip(2), l => Assert.Equal(PreviewColor.Default, l.Runs[0].Color)); // details + time
     }
 
     [Fact]
@@ -103,7 +103,7 @@ public class CardPreviewParseTests
         var card = CardPreview.Parse(json);
         Assert.False(TemperatureRuns(card)[0].SemiBold);
         Assert.False(RightLines(card)[1].Runs[0].SemiBold);
-        Assert.True(RightLines(card)[0].Runs[0].SemiBold); // ten dia diem van dam
+        Assert.True(RightLines(card)[0].Runs[0].SemiBold); // the place name stays bold
     }
 
     public static TheoryData<string, PreviewColor, CardColor, CardTextSize, bool> AlertStatesUnderAllKnobs()
@@ -156,7 +156,7 @@ public class CardPreviewParseTests
         items.SelectMany(e => e is PreviewRow row ? row.Columns.SelectMany(c => Flatten(c.Items)).Prepend(e) : [e]);
 }
 
-// Nguon JSON cho xem truoc = DUNG duong cua provider; chua co cache -> du lieu mau dung san trong Core.
+// JSON source of the preview = EXACTLY the provider's path; no cache yet -> sample data built into Core.
 public class CardPreviewSourceTests
 {
     private static readonly DateTimeOffset Now = new(2026, 12, 24, 21, 0, 0, TimeSpan.FromHours(9));
@@ -177,7 +177,7 @@ public class CardPreviewSourceTests
         Assert.True(source.IsSample);
         Assert.Null(source.DataTime);
         var card = CardPreview.Parse(source.Json);
-        Assert.IsType<PreviewRow>(Assert.Single(card.Body)); // the that, khong phai the "chua co du lieu"
+        Assert.IsType<PreviewRow>(Assert.Single(card.Body)); // a real card, not the "no data yet" card
         Assert.Contains("Tokyo", source.Json);
     }
 
@@ -224,7 +224,7 @@ public class CardPreviewSourceTests
     }
 }
 
-// Dong trang thai gon cua man hinh CHINH SUA WIDGET.
+// Compact status line of the EDIT WIDGETS screen.
 public class EditStatusTests
 {
     [Fact]
@@ -243,8 +243,8 @@ public class EditStatusTests
 
 }
 
-// O mau cua buoc 3 dung CUNG khoa mau voi xem truoc: 1 anh xa duy nhat CardColor -> PreviewColor trong Core,
-// khop voi duong JSON (knob -> "color" -> Parse).
+// The color swatch of step 3 uses the SAME color key as the preview: 1 single mapping CardColor -> PreviewColor in Core,
+// matching the JSON path (knob -> "color" -> Parse).
 public class PreviewColorMapTests
 {
     [Theory]

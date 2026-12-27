@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 2 exe trong cung goi (dung chung LocalState): provider widget (App) + app quan ly WinUI 3 (Settings). -->
+<!-- 2 programs in the same package (they share LocalState): the widget provider (App) and the WinUI 3 management app (Settings). -->
 <Package
   xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
   xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
@@ -56,10 +56,10 @@
                 <Activation>
                   <CreateInstance ClassId="FCFF6F21-A0DE-4885-AC76-7AD38341775D" />
                 </Activation>
-                <!-- toi da 4 dia diem = 4 instance cua CUNG definition (AllowMultiple). DisplayName tinh, chung cho moi instance
-                     -> "Weather"; ten dia diem nam trong than the. Trung ten widget Weather cua Microsoft trong catalog Add widget:
-                     chap nhan, phan biet bang icon + ten provider "Lockscreen Weather". Chi size small.
-                     Tieng Anh co dinh: da thu ms-resource: o day tren may that (27/12/2026), host khong dich va widget bien mat khoi danh sach. -->
+                <!-- up to 4 places = 4 instances of the SAME definition (AllowMultiple). DisplayName is static and shared by all instances
+                     -> "Weather"; the place name is in the card body. It is the same name as Microsoft's Weather widget in the Add widget catalog:
+                     accepted, told apart by the icon and the provider name "Lockscreen Weather". Size small only.
+                     Fixed English: ms-resource: was tried here on a real PC (2026-12-27); the host did not translate it and the widget disappeared from the list. -->
                 <Definitions>
                   <Definition Id="LockscreenWeather_Place" DisplayName="Weather" Description="Weather for one place per widget. Choose places in the Lockscreen Weather app."
                     AllowMultiple="true" IsCustomizable="false">
@@ -86,7 +86,7 @@
         </uap3:Extension>
       </Extensions>
     </Application>
-    <!-- app quan ly dia diem / gan widget (WinUI 3), hien trong Start. -->
+    <!-- app for managing places / assigning widgets (WinUI 3), shown in Start. -->
     <Application Id="Settings" Executable="LockscreenWeather.Settings.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements DisplayName="Lockscreen Weather" Description="Weather on the Windows lock screen: places, look and settings"
         BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" />

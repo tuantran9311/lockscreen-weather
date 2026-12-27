@@ -1,6 +1,6 @@
 namespace LockscreenWeather.Core.Tests;
 
-// nguoi dung xep thu tu uu tien muc phu; 2 muc dau duoc hien, cac muc sau bi bao "khong du cho", khong am tham bo.
+// the user sets the priority order of the details; the first 2 are shown, the following ones are reported as "no room", not dropped silently.
 public class DetailPriorityTests
 {
     private static readonly DateTimeOffset FetchedAt = DateTimeOffset.Parse("2026-12-22T12:46:00Z");
@@ -57,7 +57,7 @@ public class DetailPriorityTests
     }
 }
 
-// uoc tinh luot/ngay theo cau hinh (Open-Meteo tinh request > 10 bien la nhieu luot, theo phan le).
+// estimate of calls/day from the config (Open-Meteo counts a request with > 10 variables as several calls, fractionally).
 public class QuotaEstimateTests
 {
     private static AppConfig Config(int places, IReadOnlyList<Metric> metrics, int minutes = 30) =>

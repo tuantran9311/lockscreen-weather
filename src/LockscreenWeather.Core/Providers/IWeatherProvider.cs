@@ -5,53 +5,53 @@ namespace LockscreenWeather.Core;
 
 public enum FetchKind
 {
-    /// <summary>The widget: hien tai + ngay.</summary>
+    /// <summary>Widget card: current + daily.</summary>
     Card,
-    /// <summary>Man hinh Thoi tiet: hien tai + gio + ngay.</summary>
+    /// <summary>Weather screen: current + hourly + daily.</summary>
     Detail,
-    /// <summary>Nut "Kiem tra key": 1 request nho nhat.</summary>
+    /// <summary>"Test key" button: 1 smallest possible request.</summary>
     KeyTest,
 }
 
-/// <summary>Metrics chi Open-Meteo dung (chon bien); nha khac luon tra du truong.</summary>
+/// <summary>Metrics is used by Open-Meteo only (to choose variables); other providers always return all fields.</summary>
 public sealed record WeatherRequest(FetchKind Kind, IReadOnlyCollection<Metric> Metrics)
 {
     public static WeatherRequest Detail { get; } = new(FetchKind.Detail, []);
     public static WeatherRequest KeyTest { get; } = new(FetchKind.KeyTest, []);
 }
 
-/// <summary>FetchedAt != null khi du lieu lay tu ban luu cua chinh nha do (MET: khong hoi lai trong 3 gio).</summary>
+/// <summary>FetchedAt != null when the data comes from the provider's own stored copy (MET: not asked again within 3 hours).</summary>
 public sealed record ProviderData(WeatherSnapshot Weather, DateTimeOffset? FetchedAt = null);
 
 /// <summary>
-/// 1 nha cung cap thoi tiet. Tra du lieu da quy ve °C, km/h, hPa, met, %, ma WMO noi bo.
-/// Truong nha do khong co -> null, khong tu suy ra. Loi -> ProviderApiException / HttpRequestException / JsonException.
+/// 1 weather provider. Returns data converted to °C, km/h, hPa, meters, %, internal WMO codes.
+/// Fields the provider does not have -> null, never inferred. Errors -> ProviderApiException / HttpRequestException / JsonException.
 /// </summary>
 public interface IWeatherProvider
 {
     ProviderInfo Info { get; }
 
-    /// <summary>So dia diem toi da trong 1 lan goi FetchAsync (Open-Meteo gop duoc, nha khac 1).</summary>
+    /// <summary>Maximum number of places in 1 call of FetchAsync (Open-Meteo can combine them, others 1).</summary>
     int MaxPlacesPerFetch { get; }
 
-    /// <summary>Tra dung 1 phan tu cho moi dia diem, cung thu tu.</summary>
+    /// <summary>Returns exactly 1 element per place, in the same order.</summary>
     Task<IReadOnlyList<ProviderData>> FetchAsync(IReadOnlyList<Place> places, WeatherRequest request, CancellationToken cancellationToken);
 }
 
 public enum RejectReason { Other, BadKey, MissingKey, QuotaExceeded, AppCapReached }
 
-/// <summary>Nha cung cap tu choi request (HTTP 4xx), hoac app khong gui (thieu key, cham tran tu dat).</summary>
+/// <summary>The provider rejected the request (HTTP 4xx), or the app did not send it (missing key, own limit reached).</summary>
 public class ProviderApiException(int statusCode, RejectReason kind, string message) : Exception(message)
 {
     public ProviderApiException(int statusCode, RejectReason kind, LocalText text) : this(statusCode, kind, text.ToString()) => Text = text;
 
-    /// <summary>null = Message la nguyen van cua may chu, khong dich.</summary>
+    /// <summary>null = Message is verbatim from the server, not translated.</summary>
     public LocalText? Text { get; }
 
     public int StatusCode { get; } = statusCode;
     public RejectReason Kind { get; } = kind;
 
-    /// <summary>Loi se lap lai voi moi dia diem -> khong hoi tiep cac dia diem con lai.</summary>
+    /// <summary>The error would repeat for every place -> the remaining places are not asked.</summary>
     public bool AffectsEveryPlace => Kind != RejectReason.Other;
 }
 
@@ -61,8 +61,8 @@ internal static class ProviderHttp
         ex is HttpRequestException || (ex is TaskCanceledException && !ct.IsCancellationRequested);
 
     /// <summary>
-    /// GET + toi da 1 lan thu lai cho loi tam thoi (mang, timeout, 5xx). 4xx la request sai -> khong thu lai.
-    /// newRequest chay lai o moi lan gui (noi dem luot / kiem tran).
+    /// GET + at most 1 retry for temporary errors (network, timeout, 5xx). 4xx is a wrong request -> no retry.
+    /// newRequest runs again for every send (this is where calls are counted / the limit is checked).
     /// </summary>
     public static async Task<string> GetAsync(
         HttpClient http, Func<HttpRequestMessage> newRequest, Func<int, string, ProviderApiException> reject, CancellationToken ct)
@@ -91,7 +91,7 @@ internal static class ProviderHttp
     public static string Coord(double value) => value.ToString(CultureInfo.InvariantCulture);
 }
 
-/// <summary>Doc JSON chiu loi tung truong: thieu / null / sai kieu -> null.</summary>
+/// <summary>Reads JSON and tolerates errors field by field: missing / null / wrong type -> null.</summary>
 internal static class JsonRead
 {
     public static JsonElement? Obj(this JsonElement? e, string name) =>
@@ -113,7 +113,7 @@ internal static class JsonRead
 
     public static int? Round(double? d) => d is { } x ? (int)Math.Round(x, MidpointRounding.AwayFromZero) : null;
 
-    /// <summary>0..1 -> phan tram.</summary>
+    /// <summary>0..1 -> percent.</summary>
     public static int? Percent(double? fraction) => Round(fraction * 100);
 
     public static double Must(double? value, string name) => value ?? throw new JsonException($"Missing required field '{name}'.");
@@ -123,7 +123,7 @@ internal static class JsonRead
     public static DateTimeOffset? Time(this JsonElement? e, string name) =>
         DateTimeOffset.TryParse(e.Str(name), CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal, out var t) ? t : null;
 
-    /// <summary>Mui gio bat buoc phai tim thay: sai mui gio la sai ngay cua ca du bao.</summary>
+    /// <summary>The time zone must be found: a wrong time zone means wrong days in the whole forecast.</summary>
     public static PlaceZone Zone(string? id, DateTimeOffset at, double? offsetSeconds = null)
     {
         if (id is { Length: > 0 } && TimeZoneInfo.TryFindSystemTimeZoneById(id, out var tz))

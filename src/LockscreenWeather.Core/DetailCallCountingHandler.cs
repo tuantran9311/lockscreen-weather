@@ -3,11 +3,11 @@ using System.Globalization;
 namespace LockscreenWeather.Core;
 
 /// <summary>
-/// Dem luot goi Open-Meteo cua APP o TANG HTTP: MOI request that di qua handler
-/// nay (ke ca lan thu lai ben trong WeatherService va request bi 4xx/5xx/timeout/loi mang) cong
-/// AppQuota.CallsPerDetailRequest vao DailyCallCounter TRUOC khi gui, roi ghi 1 dong log kem tong moi
-/// -> dong log va app-calls.json doi chieu duoc tung dong. Chi dung cho HttpClient cua man hinh Thoi tiet
-/// (request chi tiet); geocoding KHONG dem.
+/// Counts the Open-Meteo calls of the APP at the HTTP LAYER: EVERY real request that passes through this
+/// handler (including the retry inside WeatherService and requests that end in 4xx/5xx/timeout/network error) adds
+/// AppQuota.CallsPerDetailRequest to DailyCallCounter BEFORE it is sent, then writes 1 log line with the new total
+/// -> log lines and app-calls.json can be compared line by line. Used only for the HttpClient of the Weather screen
+/// (detail requests); geocoding is NOT counted.
 /// </summary>
 public sealed class DetailCallCountingHandler(DailyCallCounter counter, Action<string> log, HttpMessageHandler inner)
     : DelegatingHandler(inner)
@@ -16,9 +16,9 @@ public sealed class DetailCallCountingHandler(DailyCallCounter counter, Action<s
 
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
-        // Nguoi goi da huy truoc khi gui -> khong co request nao di, khong dem.
+        // The caller cancelled before sending -> no request goes out, nothing is counted.
         cancellationToken.ThrowIfCancellationRequested();
-        // Open-Meteo tinh theo so bien; nha khac moi request = 1 luot.
+        // Open-Meteo counts by number of variables; for other providers each request = 1 call.
         double calls = request.RequestUri?.Host == "api.open-meteo.com" ? AppQuota.CallsPerDetailRequest : 1;
         double total = counter.Add(calls);
         int n = Interlocked.Increment(ref _sequence);

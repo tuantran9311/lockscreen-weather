@@ -2,7 +2,7 @@ using System.Net;
 
 namespace LockscreenWeather.Core.Tests;
 
-/// <summary>Tra loi theo request; ghi lai URL + header da gui.</summary>
+/// <summary>Answers per request; records the URL + headers that were sent.</summary>
 internal sealed class RouteHandler(Func<HttpRequestMessage, HttpResponseMessage> respond) : HttpMessageHandler
 {
     public List<HttpRequestMessage> Sent { get; } = [];

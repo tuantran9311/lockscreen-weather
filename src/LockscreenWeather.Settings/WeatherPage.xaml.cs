@@ -9,12 +9,12 @@ using static LockscreenWeather.Settings.L;
 namespace LockscreenWeather.Settings;
 
 /// <summary>
-/// Man hinh THOI TIET.
-/// - Hien ngay: cache chi tiet, chua co thi cache widget (CHI DOC) - Core.WeatherScreenSource.Initial.
-/// - Tu lay (1 dia diem/request) khi cache chi tiet cu hon 15 phut; Lam moi khoa 60 giay; trang dang hien thi tu
-///   lam moi moi 30 phut - Core.DetailFetchPolicy.
-/// - Lay that bai KHONG xoa trang noi dung dang hien (WeatherScreenSource.AfterFetch), chi them InfoBar.
-/// - App chi goi FetchDetailAsync (khong RefreshAsync); moi request HTTP that duoc dem o handler DetailCallCountingHandler.
+/// WEATHER screen.
+/// - Shown at once: detail cache, or the widget cache if there is none (READ ONLY) - Core.WeatherScreenSource.Initial.
+/// - Fetches by itself (1 place/request) when the detail cache is older than 15 minutes; Refresh is locked for 60 seconds; the page on screen
+///   refreshes by itself every 30 minutes - Core.DetailFetchPolicy.
+/// - A failed fetch does NOT blank the content on screen (WeatherScreenSource.AfterFetch), it only adds an InfoBar.
+/// - The app only calls FetchDetailAsync (never RefreshAsync); every real HTTP request is counted in the handler DetailCallCountingHandler.
 /// </summary>
 public sealed partial class WeatherPage : UserControl
 {
@@ -30,16 +30,16 @@ public sealed partial class WeatherPage : UserControl
     private AppConfig _config = AppConfig.Empty;
     private PlaceConfig? _current;
     private PlaceWeatherResult? _shown;
-    private CancellationTokenSource? _fetch; // lan lay dang chay (cua _current); doi dia diem -> huy
+    private CancellationTokenSource? _fetch; // running fetch (of _current); place changed -> cancelled
     private bool _syncingBar;
-    private bool _backdropOn;            // dang hien nen -> trang toi + chu phu >= 0.85
+    private bool _backdropOn;            // a backdrop is on screen -> dark page + secondary text >= 0.85
     private string? _loggedBackdrop;
-    private readonly List<(TextBlock Text, double Original)> _subtle; // chu phu XAML + do mo goc doc tu XAML
+    private readonly List<(TextBlock Text, double Original)> _subtle; // secondary text in XAML + original opacity read from XAML
 
-    /// <summary>Nut "Mở Chỉnh sửa widget" o man trong.</summary>
+    /// <summary>Button "Open Edit widgets" on the empty screen.</summary>
     internal event Action? EditRequested;
 
-    /// <summary>Nut "Mở Cài đặt" khi nguon dang chon chua co key.</summary>
+    /// <summary>Button "Open Settings" when the selected source has no key yet.</summary>
     internal event Action? SettingsRequested;
 
     public WeatherPage()
@@ -53,15 +53,15 @@ public sealed partial class WeatherPage : UserControl
         NoDataSettingsButton.Content = T("Weather.OpenSettings");
         ChipHeader.Text = T("Weather.Details");
         SunHeader.Text = T("Weather.Sun");
-        // Do mo goc lay tu XAML 1 lan.
+        // Original opacity is read from XAML once.
         _subtle = new[] { UpdatedText, RefreshNote, CurrentSummary, ChipNote, HourNote, DayNote, Attribution }
             .Select(t => (t, t.Opacity)).ToList();
         _service = NewService();
 
         _timer = DispatcherQueue.GetForCurrentThread().CreateTimer();
         _timer.Interval = DetailFetchPolicy.AutoRefreshWhileOpen;
-        // Trang dang hien: lam moi dia diem dang xem moi 30 phut - khong qua nguong 15 phut,
-        // de nhip that dung 30 phut.
+        // Page on screen: refresh the viewed place every 30 minutes - not through the 15-minute threshold,
+        // so that the real rhythm is exactly 30 minutes.
         _timer.Tick += (_, _) => { if (_current is { } p) _ = FetchAsync(p, "30-minutes"); };
 
         PlaceBar.SelectionChanged += (_, _) =>
@@ -70,31 +70,31 @@ public sealed partial class WeatherPage : UserControl
             if (Places.FirstOrDefault(p => p.Id == id) is { } place) Show(place);
         };
         RefreshButton.Click += (_, _) => Manual("refresh");
-        // Thu lai (sau loi) khong bi khoa 60 giay cua Lam moi - khoa chi chong bam dup Lam moi;
-        // dang lay thi bam them khong gui request (FetchAsync).
+        // Try again (after an error) is not affected by the 60-second lock of Refresh - the lock only prevents double clicks on Refresh;
+        // during a fetch, further clicks send no request (FetchAsync).
         RetryButton.Click += (_, _) => { if (_current is { } p) _ = FetchAsync(p, "retry"); };
         NoDataRetryButton.Click += (_, _) => { if (_current is { } p) _ = FetchAsync(p, "retry"); };
         NoDataSettingsButton.Click += (_, _) => SettingsRequested?.Invoke();
         GoEditButton.Click += (_, _) => EditRequested?.Invoke();
     }
 
-    // Cache truyen o day chi dung cho RefreshAsync (app KHONG goi): dua cache chi tiet de du co goi nham
-    // cung khong bao gio ghi vao cache widget cua provider.
+    // The cache passed here is used only by RefreshAsync (which the app does NOT call): the detail cache is passed so that even a call by mistake
+    // never writes to the widget cache of the provider.
     private WeatherService NewService() => AppProviders.Factory.Service(_source.Provider, _source.Key, _detailCache);
 
     private void UseSource(string provider)
     {
         var source = (provider, AppProviders.Factory.SavedKey(provider));
         if (source == _source) return;
-        CancelFetch(); // ket qua cua nguon cu khong duoc de len nguon moi
+        CancelFetch(); // a result of the old source must not overwrite the new source
         _source = source;
         _service = NewService();
         _sourceChanged = true;
     }
 
-    // ---- Vong doi: MainWindow goi khi vao / roi trang ----
+    // ---- Lifecycle: MainWindow calls these when entering / leaving the page ----
 
-    /// <summary>Vao trang: nap lai config.json (thay dia diem vua Luu ben Chinh sua widget), hien ngay, tu lay neu cu.</summary>
+    /// <summary>Entering the page: reloads config.json (sees places just saved in Edit widgets), shows at once, fetches if old.</summary>
     internal void Activate()
     {
         LoadConfig();
@@ -114,18 +114,18 @@ public sealed partial class WeatherPage : UserControl
             CancelFetch();
             _current = null;
             _timer.Stop();
-            ApplyBackdrop(null); // chua co dia diem -> nen mac dinh
+            ApplyBackdrop(null); // no places yet -> default backdrop
             return;
         }
-        // Mo app -> o 0; quay lai trang -> giu dia diem dang xem neu con.
+        // Opening the app -> slot 0; returning to the page -> keep the viewed place if it still exists.
         Show(Places.FirstOrDefault(p => p.Id == _current?.Id) ?? Places[0]);
         _timer.Start();
     }
 
-    /// <summary>Roi trang: dung tu lam moi 30 phut (chi lam moi khi trang dang hien).</summary>
+    /// <summary>Leaving the page: stops the 30-minute auto refresh (refreshes only while the page is on screen).</summary>
     internal void Deactivate() => _timer.Stop();
 
-    /// <summary>Bo han trang nay (doi ngon ngu): khong de lan lay dang chay ghi tiep.</summary>
+    /// <summary>Discards this page for good (language changed): a running fetch must not write anything more.</summary>
     internal void Close()
     {
         Deactivate();
@@ -140,10 +140,10 @@ public sealed partial class WeatherPage : UserControl
         AppLog.Write(config is null ? $"weather: config not loaded ({SafeLog.WithoutQuoted(error?.ToString() ?? "no config.json")})" : $"weather: {Places.Count} places");
     }
 
-    // Log chi ghi so o: ten va id dia diem la du lieu ca nhan cua nguoi dung.
+    // The log contains only the slot number: names and ids of places are personal data of the user.
     private string Slot(PlaceConfig place) => "slot" + Places.ToList().FindIndex(p => p.Id == place.Id);
 
-    // ---- Chuyen dia diem / lay du lieu ----
+    // ---- Change place / fetch data ----
 
     private void Show(PlaceConfig place)
     {
@@ -154,7 +154,7 @@ public sealed partial class WeatherPage : UserControl
         finally { _syncingBar = false; }
         if (!same)
         {
-            CancelFetch(); // ket qua tre cua dia diem cu khong duoc de len dia diem moi
+            CancelFetch(); // a late result of the old place must not overwrite the new place
             _shown = WeatherScreenSource.Initial(place.Id, _detailCache, _widgetCache);
             RefreshNote.Visibility = Visibility.Collapsed;
             AppLog.Write($"weather: show {Slot(place)} data={_shown.Freshness}");
@@ -174,7 +174,7 @@ public sealed partial class WeatherPage : UserControl
     private void Manual(string reason)
     {
         if (_current is not { } place) return;
-        if (_fetch is not null) return; // dang lay: bam them khong gui request moi
+        if (_fetch is not null) return; // fetching: further clicks send no new request
         if (!_policy.TryBeginManualRefresh(place.Id))
         {
             RefreshNote.Text = WeatherScreenText.ManualRefreshLocked(L.Language);
@@ -205,12 +205,12 @@ public sealed partial class WeatherPage : UserControl
         }
         catch (Exception ex)
         {
-            // Goi kieu fire-and-forget: loi ngoai danh sach cua WeatherService (hoac loi ve) khong duoc mat am tham.
-            // Ghi log + giu noi dung dang hien, InfoBar bao loi.
+            // Called fire-and-forget: errors outside the list of WeatherService (or drawing errors) must not be lost silently.
+            // Log + keep the content on screen, the InfoBar reports the error.
             AppLog.Write($"weather: UNEXPECTED ERROR {Slot(place)}: {ex}");
             if (!mine.IsCancellationRequested && _current?.Id == place.Id && _shown is not null)
                 _shown = WeatherScreenSource.AfterFetch(
-                    // Nhan rieng "Lỗi app" + Thu lai.
+                    // Separate label "App error" + Try again.
                     new PlaceWeatherResult(place.Id, Freshness.NoData, null, null, ex.Message, RefreshFailure.AppError), _shown);
         }
         finally
@@ -237,9 +237,9 @@ public sealed partial class WeatherPage : UserControl
         f?.Cancel();
     }
 
-    // ---- Nen theo trang thai ----
+    // ---- Backdrop by condition ----
 
-    // Chon nen da tinh o Core: khong du lieu / ma la -> nen mac dinh, theme he thong.
+    // The choice of the backdrop is made in Core: no data / unknown code -> default backdrop, system theme.
     private void ApplyBackdrop(Backdrop? backdrop)
     {
         var style = backdrop is null ? null : BackdropStyles.For(backdrop);
@@ -257,22 +257,22 @@ public sealed partial class WeatherPage : UserControl
         }
     }
 
-    // R2: chu phu nang len >= 0.85 khi co nen. Render goi ApplyBackdrop TRUOC khi dung hang chip/gio/ngay.
+    // R2: secondary text is raised to >= 0.85 with a backdrop. Render calls ApplyBackdrop BEFORE building the chip/hour/day rows.
     private double SubtleOpacity(double original) => BackdropStyles.TextOpacity(original, _backdropOn);
 
-    // Chu phu cua hang chip/gio/ngay dung bang code: cung do mo goc voi XAML (resource SubtleText).
+    // Secondary text of the chip/hour/day rows built in code: same original opacity as XAML (resource SubtleText).
     private double RowSubtle => SubtleOpacity((double)Resources["SubtleText"]);
 
-    // ---- Ve: chi gan chuoi tu WeatherScreen ----
+    // ---- Drawing: only assigns texts from WeatherScreen ----
 
     private void Render()
     {
         if (_current is null || _shown is null) return;
         bool loading = _fetch is not null;
         var s = WeatherScreenModel.Build(_shown, _current,
-            // Chu cua man hinh theo ngon ngu app, khong theo ngon ngu rieng cua the.
+            // Texts of the screen follow the language of the app, not the separate language of the card.
             _config.DisplayFor(_current, L.System) with { Language = L.Language }, DateTimeOffset.Now, _config.RefreshInterval);
-        // Truoc khi dung hang chip/gio/ngay: do mo chu phu phu thuoc co nen hay khong.
+        // Before building the chip/hour/day rows: the opacity of secondary text depends on whether there is a backdrop.
         bool hasData = s.Status != ScreenStatus.NoData;
         ApplyBackdrop(hasData ? WeatherBackdrop.For(_shown) : null);
 
@@ -285,7 +285,7 @@ public sealed partial class WeatherPage : UserControl
             StatusBar.Severity = s.Status is ScreenStatus.DataError or ScreenStatus.AppError ? InfoBarSeverity.Error : InfoBarSeverity.Warning;
             StatusBar.Title = s.StatusText ?? "";
             StatusBar.Message = s.ErrorDetail ?? "";
-            // Thu lai chi cho loi mang/timeout/5xx; loi du lieu/4xx an (bam lai ton 2,3 luot ma van loi).
+            // Try again only for network errors/timeout/5xx; hidden for data errors/4xx (another try costs 2.3 calls and fails again).
             RetryButton.Visibility = s.CanRetry ? Visibility.Visible : Visibility.Collapsed;
         }
 
@@ -315,7 +315,7 @@ public sealed partial class WeatherPage : UserControl
         SunText.Text = s.Sun is { } sun ? WeatherScreenText.SunLine(L.Language, sun) : WeatherScreenText.Loading(L.Language);
     }
 
-    // Ghi cong theo nguon cua DU LIEU dang hien, khong theo nguon dang chon.
+    // Credit follows the source of the DATA on screen, not the selected source.
     private void RenderAttribution(string? provider)
     {
         var info = ProviderCatalog.Get(provider);
@@ -325,7 +325,7 @@ public sealed partial class WeatherPage : UserControl
         Attribution.Inlines.Add(link);
     }
 
-    // Phan co du lieu -> hien; chua co nhung dang lay -> dang tai; con lai -> an (khong bia).
+    // Part has data -> shown; none yet but fetching -> loading; otherwise -> hidden (nothing is made up).
     private static void Section(FrameworkElement section, TextBlock? note, int count, bool loading, bool noData)
     {
         section.Visibility = !noData && (count > 0 || loading) ? Visibility.Visible : Visibility.Collapsed;
@@ -338,7 +338,7 @@ public sealed partial class WeatherPage : UserControl
     {
         CurrentBlock.Visibility = c is null ? Visibility.Collapsed : Visibility.Visible;
         if (c is null) return;
-        // Ngay/dem cung nguon voi nen (is_day -> moc/lan cua dia diem), de icon va nen khong lech.
+        // Day/night from the same source as the backdrop (is_day -> sunrise/sunset of the place), so that icon and backdrop agree.
         bool? isDay = WeatherBackdrop.IconIsDay(_shown?.Weather, c.IsDay);
         CurrentIcon.Source = UiKit.Icon(WeatherIcons.ImageFor(c.WeatherCode, isDay));
         CurrentNumber.Text = c.Number;
@@ -347,7 +347,7 @@ public sealed partial class WeatherPage : UserControl
         CurrentSummary.Text = c.Summary ?? "";
     }
 
-    // Style theo theme cua trang (XAML), khong lay Application.Current.Resources (theme ung dung).
+    // Style by the theme of the page (XAML), not from Application.Current.Resources (application theme).
     private Border Card(UIElement child, Thickness padding) => new()
     {
         Child = child,
@@ -402,7 +402,7 @@ public sealed partial class WeatherPage : UserControl
         }
     }
 
-    // Thanh khoang nhiet: vi tri thap/cao (0..1) so voi min/max moi ngay dang hien; thieu cao/thap -> chi ve nen.
+    // Temperature range bar: position of low/high (0..1) relative to the min/max of all days on screen; high/low missing -> only the track is drawn.
     private FrameworkElement RangeBar(double? start, double? end)
     {
         var track = new Grid { Height = 6, VerticalAlignment = VerticalAlignment.Center, CornerRadius = new CornerRadius(3),

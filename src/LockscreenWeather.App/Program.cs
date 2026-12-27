@@ -3,8 +3,8 @@ using System.Runtime.InteropServices;
 
 namespace LockscreenWeather.App;
 
-// COM local server cho widget provider. Host Widgets kich hoat exe voi tham so
-// -RegisterProcessAsComServer (khai bao trong AppxManifest.xml).
+// COM local server for the widget provider. The Widgets host starts the exe with the argument
+// -RegisterProcessAsComServer (declared in AppxManifest.xml).
 internal static class Program
 {
     private const uint CLSCTX_LOCAL_SERVER = 0x4;
@@ -86,14 +86,14 @@ internal sealed class WidgetProviderFactory<T> : IClassFactory
     public int LockServer(bool fLock) => 0;
 }
 
-/// <summary>Log trong LocalState cua goi (refresh-log.txt) - dung de do chu ky lam moi thuc te o nghiem thu.</summary>
+/// <summary>Log in the package's LocalState (refresh-log.txt) - used to measure the real refresh interval in acceptance tests.</summary>
 internal static class Log
 {
     private static readonly object Gate = new();
 
     public static string Folder { get; } = ResolveFolder();
 
-    /// <summary>"0.9.0.0" cua goi; chay ngoai goi -> "0".</summary>
+    /// <summary>"0.9.0.0" of the package; running outside a package -> "0".</summary>
     public static string AppVersion { get; } = ResolveVersion();
 
     private static string ResolveVersion()
@@ -124,7 +124,7 @@ internal static class Log
     }
 
     private static readonly string FilePath = Path.Combine(Folder, "refresh-log.txt");
-    private const long MaxBytes = 1_000_000; // qua 1 MB -> doi ten thanh refresh-log.1.txt (giu 1 ban cu)
+    private const long MaxBytes = 1_000_000; // over 1 MB -> renamed to refresh-log.1.txt (1 old file is kept)
 
     public static void Write(string message)
     {
@@ -140,7 +140,7 @@ internal static class Log
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            // Log hong khong duoc lam sap provider (ke ca trong ctor khi COM kich hoat).
+            // A broken log must not crash the provider (not even in the ctor when COM activates it).
         }
     }
 }

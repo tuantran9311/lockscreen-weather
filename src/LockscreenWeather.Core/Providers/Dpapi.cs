@@ -5,7 +5,7 @@ using System.Security.Cryptography;
 
 namespace LockscreenWeather.Core;
 
-/// <summary>DPAPI pham vi tai khoan Windows hien tai (crypt32.dll). Chep file sang may / tai khoan khac thi khong giai ma duoc.</summary>
+/// <summary>DPAPI in the scope of the current Windows account (crypt32.dll). A file copied to another PC / account cannot be decrypted.</summary>
 [SupportedOSPlatform("windows")]
 internal static class Dpapi
 {
@@ -43,7 +43,7 @@ internal static class Dpapi
             if (!ok) throw new CryptographicException(new Win32Exception(Marshal.GetLastPInvokeError()).Message);
             var result = new byte[output.Size];
             Marshal.Copy(output.Data, result, 0, output.Size);
-            Marshal.Copy(new byte[output.Size], 0, output.Data, output.Size); // xoa ban ro truoc khi tra bo nho
+            Marshal.Copy(new byte[output.Size], 0, output.Data, output.Size); // erase the plain text before the memory is released
             LocalFree(output.Data);
             return result;
         }

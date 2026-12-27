@@ -1,6 +1,6 @@
 namespace LockscreenWeather.Core.Tests;
 
-// moi chuoi man hinh Thoi tiet nam o Core, co test; UI chi gan.
+// all texts of the Weather screen are in Core and tested; the UI only assigns them.
 public class WeatherScreenTextTests
 {
     private static readonly DateTimeOffset FetchedAt = DateTimeOffset.Parse("2026-12-24T10:35:00Z"); // 17:35 Bangkok

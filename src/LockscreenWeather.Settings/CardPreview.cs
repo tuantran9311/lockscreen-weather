@@ -10,9 +10,9 @@ using static LockscreenWeather.Settings.UiKit;
 namespace LockscreenWeather.Settings;
 
 /// <summary>
-/// XEM TRUOC THE: XAML mo phong ve tu CHINH JSON the cua formatter
-/// Cache widget chi DOC. Luon ghi ro la mo phong.
-/// Cap nhat ngay khi chinh (khong can luu).
+/// CARD PREVIEW: XAML simulation drawn from THE VERY card JSON of the formatter
+/// The widget cache is READ only. It always says clearly that it is a simulation.
+/// Updates at once while editing (no need to save).
 /// </summary>
 internal sealed class CardPreviewPanel : StackPanel
 {
@@ -73,7 +73,7 @@ internal sealed class CardPreviewPanel : StackPanel
         }
     }
 
-    // ---- Anh xa mo hinh -> XAML ----
+    // ---- Mapping model -> XAML ----
 
     private static UIElement Build(PreviewCard card) => Stack(card.Body);
 
@@ -121,7 +121,7 @@ internal sealed class CardPreviewPanel : StackPanel
             TextWrapping = text.Wrap ? TextWrapping.Wrap : TextWrapping.NoWrap,
             TextTrimming = TextTrimming.CharacterEllipsis,
             MaxLines = text.MaxLines ?? 0,
-            // Dong co so lon: can theo dong chu (so to + "°C" nho tren cung duong chan chu nhu host).
+            // Line with a large font size: aligned by text line (large number + small "°C" on the same baseline, like the host).
             LineStackingStrategy = LineStackingStrategy.MaxHeight,
         };
         foreach (var r in text.Runs)

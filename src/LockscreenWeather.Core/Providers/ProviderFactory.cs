@@ -3,12 +3,12 @@ using System.Runtime.Versioning;
 namespace LockscreenWeather.Core;
 
 /// <summary>
-/// Dung provider + du phong cho ca 2 tien trinh. plain: Open-Meteo / MET. keyed: nha can key - handler cua no PHAI tat tu
-/// chuyen huong (key khong duoc di theo sang may chu khac); CreateHandlers dung san dung cau hinh.
+/// Builds provider + backup for both processes. plain: Open-Meteo / MET. keyed: providers that need a key - its handler MUST have
+/// redirects turned off (the key must not follow to another server); CreateHandlers builds the right configuration.
 /// </summary>
 public sealed class ProviderFactory(HttpClient plain, HttpClient keyed, string stateFolder, TimeProvider time, string? userAgent)
 {
-    /// <summary>Tao 2 HttpClient voi cung lop boc (log / dem luot).</summary>
+    /// <summary>Creates 2 HttpClients with the same wrapper (log / call counting).</summary>
     public static ProviderFactory Create(Func<HttpMessageHandler, HttpMessageHandler> wrap, string stateFolder, TimeProvider time, string version)
     {
         HttpClient Client(bool redirect) =>
@@ -27,7 +27,7 @@ public sealed class ProviderFactory(HttpClient plain, HttpClient keyed, string s
         _ => new OpenMeteoProvider(plain),
     };
 
-    /// <summary>Chi Open-Meteo co du phong: nha BYOK loi thi nguoi dung phai thay loi, khong am tham doi nguon.</summary>
+    /// <summary>Only Open-Meteo has a backup: when a BYOK provider fails, the user must see the error; the source is not changed silently.</summary>
     public IWeatherProvider? Fallback(string id) =>
         id == ProviderCatalog.OpenMeteo && userAgent is not null
             ? new MetNorwayProvider(plain, userAgent, Path.Combine(stateFolder, "cache-met"), time)
@@ -35,12 +35,12 @@ public sealed class ProviderFactory(HttpClient plain, HttpClient keyed, string s
 
     public WeatherService Service(string id, string? key, JsonFileWeatherCache cache) => new(Provider(id, key), Fallback(id), cache, time);
 
-    /// <summary>Key dang luu cua nha dang chon (null neu khong can / chua nhap).</summary>
+    /// <summary>Stored key of the selected provider (null if not needed / not entered).</summary>
     [SupportedOSPlatform("windows")]
     public string? SavedKey(string id) =>
         ProviderCatalog.Get(id).NeedsKey ? new ProviderKeyStore(Path.Combine(stateFolder, ProviderKeyStore.FileName)).Get(id) : null;
 
-    /// <summary>Nut "Kiem tra key": null = dung duoc, con lai = ly do (khong bao gio chua key).</summary>
+    /// <summary>"Test key" button: null = works, otherwise the reason (never contains the key).</summary>
     public async Task<LocalText?> TestKeyAsync(string id, string key, Place place, CancellationToken ct = default)
     {
         try

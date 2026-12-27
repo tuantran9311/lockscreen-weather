@@ -3,14 +3,14 @@ using System.Runtime.InteropServices;
 namespace LockscreenWeather.App;
 
 /// <summary>
-/// Cua so an de Windows bao provider dong. Khi nang cap/go goi (va khi dang xuat), Windows gui
-/// WM_QUERYENDSESSION + WM_ENDSESSION toi cac cua so cap cao nhat cua tien trinh. Provider khong co cua so nao
-/// (cua so an cua COM la message-only, khong nhan duoc) nen Windows doi ~34 giay, ghi AppHang roi buoc dung.
-/// Phai la cua so cap cao nhat: KHONG doi sang HWND_MESSAGE.
+/// Hidden window through which Windows tells the provider to close. When the package is updated or removed (and at sign-out), Windows sends
+/// WM_QUERYENDSESSION + WM_ENDSESSION to the top-level windows of the process. The provider had no such window
+/// (the hidden COM window is message-only and does not receive them), so Windows waited ~34 seconds, logged AppHang and killed it.
+/// It must be a top-level window: do NOT change it to HWND_MESSAGE.
 /// </summary>
 internal static class CloseRequestWindow
 {
-    /// <summary>Windows da yeu cau dong: Main thoat binh thuong.</summary>
+    /// <summary>Windows asked to close: Main exits normally.</summary>
     public static readonly ManualResetEvent Requested = new(false);
 
     private const uint WM_CLOSE = 0x0010, WM_QUERYENDSESSION = 0x0011, WM_ENDSESSION = 0x0016;
@@ -18,7 +18,7 @@ internal static class CloseRequestWindow
     private const string ClassName = "LockscreenWeatherCloseRequest";
 
     private delegate nint WndProc(nint hwnd, uint message, nint wParam, nint lParam);
-    private static readonly WndProc Proc = HandleMessage; // giu tham chieu: Windows goi lai con tro nay
+    private static readonly WndProc Proc = HandleMessage; // keep a reference: Windows calls back through this pointer
 
     public static void Start() =>
         new Thread(Run) { IsBackground = true, Name = "close-request" }.Start();
@@ -29,7 +29,7 @@ internal static class CloseRequestWindow
         if (RegisterClassW(ref windowClass) == 0
             || CreateWindowExW(0, ClassName, "", WS_POPUP, 0, 0, 0, 0, 0, 0, 0, 0) == 0)
         {
-            // Van chay duoc; chi mat kha nang dong nhanh khi nang cap.
+            // Still works; only the quick close during an update is lost.
             Log.Write($"close-request window failed: error {Marshal.GetLastPInvokeError()}");
             return;
         }
@@ -41,9 +41,9 @@ internal static class CloseRequestWindow
         switch (message)
         {
             case WM_QUERYENDSESSION:
-                return 1; // dong y dong
+                return 1; // agree to close
             case WM_ENDSESSION:
-                if (wParam != 0) Request("end session"); // 0 = viec dong da bi huy
+                if (wParam != 0) Request("end session"); // 0 = the shutdown was cancelled
                 return 0;
             case WM_CLOSE:
                 Request("close");

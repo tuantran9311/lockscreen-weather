@@ -1,24 +1,24 @@
 namespace LockscreenWeather.Core;
 
-/// <summary>Cac bien Open-Meteo can xin, chia theo khoi.</summary>
+/// <summary>Open-Meteo variables to request, split by block.</summary>
 public sealed record OpenMeteoVariableSet(
     IReadOnlyList<string> Current,
     IReadOnlyList<string> Daily,
     IReadOnlyList<string> Hourly)
 {
-    /// <summary>Tong so bien. Open-Meteo tinh request &gt; 10 bien la nhieu luot (theo phan le).</summary>
+    /// <summary>Total number of variables. Open-Meteo counts a request with &gt; 10 variables as several calls (fractionally).</summary>
     public int Count => Current.Count + Daily.Count + Hourly.Count;
 }
 
 /// <summary>
-/// Danh sach bien dung theo tap thong so dang bat.
-/// Luon xin cac bien bat buoc (nhiet do, ma thoi tiet) + is_day de chon icon ngay/dem.
+/// List of variables built from the metrics that are on.
+/// The required variables (temperature, weather code) + is_day for choosing the day/night icon are always requested.
 /// </summary>
 public static class OpenMeteoVariables
 {
     private static readonly string[] AlwaysCurrent = ["temperature_2m", "weather_code", "is_day"];
 
-    // Thu tu = thu tu enum Metric, de URL on dinh.
+    // Order = order of the Metric enum, to keep the URL stable.
     private static readonly Dictionary<Metric, (string[] Current, string[] Daily, string[] Hourly)> PerMetric = new()
     {
         [Metric.FeelsLike] = (["apparent_temperature"], [], []),
@@ -27,19 +27,19 @@ public static class OpenMeteoVariables
         [Metric.Wind] = (["wind_speed_10m", "wind_direction_10m"], [], []),
         [Metric.Pressure] = (["pressure_msl"], [], []),
         [Metric.UvIndex] = (["uv_index"], [], []),
-        // Quyet dinh 22/12: kha nang mua = max cua ngay dang hien thi.
+        // Decision of 22 December: chance of rain = maximum of the displayed day.
         [Metric.PrecipitationChance] = ([], ["precipitation_probability_max"], []),
         [Metric.HourlyForecast] = ([], [], ["temperature_2m", "precipitation_probability", "weather_code"]),
-        // Du bao cac ngay toi: tam dung cao/thap + mua cua tung ngay.
+        // Forecast of the coming days: for now, high/low + rain of each day.
         [Metric.DailyForecast] = ([], ["temperature_2m_max", "temperature_2m_min", "precipitation_probability_max"], []),
         [Metric.SunriseSunset] = ([], ["sunrise", "sunset"], []),
     };
 
     /// <summary>
-    /// Bo bien CO DINH cho man hinh Thoi tiet cua app, khong phu thuoc thong so bat cua the.
-    /// 23 bien -> 2,3 luot/request (Open-Meteo tinh request &gt; 10 bien theo phan le). App lay theo yeu cau,
-    /// 1 dia diem/request, tach khoi chu ky cua provider -> quota widget khong doi.
-    /// Da kiem bang request that 2026-12-24: API nhan du 23 bien.
+    /// FIXED set of variables for the Weather screen of the app, independent of the metrics that are on for the card.
+    /// 23 variables -> 2.3 calls/request (Open-Meteo counts a request with &gt; 10 variables fractionally). The app fetches on demand,
+    /// 1 place/request, separate from the interval of the provider -> the widget quota does not change.
+    /// Checked with a real request on 2026-12-24: the API accepts all 23 variables.
     /// </summary>
     public static OpenMeteoVariableSet Detail { get; } = new(
         ["temperature_2m", "apparent_temperature", "weather_code", "is_day", "relative_humidity_2m",

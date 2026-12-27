@@ -4,15 +4,15 @@ using System.Text.Json.Nodes;
 
 namespace LockscreenWeather.Core;
 
-/// <summary>Khoa mau cua xem truoc (anh xa tu "color" Adaptive Card; Light/Dark/la -> Default).</summary>
+/// <summary>Color key of the preview (mapped from the Adaptive Card "color"; Light/Dark/unknown -> Default).</summary>
 public enum PreviewColor { Default, Accent, Good, Warning, Attention }
 
-/// <summary>1 doan chu da anh xa: co chu (px), dam, mau, isSubtle.</summary>
+/// <summary>1 mapped piece of text: font size (px), bold, color, isSubtle.</summary>
 public sealed record PreviewRun(string Text, double FontSize, bool SemiBold, PreviewColor Color, bool Subtle);
 
 public abstract record PreviewElement;
 
-/// <summary>TextBlock (1 run) hoac RichTextBlock (nhieu run). MaxLines null = khong gioi han.</summary>
+/// <summary>TextBlock (1 run) or RichTextBlock (several runs). MaxLines null = unlimited.</summary>
 public sealed record PreviewText(IReadOnlyList<PreviewRun> Runs, bool AlignRight, int? MaxLines, bool Wrap, double SpacingTop) : PreviewElement;
 
 public sealed record PreviewImage(byte[] Png, double Width, double Height, string? AltText) : PreviewElement;
@@ -21,18 +21,18 @@ public sealed record PreviewColumn(bool Stretch, IReadOnlyList<PreviewElement> I
 
 public sealed record PreviewRow(IReadOnlyList<PreviewColumn> Columns) : PreviewElement;
 
-/// <summary>Phan tu xem truoc chua ho tro: hien ten loai, khong nem.</summary>
+/// <summary>Element the preview does not support yet: shows the type name, does not throw.</summary>
 public sealed record PreviewUnsupported(string Type) : PreviewElement;
 
 public sealed record PreviewCard(IReadOnlyList<PreviewElement> Body);
 
-/// <summary>JSON the dua vao xem truoc + nguon du lieu (cache cua widget hay du lieu mau).</summary>
+/// <summary>Card JSON fed to the preview + where the data comes from (widget cache or sample data).</summary>
 public sealed record PreviewSource(string Json, bool IsSample, DateTimeOffset? DataTime);
 
 /// <summary>
-/// Xem truoc the: doc CHINH JSON the ma provider day len host
-/// va anh xa sang mo hinh hien thi thuan (app ve bang XAML). Chi GAN DUNG: host Widgets dung HostConfig rieng,
-/// khong cong khai -> app luon ghi "Mo phong — ket qua that la lock screen".
+/// Card preview: reads THE VERY card JSON that the provider pushes to the host
+/// and maps it to a plain display model (the app draws it with XAML). APPROXIMATE only: the Widgets host uses its own HostConfig,
+/// which is not public -> the app always says "Simulation — the lock screen shows the real result".
 /// </summary>
 public static class CardPreview
 {
@@ -40,7 +40,7 @@ public static class CardPreview
     public const double DefaultSpacingPx = 8;
     public const double SubtleOpacity = 0.8;
 
-    /// <summary>Mau gan dung tren nen toi (ARGB). Default = trang.</summary>
+    /// <summary>Approximate colors on a dark background (ARGB). Default = white.</summary>
     public static uint Argb(PreviewColor color) => color switch
     {
         PreviewColor.Accent => 0xFF60CDFF,
@@ -50,10 +50,10 @@ public static class CardPreview
         _ => 0xFFFFFFFF,
     };
 
-    /// <summary>Khoa mau xem truoc cua 1 num mau (o mau buoc 3) - cung ket qua voi duong JSON -> Parse.</summary>
+    /// <summary>Preview color key of 1 color knob (color swatch of step 3) - same result as the path JSON -> Parse.</summary>
     public static PreviewColor ColorFor(CardColor color) => Color(new CardAppearance(color).AdaptiveColor);
 
-    /// <summary>Doc JSON the. JSON hong / khong phai AdaptiveCard co body -> FormatException.</summary>
+    /// <summary>Reads card JSON. Broken JSON / not an AdaptiveCard with a body -> FormatException.</summary>
     public static PreviewCard Parse(string json)
     {
         JsonNode? root;
@@ -131,7 +131,7 @@ public static class CardPreview
         _ => DefaultPx,
     };
 
-    // Khoang cach Adaptive Card mac dinh (gan dung; HostConfig cua host khong cong khai).
+    // Default Adaptive Card spacing (approximate; the HostConfig of the host is not public).
     private const double SmallSpacingPx = 4, MediumSpacingPx = 12, LargeSpacingPx = 16, ExtraLargeSpacingPx = 24;
 
     private static double Spacing(string? spacing) => spacing?.ToLowerInvariant() switch
@@ -156,12 +156,12 @@ public static class CardPreview
     private static string? Str(JsonObject o, string key) =>
         o[key] is JsonValue v && v.TryGetValue(out string? s) ? s : null;
 
-    // ---- Nguon JSON ----
+    // ---- Source of the JSON ----
 
     /// <summary>
-    /// JSON xem truoc cho 1 dia diem theo DUNG duong cua provider:
-    /// WidgetCard(CardFormatter.Format(ket qua cache, CardSettingsFor(place), now, chu ky), place.Appearance).
-    /// Chua co cache (NoData) -> du lieu mau (IsSample) de van thay hinh dang the.
+    /// Preview JSON for 1 place, through EXACTLY the provider's path:
+    /// WidgetCard(CardFormatter.Format(cached result, CardSettingsFor(place), now, interval), place.Appearance).
+    /// No cache yet (NoData) -> sample data (IsSample), so that the look of the card is still visible.
     /// </summary>
     public static PreviewSource SourceFor(AppConfig config, PlaceConfig place, PlaceWeatherResult stored, DisplaySettings system, DateTimeOffset now)
     {
@@ -172,7 +172,7 @@ public static class CardPreview
         return new PreviewSource(WidgetCard.ToAdaptiveCardJson(card, place.Appearance, settings.Language), sample, sample ? null : stored.FetchedAt);
     }
 
-    /// <summary>Du lieu mau (khong goi mang): du moi thong so muc phu, lay luc fetchedAt, theo mui gio dia diem.</summary>
+    /// <summary>Sample data (no network): has all details, fetched at fetchedAt, in the time zone of the place.</summary>
     public static PlaceWeatherResult SampleResult(string placeId, DateTimeOffset fetchedAt, string? timeZoneId)
     {
         TimeSpan offset = TimeSpan.Zero;

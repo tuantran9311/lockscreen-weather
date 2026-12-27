@@ -1,9 +1,9 @@
 namespace LockscreenWeather.Core.Tests;
 
-// Seam 3: CardFormatter.Format -> cac truong cua the small. Du lieu dau vao lay tu fixture that.
+// Seam 3: CardFormatter.Format -> fields of the small card. The input data comes from real fixtures.
 public class CardFormatterTests
 {
-    // 12:46Z = 19:46 tai Bangkok (+07:00) = 07:46 tai New York (-05:00).
+    // 12:46Z = 19:46 in Bangkok (+07:00) = 07:46 in New York (-05:00).
     private static readonly DateTimeOffset FetchedAt = DateTimeOffset.Parse("2026-12-22T12:46:00Z");
     private static readonly TimeSpan Interval = TimeSpan.FromMinutes(30);
 
@@ -30,7 +30,7 @@ public class CardFormatterTests
         var card = CardFormatter.Format(result, settings, now: FetchedAt.AddMinutes(5), Interval);
 
         Assert.Equal("Bangkok", card.Title);
-        Assert.Equal("16°C", card.Temperature);           // 15.7 lam tron
+        Assert.Equal("16°C", card.Temperature);           // 15.7 rounded
         Assert.Equal("U ám", card.Condition);             // WMO 3 = Overcast
         Assert.Equal(3, card.WeatherCode);
         Assert.Equal(["Cao 19° · Thấp 11°", "Mưa 0%"], card.Details);
@@ -49,8 +49,8 @@ public class CardFormatterTests
 
         var card = CardFormatter.Format(results[2], settings, now: FetchedAt.AddMinutes(5), Interval);
 
-        // Fixture New York: 0.2°C -> 32.36°F; max 7.9°C -> 46.22°F; min 0.1°C -> 32.18°F; WMO 0.
-        // Mua: precipitation_probability_max ngay 22/12 = 1% (khac gia tri hien tai 0% -> dung so cua ngay).
+        // New York fixture: 0.2°C -> 32.36°F; max 7.9°C -> 46.22°F; min 0.1°C -> 32.18°F; WMO 0.
+        // Rain: precipitation_probability_max of 22 December = 1% (differs from the current value 0% -> the value of the day is used).
         Assert.Equal("32°F", card.Temperature);
         Assert.Equal("Clear sky", card.Condition);
         Assert.Equal(["H 46° · L 32°", "Rain 1%"], card.Details);
@@ -65,10 +65,10 @@ public class CardFormatterTests
 
         var card = CardFormatter.Format(result, settings, now: FetchedAt.AddMinutes(5), Interval);
 
-        // Fixture Bangkok: cam nhan 15.3; gio 8.1 km/h huong 72° (gan Dong nhat trong 8 huong).
-        // Do tren lock screen that: duoi hang nhiet do chi vua 2 dong phu (1 dong muc + 1 dong moc du lieu).
+        // Bangkok fixture: feels like 15.3; wind 8.1 km/h from 72° (closest to East among 8 directions).
+        // Measured on a real lock screen: below the temperature row there is only room for 2 secondary lines (1 detail line + 1 data time line).
         Assert.Equal(["Cảm nhận 15°", "Cao 19° · Thấp 11°"], card.Details);
-        // Bi luoc: do am, gio, ap suat, UV, kha nang mua, mat troi, du bao gio, du bao ngay.
+        // Dropped: humidity, wind, pressure, UV, chance of rain, sun, hourly forecast, daily forecast.
         Assert.Equal(8, card.OmittedDetails);
     }
 
@@ -83,9 +83,9 @@ public class CardFormatterTests
 
         Assert.Null(card.Temperature);
         Assert.Null(card.Condition);
-        // Mat troi moc/lan theo gio Bangkok: 06:29:14 / 17:20:31 (+07:00).
+        // Sunrise/sunset in Bangkok time: 06:29:14 / 17:20:31 (+07:00).
         Assert.Equal(["Wind 8 km/h E", "Pressure 1019 hPa"], card.Details);
-        Assert.Equal(2, card.OmittedDetails); // UV, mat troi: khong du cho tren the small
+        Assert.Equal(2, card.OmittedDetails); // UV, sun: no room on the small card
     }
 
     [Fact]
@@ -96,25 +96,25 @@ public class CardFormatterTests
 
         var card = CardFormatter.Format(result, settings, now: FetchedAt.AddMinutes(5), Interval);
 
-        // Mat troi moc/lan theo gio Bangkok: 06:29:14 / 17:20:31 (+07:00).
+        // Sunrise/sunset in Bangkok time: 06:29:14 / 17:20:31 (+07:00).
         Assert.Equal(["UV 0", "Sunrise 06:29 · Sunset 17:20"], card.Details);
     }
 
     [Fact]
     public async Task High_low_and_sun_times_follow_the_display_day_after_local_midnight()
     {
-        var result = (await BangkokAsync())[0]; // quan trac 22/12 19:45 tai Bangkok
+        var result = (await BangkokAsync())[0]; // observed 22 December 19:45 in Bangkok
         var settings = new CardSettings("Bangkok", TemperatureUnit.Celsius, UiLanguage.Vietnamese,
             [Metric.HighLow, Metric.SunriseSunset]);
 
-        // 23/12 01:00 tai Bangkok = 22/12 18:00Z.
+        // 23 December 01:00 in Bangkok = 22 December 18:00Z.
         var card = CardFormatter.Format(result, settings, now: DateTimeOffset.Parse("2026-12-23T01:00:00+07:00"), Interval);
 
-        // Fixture ngay 23/12: max 18.9, min 15.0; moc 1797982184 = 06:29:44, lan 1798021262 = 17:21:02 (+07:00).
+        // Fixture of 23 December: max 18.9, min 15.0; sunrise 1797982184 = 06:29:44, sunset 1798021262 = 17:21:02 (+07:00).
         Assert.Equal(["Cao 19° · Thấp 15°", "Mọc 06:29 · Lặn 17:21"], card.Details);
     }
 
-    // Nguon doc lap: bang WMO trong https://open-meteo.com/en/docs.
+    // Independent source: WMO table at https://open-meteo.com/en/docs.
     [Theory]
     [InlineData(0, "Clear sky")]
     [InlineData(1, "Mainly clear")]
@@ -163,7 +163,7 @@ public class CardFormatterTests
     [Fact]
     public void Small_card_contract_has_no_clock_or_date_field()
     {
-        // Quyet dinh 22/12: lock screen da co dong ho/ngay; the chi co moc do tuoi du lieu (FreshnessText).
+        // Decision of 22 December: the lock screen already has a clock/date; the card only has a time that tells the age of the data (FreshnessText).
         var properties = typeof(SmallCard).GetProperties().Select(p => p.Name).OrderBy(n => n);
         Assert.Equal(
             ["Condition", "Details", "FreshnessText", "IsDay", "OmittedDetails", "State", "Temperature", "Title", "WeatherCode"],
@@ -194,7 +194,7 @@ public class CardFormatterTests
         Assert.Equal(CardState.Fresh, notYet.State);
         Assert.Equal(CardState.Stale, stale.State);
         Assert.Equal("Cũ · 19:46", stale.FreshnessText);
-        Assert.Equal("16°C", stale.Temperature); // van hien so lieu cu
+        Assert.Equal("16°C", stale.Temperature); // still shows the old values
     }
 
     [Fact]
@@ -236,8 +236,8 @@ public class CardFormatterTests
     [Fact]
     public async Task Real_six_variable_response_for_tokyo_gives_the_default_card_at_night()
     {
-        // Fixture that chi 6 bien cua tap mac dinh, khong co khoi hourly.
-        // current.time 1797946200 = 22:30 Asia/Tokyo; lay luc 13:32Z = 22:32 tai Tokyo.
+        // Real fixture with only the 6 variables of the default set, no hourly block.
+        // current.time 1797946200 = 22:30 Asia/Tokyo; fetched at 13:32Z = 22:32 in Tokyo.
         var fetchedAt = DateTimeOffset.Parse("2026-12-22T13:32:00Z");
         using var dir = new TempDir();
         var http = new FakeHttpHandler().RespondWithFixture("forecast-default-metrics.json");
@@ -261,7 +261,7 @@ public class CardFormatterTests
     [Fact]
     public async Task Rain_chance_is_the_daily_maximum_of_the_display_day()
     {
-        var result = (await BangkokAsync())[0]; // ngay 22/12: max 0%; ngay 23/12: max 10%
+        var result = (await BangkokAsync())[0]; // 22 December: max 0%; 23 December: max 10%
         var settings = new CardSettings("Bangkok", TemperatureUnit.Celsius, UiLanguage.Vietnamese, [Metric.PrecipitationChance]);
 
         var today = CardFormatter.Format(result, settings, now: FetchedAt.AddMinutes(5), Interval);
@@ -293,7 +293,7 @@ public class CardFormatterTests
 
         Assert.Equal(CardState.Fresh, card.State);
         Assert.Equal("16°C", card.Temperature);
-        Assert.Equal(["Mưa 0%"], card.Details); // HL thieu min, UV null -> bo rieng tung muc
+        Assert.Equal(["Mưa 0%"], card.Details); // HL without min, UV null -> each item is dropped separately
         Assert.Equal(0, card.OmittedDetails);
     }
 
@@ -335,7 +335,7 @@ public class CardFormatterTests
         Assert.Equal(CardState.DataError, vi.State);
         Assert.Equal("Lỗi dữ liệu · dữ liệu 19:46", vi.FreshnessText);
         Assert.Equal("Data error · data 19:46", en.FreshnessText);
-        Assert.Equal("16°C", vi.Temperature); // giu so lieu cache
+        Assert.Equal("16°C", vi.Temperature); // keeps the cached values
     }
 
     [Fact]

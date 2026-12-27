@@ -1,6 +1,6 @@
 namespace LockscreenWeather.Core.Tests;
 
-// nhom nen tu ma WMO + co ngay/dem co san (0 request moi); khong du lieu / ma la -> nen mac dinh (null).
+// backdrop group from the WMO code + the day/night flag already available (0 new requests); no data / unknown code -> default backdrop (null).
 public class WeatherBackdropTests
 {
     private static readonly DateTimeOffset Noon = DateTimeOffset.Parse("2026-12-24T12:00:00+09:00");
@@ -15,7 +15,7 @@ public class WeatherBackdropTests
     private static DailyForecast Day(string date, string rise, string set) =>
         new(DateOnly.Parse(date), 10, 2, 0, DateTimeOffset.Parse(rise), DateTimeOffset.Parse(set));
 
-    // Moi ma trong bang Core.WeatherCodes.
+    // Every code in the table Core.WeatherCodes.
     [Theory]
     [InlineData(0, BackdropGroup.Clear)]
     [InlineData(1, BackdropGroup.Clear)]
@@ -79,7 +79,7 @@ public class WeatherBackdropTests
         Assert.Equal(new Backdrop(BackdropGroup.Clear, night), WeatherBackdrop.For(Result(0, isDay)));
 
     [Theory]
-    // Mat troi moc 06:50, lan 16:35 (gio dia diem +09:00).
+    // Sunrise 06:50, sunset 16:35 (time of the place, +09:00).
     [InlineData("2026-12-24T12:00:00+09:00", false)]
     [InlineData("2026-12-24T06:49:00+09:00", true)]
     [InlineData("2026-12-24T16:35:00+09:00", true)]
@@ -93,12 +93,12 @@ public class WeatherBackdropTests
     [Fact]
     public void Sunrise_sunset_uses_the_place_date_not_another_day()
     {
-        // Chi co ngay khac (cache cu): khong muon mat troi cua ngay khac -> khong biet -> ngay.
+        // Only another day available (old cache): the sun of another day is not borrowed -> unknown -> day.
         var other = Day("2026-12-20", "2026-12-20T06:48:00+09:00", "2026-12-20T16:33:00+09:00");
         Assert.False(WeatherBackdrop.For(Result(3, null, DateTimeOffset.Parse("2026-12-24T22:00:00+09:00"), [other]))!.IsNight);
     }
 
-    // Icon khoi hien tai dung cung quy tac voi nen khi co du lieu dia diem; khong co -> co cua model.
+    // The icon of the current block follows the same rule as the backdrop when place data is available; otherwise -> flag of the model.
     [Fact]
     public void Icon_day_night_follows_the_backdrop_rule_when_place_data_exists()
     {
@@ -125,12 +125,12 @@ public class WeatherBackdropTests
         Assert.Equal(key, new Backdrop(group, night).Key);
 }
 
-// cho nhom QUANG NGAY: he so lop phu tinh tu WCAG, khong doan.
+// for the CLEAR DAY group: the scrim factor is computed from WCAG, not guessed.
 public class BackdropStyleTests
 {
     private static readonly BackdropStyle ClearDay = BackdropStyles.For(new Backdrop(BackdropGroup.Clear, false))!;
 
-    // MOI nhom, ca ngay lan dem, deu co nen.
+    // EVERY group has a backdrop, by day and by night.
     public static TheoryData<BackdropGroup, bool> AllBackdrops()
     {
         var data = new TheoryData<BackdropGroup, bool>();
@@ -149,8 +149,8 @@ public class BackdropStyleTests
     public void Every_group_day_and_night_has_a_style(BackdropGroup group, bool night) =>
         Assert.NotNull(BackdropStyles.For(new Backdrop(group, night)));
 
-    // R4: alpha_chu la muc TOI THIEU (bac 0,01) cho chu phu 0,85 tren the dat nguong thiet ke 4,55:1 (4,5 + bien render),
-    // hoac san 0,15 khi nen da du toi.
+    // R4: the text alpha is the MINIMUM (step 0.01) at which secondary text 0.85 on a card reaches the design threshold 4.55:1 (4.5 + render margin),
+    // or the floor 0.15 when the backdrop is already dark enough.
     [Theory]
     [MemberData(nameof(AllBackdrops))]
     public void Every_style_scrim_is_the_minimum_that_keeps_subtle_text_readable(BackdropGroup group, bool night)
@@ -163,7 +163,7 @@ public class BackdropStyleTests
             Assert.Equal(BackdropStyles.MinScrim, style.TextScrim);
     }
 
-    // Chu chinh (trang, opacity 1) tren the va tren nen tran, cho tung nhom.
+    // Main text (white, opacity 1) on a card and directly on the backdrop, for every group.
     [Theory]
     [MemberData(nameof(AllBackdrops))]
     public void Every_style_keeps_main_text_readable_on_card_and_on_bare_background(BackdropGroup group, bool night)
@@ -185,13 +185,13 @@ public class BackdropStyleTests
         Assert.True(Contrast.Luminance(n.Top) < Contrast.Luminance(d.Top));
     }
 
-    // R5: moi hinh hoa tiet nam ben phai vung chu (mep trai >= 1088); tran phai/tren cho phep (trang cat).
+    // R5: every texture shape is to the right of the text zone (left edge >= 1088); overflow to the right/top is allowed (clipped by the page).
     [Theory]
     [MemberData(nameof(AllBackdrops))]
     public void Every_highlight_shape_stays_right_of_the_text_zone(BackdropGroup group, bool night)
     {
         var style = BackdropStyles.For(new Backdrop(group, night))!;
-        // 1208: vung hep nhat con ve; tu 1350 may (rong >= 160 px) da ve - kiem ca hoa tiet chu khong chi lop sang.
+        // 1208: the narrowest area that is still drawn; from 1350 on, clouds (width >= 160 px) are drawn - checks the texture too, not just the light layer.
         foreach (var (w, h) in new[] { (1800.0, 960.0), (1400.0, 700.0), (1350.0, 900.0), (1250.0, 900.0), (1208.0, 1200.0), (3840.0, 2160.0) })
         {
             var shapes = BackdropStyles.Highlights(style, w, h);
@@ -214,7 +214,7 @@ public class BackdropStyleTests
         Assert.Equal(BackdropStyles.Highlights(style, 1700, 900), BackdropStyles.Highlights(style, 1700, 900), new ShapeComparer());
     }
 
-    // Tran la bat bien cua Highlights (khong con cat duoi): o man 8K van <= MaxShapes va mat trang van con (ve sau sao).
+    // The limit is an invariant of Highlights (no cutting at the end any more): on an 8K monitor still <= MaxShapes, and the moon is still there (drawn after the stars).
     [Fact]
     public void Shape_counts_are_capped_to_keep_the_page_light()
     {
@@ -223,11 +223,11 @@ public class BackdropStyleTests
             var shapes = BackdropStyles.Highlights(BackdropStyles.For(b)!, 7680, 4320);
             Assert.True(shapes.Count <= BackdropStyles.MaxShapes, b.Key);
             if (BackdropStyles.For(b)!.Motif == BackdropMotif.Moon)
-                Assert.Equal(ShapeKind.Dot, shapes[^1].Kind); // dia trang la hinh cuoi
+                Assert.Equal(ShapeKind.Dot, shapes[^1].Kind); // the disk of the moon is the last shape
         }
     }
 
-    // Mat do tuyet con tac dung o co cua so thuong.
+    // The snow density still has an effect at normal window sizes.
     [Fact]
     public void Snow_density_follows_window_size_below_the_cap()
     {
@@ -236,7 +236,7 @@ public class BackdropStyleTests
         Assert.True(small < large && large < BackdropStyles.MaxShapes, $"{small} {large}");
     }
 
-    // Hinh quang ngay giu dung ban goc (song, quang mat troi, 2 dam may x 3 vong).
+    // The clear day shapes are exactly the original ones (waves, sun halo, 2 clouds x 3 circles).
     [Fact]
     public void Clear_day_highlights_match_the_accepted_bg1_layout()
     {
@@ -249,7 +249,7 @@ public class BackdropStyleTests
         double r = Math.Min(0.6 * 961, 1743 - 1088);
         Assert.Equal((1743 - r, -r, 2 * r, 2 * r), (sun.X, sun.Y, sun.W, sun.H));
         Assert.Equal(new[] { 0.55, 0.22, 0.0 }, sun.Stops.Select(x => x.Alpha));
-        // 2 dam may x 3 vong, so lieu viet tay: rong min(0,7 x 655, 460) = 458,5 va x 0,75, hang 0,58 / 0,78, lech 0,15 / 0,55, alpha 0,32.
+        // 2 clouds x 3 circles, numbers written by hand: width min(0.7 x 655, 460) = 458.5 and x 0.75, rows 0.58 / 0.78, offset 0.15 / 0.55, alpha 0.32.
         var puffs = new List<HighlightShape>();
         foreach (var (cw, cy, shift) in new[] { (458.5, 0.58 * 961, 0.15), (458.5 * 0.75, 0.78 * 961, 0.55) })
         {
@@ -262,7 +262,7 @@ public class BackdropStyleTests
 
     private sealed class ShapeComparer : IEqualityComparer<HighlightShape>
     {
-        // So tung truong (record so Stops theo tham chieu); toa do sai so 1e-9.
+        // Compared field by field (records compare Stops by reference); coordinates with a tolerance of 1e-9.
         public bool Equals(HighlightShape? a, HighlightShape? b) =>
             a is not null && b is not null && a.Kind == b.Kind && a.Color == b.Color && Near(a.Thickness, b.Thickness)
             && Near(a.X, b.X) && Near(a.Y, b.Y) && Near(a.W, b.W) && Near(a.H, b.H)
@@ -280,7 +280,7 @@ public class BackdropStyleTests
         Assert.Equal(0.45, ClearDay.TextScrim);
     }
 
-    // Pixel sang nhat cua vung chu = dau sang hon cua gradient doc.
+    // Brightest pixel of the text zone = the brighter end of the vertical gradient.
     private static Rgb Brightest(BackdropStyle s) =>
         Contrast.Luminance(s.Top) >= Contrast.Luminance(s.Bottom) ? s.Top : s.Bottom;
 
@@ -295,7 +295,7 @@ public class BackdropStyleTests
     public void Subtle_text_on_card_reaches_wcag_aa_at_the_scrim_and_not_one_step_below()
     {
         Assert.True(SubtleOnCard(ClearDay, ClearDay.TextScrim) >= 4.5);
-        Assert.True(SubtleOnCard(ClearDay, ClearDay.TextScrim - 0.01) < 4.5); // 0,45 la muc toi thieu, khong du thua
+        Assert.True(SubtleOnCard(ClearDay, ClearDay.TextScrim - 0.01) < 4.5); // 0.45 is the minimum, with no surplus
     }
 
     [Fact]

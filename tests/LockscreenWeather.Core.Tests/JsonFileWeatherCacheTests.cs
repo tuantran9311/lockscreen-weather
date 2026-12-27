@@ -1,6 +1,6 @@
 namespace LockscreenWeather.Core.Tests;
 
-// Seam 4: cache JSON tren dia (thu muc tam that).
+// Seam 4: JSON cache on disk (real temporary folder).
 public class JsonFileWeatherCacheTests
 {
     private static WeatherSnapshot SampleSnapshot(double temperature) => new(
@@ -40,7 +40,7 @@ public class JsonFileWeatherCacheTests
 
         Assert.Equal(15.7, cache.TryLoad("bangkok")!.Weather.Current.Temperature);
         Assert.Equal(5.3, cache.TryLoad("tokyo/../x")!.Weather.Current.Temperature);
-        // Id la du lieu nguoi dung: khong duoc tao file ngoai thu muc cache.
+        // The Id is user data: it must not create files outside the cache folder.
         Assert.All(Directory.GetFiles(dir.Path, "*", SearchOption.AllDirectories),
             f => Assert.Equal(dir.Path, Path.GetDirectoryName(f)));
     }

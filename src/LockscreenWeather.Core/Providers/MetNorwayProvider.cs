@@ -7,10 +7,10 @@ using System.Text.Json;
 namespace LockscreenWeather.Core;
 
 /// <summary>
-/// MET Norway Locationforecast 2.0 + Sunrise 3.0 - chi dung lam du phong cho Open-Meteo.
-/// Dieu khoan (https://api.met.no/doc/TermsOfService): User-Agent co lien he, toa do toi da 4 so le, ton trong Expires /
-/// If-Modified-Since, khong hoi lai cung dia diem qua som. Ban goc luu o folder (ca 2 tien trinh dung chung) de giu
-/// khoang cach 3 gio; so "hien tai" doc lai tu ban luu theo gio dang dien ra.
+/// MET Norway Locationforecast 2.0 + Sunrise 3.0 - used only as the backup of Open-Meteo.
+/// Terms (https://api.met.no/doc/TermsOfService): User-Agent with contact, coordinates with at most 4 decimals, respect Expires /
+/// If-Modified-Since, do not ask for the same place again too soon. The original response is stored in folder (shared by both processes) to keep
+/// the 3 hours in between; the "current" values are read again from the stored copy for the hour in progress.
 /// </summary>
 public sealed class MetNorwayProvider(HttpClient http, string userAgent, string folder, TimeProvider time) : IWeatherProvider
 {
@@ -39,7 +39,7 @@ public sealed class MetNorwayProvider(HttpClient http, string userAgent, string 
 
     private static string Coord(double v) => Math.Round(v, 4).ToString("0.####", CultureInfo.InvariantCulture);
 
-    // Moc/lan hom nay. Loi o day khong lam mat du bao: chi thieu muc mat troi.
+    // Sunrise/sunset today. An error here does not lose the forecast: only the sun item is missing.
     private async Task<WeatherSnapshot> WithSunAsync(WeatherSnapshot w, string at, PlaceZone zone, DateTimeOffset now, CancellationToken ct)
     {
         var local = zone.ToLocal(now);
@@ -77,7 +77,7 @@ public sealed class MetNorwayProvider(HttpClient http, string userAgent, string 
         if (stored?.LastModified is { } since) request.Headers.TryAddWithoutValidation("If-Modified-Since", since);
         using var response = await http.SendAsync(request, ct);
         int status = (int)response.StatusCode;
-        // 429 = qua tai, 403 = bi chan: dung han, khong thu lai ngay.
+        // 429 = overloaded, 403 = blocked: stop, do not retry at once.
         if (status is 429 or 403) Save(blockFile, new Stored(now, now + MinInterval, null, ""));
         if (status is >= 400 and < 500) throw Rejected(status);
 
@@ -92,7 +92,7 @@ public sealed class MetNorwayProvider(HttpClient http, string userAgent, string 
         {
             response.EnsureSuccessStatusCode();
             string body = await response.Content.ReadAsStringAsync(ct);
-            validate(body); // khong luu ban hong: se bi dung lai suot 3 gio
+            validate(body); // do not store a broken copy: it would be reused for 3 hours
             string? modified = response.Content.Headers.TryGetValues("Last-Modified", out var v) ? v.FirstOrDefault() : null;
             fresh = new Stored(now, notBefore, modified, body);
         }
@@ -123,7 +123,7 @@ public sealed class MetNorwayProvider(HttpClient http, string userAgent, string 
         }
     }
 
-    // ---- Doc du lieu ----
+    // ---- Reading the data ----
 
     private sealed record Step(DateTimeOffset Time, JsonElement? Instant, JsonElement? Next1, JsonElement? Next6, JsonElement? Next12);
 
@@ -141,7 +141,7 @@ public sealed class MetNorwayProvider(HttpClient http, string userAgent, string 
         var current = new CurrentConditions(nowStep.Time, JsonRead.Must(c.Num("air_temperature"), "air_temperature"), c.Num("apparent_air_temperature"),
             ConditionCodes.FromMet(symbol), c.Int("relative_humidity"), c.Num("wind_speed") * MsToKmh, c.Int("wind_from_direction"),
             c.Num("air_pressure_at_sea_level"),
-            null, // ultraviolet_index_clear_sky la UV khi troi quang, khong phai UV that -> de trong
+            null, // ultraviolet_index_clear_sky is the UV under a clear sky, not the real UV -> left empty
             ConditionCodes.IsDayFromSuffix(symbol), c.Num("wind_speed_of_gust") * MsToKmh, c.Num("dew_point_temperature"), null);
 
         var hours = steps.Where(s => s.Next1 is not null && s.Time.AddHours(1) > now).Take(48)
@@ -152,19 +152,19 @@ public sealed class MetNorwayProvider(HttpClient http, string userAgent, string 
         return new WeatherSnapshot(zone.TimeZoneId, zone.FallbackOffsetSeconds, current, days, hours);
     }
 
-    // Cao/thap gop tu cac moc trong ngay. Ngay bi cat (hom nay da troi qua, ngay cuoi) -> de trong: so gop se sai.
+    // High/low are combined from the times within the day. Incomplete day (today partly over, last day) -> left empty: the combined value would be wrong.
     private static DailyForecast Day(DateOnly date, List<Step> steps)
     {
         bool covered = steps[0].Time.Hour < 6 && steps[^1].Time.Hour >= 18;
         var temps = steps.SelectMany(s => new[]
         {
             s.Instant.Num("air_temperature"),
-            // Khung 6 gio ke tiep chi tinh cho ngay nay khi nam tron trong ngay.
+            // A next-6-hours block counts for this day only if it lies fully within the day.
             s.Time.Hour <= 18 ? s.Next6.Obj("details").Num("air_temperature_max") : null,
             s.Time.Hour <= 18 ? s.Next6.Obj("details").Num("air_temperature_min") : null,
         }).OfType<double>().ToList();
         var chances = steps.Select(s => (s.Next1 ?? s.Next6).Obj("details").Int("probability_of_precipitation")).OfType<int>().ToList();
-        // Trang thai ngay: khung 12 gio bat dau gan 7 gio sang nhat.
+        // Condition of the day: the 12-hour block that starts closest to 7 a.m.
         string? symbol = steps.Where(s => Symbol(s.Next12) is not null && s.Time.Hour <= 12)
             .OrderBy(s => Math.Abs(s.Time.Hour - 7)).Select(s => Symbol(s.Next12)).FirstOrDefault();
         return new DailyForecast(date, covered && temps.Count > 0 ? temps.Max() : null, covered && temps.Count > 0 ? temps.Min() : null,

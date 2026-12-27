@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- man hinh THOI TIET. Trang MOI -> XAML.
-     Chi tham khao BO CUC cua Fluent Weather; khong chep code/XAML/asset. Moi chuoi lay tu Core.WeatherScreenModel;
-     code-behind chi gan chuoi va dung hang gio/ngay (danh sach nho, khong can ao hoa). -->
+<!-- WEATHER screen. NEW page -> XAML.
+     Only the LAYOUT of Fluent Weather served as a reference; no code/XAML/assets were copied. All texts come from Core.WeatherScreenModel;
+     the code-behind only assigns texts and builds the hourly/daily rows (short lists, no virtualization needed). -->
 <UserControl
     x:Class="LockscreenWeather.Settings.WeatherPage"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:local="using:LockscreenWeather.Settings">
     <UserControl.Resources>
-        <!-- Do mo goc chu phu: MOT cho cho ca XAML va hang chip/gio/ngay dung bang code. -->
+        <!-- Opacity of secondary text: ONE place for both XAML and the chip/hour/day rows built in code. -->
         <x:Double x:Key="SubtleText">0.75</x:Double>
-        <!-- ThemeResource trong Style: the/thanh nhiet theo theme cua TRANG,
-             khong theo theme ung dung nhu Application.Current.Resources. -->
+        <!-- ThemeResource in a Style: cards/temperature bars follow the theme of the PAGE,
+             not the theme of the application like Application.Current.Resources. -->
         <Style x:Key="WeatherCard" TargetType="Border">
             <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
             <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
@@ -26,20 +26,20 @@
         </Style>
     </UserControl.Resources>
     <Grid>
-    <!-- nen theo trang thai thoi tiet, dung yen sau noi dung cuon (an = nen mac dinh). -->
+    <!-- backdrop by weather condition, stays still behind the scrolling content (hidden = default backdrop). -->
     <local:BackdropView x:Name="BackdropLayer" />
     <ScrollViewer>
         <StackPanel Padding="24,16,24,24" Spacing="14" MaxWidth="1040" HorizontalAlignment="Left">
             <TextBlock x:Name="PageTitle" FontSize="24" FontWeight="SemiBold" />
 
-            <!-- Chua co dia diem -->
+            <!-- No places yet -->
             <StackPanel x:Name="EmptyPanel" Spacing="8" Visibility="Collapsed">
                 <TextBlock x:Name="EmptyText" TextWrapping="Wrap" />
                 <Button x:Name="GoEditButton" />
             </StackPanel>
 
             <StackPanel x:Name="Body" Spacing="14">
-                <!-- Thanh dia diem: thu tu = config = o widget -->
+                <!-- Place bar: order = config = widget slot -->
                 <SelectorBar x:Name="PlaceBar" />
                 <StackPanel Orientation="Horizontal" Spacing="10">
                     <Button x:Name="RefreshButton">
@@ -59,7 +59,7 @@
                     </InfoBar.ActionButton>
                 </InfoBar>
 
-                <!-- Chua tung co du lieu: khung thong bao, khong de trang trong -->
+                <!-- Never had any data: message block, the page is not left blank -->
                 <Border x:Name="NoDataPanel" Visibility="Collapsed" Padding="16" Style="{StaticResource WeatherCard}">
                     <StackPanel Spacing="8">
                         <TextBlock x:Name="NoDataText" TextWrapping="Wrap" />
@@ -69,7 +69,7 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Khoi hien tai -->
+                <!-- Current block -->
                 <Grid x:Name="CurrentBlock" ColumnSpacing="20">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
@@ -87,14 +87,14 @@
                     </StackPanel>
                 </Grid>
 
-                <!-- Chip thong so (tu xuong dong) -->
+                <!-- Metric chips (wrap by themselves) -->
                 <StackPanel x:Name="ChipSection" Spacing="6">
                     <TextBlock x:Name="ChipHeader" FontSize="18" FontWeight="SemiBold" />
                     <TextBlock x:Name="ChipNote" Opacity="{StaticResource SubtleText}" Visibility="Collapsed" />
                     <VariableSizedWrapGrid x:Name="Chips" Orientation="Horizontal" ItemWidth="236" ItemHeight="64" />
                 </StackPanel>
 
-                <!-- Theo gio - 24 gio toi -->
+                <!-- Hourly - next 24 hours -->
                 <StackPanel x:Name="HourSection" Spacing="6">
                     <TextBlock x:Name="HourHeader" FontSize="18" FontWeight="SemiBold" />
                     <TextBlock x:Name="HourNote" Opacity="{StaticResource SubtleText}" Visibility="Collapsed" />
@@ -104,14 +104,14 @@
                     </ScrollViewer>
                 </StackPanel>
 
-                <!-- 10 ngay toi -->
+                <!-- Next 10 days -->
                 <StackPanel x:Name="DaySection" Spacing="6">
                     <TextBlock x:Name="DayHeader" FontSize="18" FontWeight="SemiBold" />
                     <TextBlock x:Name="DayNote" Opacity="{StaticResource SubtleText}" Visibility="Collapsed" />
                     <StackPanel x:Name="Days" Spacing="2" />
                 </StackPanel>
 
-                <!-- Mat troi -->
+                <!-- Sun -->
                 <StackPanel x:Name="SunSection" Spacing="6">
                     <TextBlock x:Name="SunHeader" FontSize="18" FontWeight="SemiBold" />
                     <TextBlock x:Name="SunText" />

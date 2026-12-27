@@ -1,6 +1,6 @@
 namespace LockscreenWeather.Core;
 
-/// <summary>Cac thong so nguoi dung bat/tat cho tung dia diem.</summary>
+/// <summary>Metrics the user turns on/off for each place.</summary>
 public enum Metric
 {
     Temperature,
@@ -32,18 +32,18 @@ public enum CardState
 {
     Fresh,
     Stale,
-    /// <summary>Lam moi that bai vi mang / timeout / 5xx: "Mat mang · du lieu HH:mm".</summary>
+    /// <summary>Refresh failed because of network / timeout / 5xx: "Offline · data HH:mm".</summary>
     Offline,
-    /// <summary>4xx hoac HTTP 200 du lieu hong: "Loi du lieu · du lieu HH:mm".</summary>
+    /// <summary>4xx or HTTP 200 with broken data: "Data error · data HH:mm".</summary>
     DataError,
     NoData,
-    /// <summary>Loi bat ngo cua app: "Loi app · du lieu HH:mm".</summary>
+    /// <summary>Unexpected error of the app: "App error · data HH:mm".</summary>
     AppError,
 }
 
 /// <summary>
-/// Noi dung the small. Khong co truong dong ho / ngay thang:
-/// moc gio duy nhat la FreshnessText ("Cap nhat HH:mm" / "Cu · HH:mm").
+/// Content of the small card. There is no clock / date field:
+/// the only time is FreshnessText ("Updated HH:mm" / "Stale · HH:mm").
 /// </summary>
 public sealed record SmallCard(
     string Title,
@@ -59,13 +59,13 @@ public sealed record SmallCard(
 public static class CardFormatter
 {
     /// <summary>
-    /// So muc toi da tren the small. Do tren lock screen that: duoi hang nhiet do chi vua
-    /// 2 dong phu -> 1 dong muc + 1 dong moc du lieu.
+    /// Maximum number of details on the small card. Measured on a real lock screen: below the temperature row there is only room for
+    /// 2 secondary lines -> 1 detail line + 1 data time line.
     /// </summary>
     public const int MaxSmallDetails = 2;
 
-    // Cac thong so la MUC PHU (dong o cot phai). Thu tu uu tien = thu tu trong EnabledMetrics.
-    // T, C, U khong phai muc phu: nhiet do / trang thai / moc du lieu co cho rieng.
+    // Metrics that are DETAILS (lines in the right column). Priority = order in EnabledMetrics.
+    // T, C, U are not details: temperature / condition / data time have their own place.
     private static readonly HashSet<Metric> DetailMetrics =
     [
         Metric.FeelsLike, Metric.HighLow, Metric.Humidity, Metric.Wind, Metric.Pressure,
@@ -73,13 +73,13 @@ public static class CardFormatter
         Metric.HourlyForecast, Metric.DailyForecast,
     ];
 
-    // Du bao gio / ngay khong vua size small: luon bi luoc tren the small.
+    // Hourly / daily forecasts do not fit size small: always dropped on the small card.
     private static readonly HashSet<Metric> NotOnSmall = [Metric.HourlyForecast, Metric.DailyForecast];
 
     /// <summary>
-    /// Ke hoach hien thi muc phu cho app quan ly (khong can du lieu): theo thu tu uu tien,
-    /// MaxSmallDetails muc dau duoc hien, cac muc sau "khong du cho tren the small, se khong hien".
-    /// (Muc thieu du lieu luc hien thi se nhuong cho muc ke tiep - xem Format.)
+    /// Plan of which details are shown, for the management app (needs no data): in priority order,
+    /// the first MaxSmallDetails items are shown, the following ones are "no room on the small card, will not be shown".
+    /// (An item without data at display time gives its place to the next one - see Format.)
     /// </summary>
     public static (IReadOnlyList<Metric> Shown, IReadOnlyList<Metric> NotFitting) PlanDetails(IEnumerable<Metric> metrics)
     {
@@ -88,15 +88,15 @@ public static class CardFormatter
         return (fitting, details.Where(m => !fitting.Contains(m)).ToList());
     }
 
-    /// <summary>The cho o (instance) chua duoc gan dia diem nao - khong de trong.</summary>
+    /// <summary>Card for a slot (instance) that has no place assigned yet - do not leave it empty.</summary>
     public static SmallCard NoPlaceForSlot(UiLanguage language) =>
         new("", null, null, null, [], Strings.Get(language, "Card.NoPlace"), CardState.NoData, 0, null);
 
     /// <summary>
-    /// now: thoi diem hien thi; refreshInterval: chu ky lam moi da chot.
-    /// Du lieu gia hon 2 x chu ky -> "Cu". Lan lam moi that bai -> "Mat mang",
-    /// rieng 4xx va HTTP 200 du lieu hong -> "Loi du lieu" (RefreshFailure.IsDataError, chung voi man hinh Thoi tiet).
-    /// Khong bao gio tra the trong: chua co du lieu -> thong bao thiet lap.
+    /// now: time of display; refreshInterval: the refresh interval in effect.
+    /// Data older than 2 x interval -> "Stale". Last refresh failed -> "Offline",
+    /// except 4xx and HTTP 200 with broken data -> "Data error" (RefreshFailure.IsDataError, shared with the Weather screen).
+    /// Never returns an empty card: no data yet -> setup message.
     /// </summary>
     public static SmallCard Format(PlaceWeatherResult result, CardSettings settings, DateTimeOffset now, TimeSpan refreshInterval)
     {
@@ -110,7 +110,7 @@ public static class CardFormatter
         var zone = new PlaceZone(w.TimeZoneId, w.UtcOffsetSeconds);
         string dataTime = Clock(zone.ToLocal(result.FetchedAt.Value));
 
-        // Cao/thap va mat troi theo NGAY HIEN THI tai dia diem, khong theo ngay quan trac (cache qua dem).
+        // High/low and sun follow the DISPLAY DAY at the place, not the day of observation (cache kept overnight).
         var day = w.DayFor(DateOnly.FromDateTime(zone.ToLocal(now).DateTime));
 
         CardState state =
@@ -133,7 +133,7 @@ public static class CardFormatter
         };
 
         var wanted = enabled.Where(DetailMetrics.Contains).Distinct().ToList();
-        // Truong thieu (null) bi bo rieng tung muc va khong tinh la "bi luoc vi thieu cho".
+        // Missing fields (null) are dropped one by one and do not count as "dropped for lack of room".
         var available = wanted
             .Where(m => !NotOnSmall.Contains(m))
             .Select(m => Detail(m, w, day, settings))
@@ -155,7 +155,7 @@ public static class CardFormatter
             w.Current.IsDay);
     }
 
-    /// <summary>Chuoi cua 1 muc; null neu du lieu muc do thieu (bo rieng muc, khong lam hong the).</summary>
+    /// <summary>Text of 1 item; null if its data is missing (only that item is dropped, the card stays intact).</summary>
     private static string? Detail(Metric metric, WeatherSnapshot w, DailyForecast? day, CardSettings s)
     {
         string Text(string key, params object[] args) => Strings.Get(s.Language, key, args);
@@ -170,14 +170,14 @@ public static class CardFormatter
                 Text("Card.Wind", DisplayFormat.Wind(kmh, s.Wind, s.Language), DisplayFormat.Compass(deg, s.Language)),
             Metric.Pressure when c.PressureHpa is { } p => Text("Card.Pressure", DisplayFormat.Pressure(p, s.Pressure, s.Language)),
             Metric.UvIndex when c.UvIndex is { } uv => Text("Card.Uv", DisplayFormat.Round(uv)),
-            // Kha nang mua = max cua ngay dang hien thi; nhan rut gon "Mua x%".
+            // Chance of rain = maximum of the displayed day; short label "Rain x%".
             Metric.PrecipitationChance when day?.PrecipitationProbabilityMax is { } rain => Text("Card.Rain", rain),
             Metric.SunriseSunset when day is { Sunrise: { } rise, Sunset: { } set } => Text("Card.Sun", Clock(rise), Clock(set)),
             _ => null,
         };
     }
 
-    // Dung chung voi man hinh Thoi tiet: xem DisplayFormat.
+    // Shared with the Weather screen: see DisplayFormat.
     private static string Degrees(double celsius, TemperatureUnit unit) => DisplayFormat.Degrees(celsius, unit);
 
     private static string Clock(DateTimeOffset local) => DisplayFormat.Clock(local);

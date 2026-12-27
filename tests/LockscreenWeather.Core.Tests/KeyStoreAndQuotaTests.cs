@@ -45,12 +45,12 @@ public class ProviderKeyStoreTests
         {
             var data = new TheoryData<string, int>();
             foreach (var p in ProviderCatalog.Selectable.Where(p => p.NeedsKey))
-                foreach (int status in new[] { 200, 0, 401, 429, 500, 299 }) data.Add(p.Id, status); // 299 = 200 nhung body hong
+                foreach (int status in new[] { 200, 0, 401, 429, 500, 299 }) data.Add(p.Id, status); // 299 = 200 with a broken body
             return data;
         }
     }
 
-    // Di het moi nhanh voi log that cua app, roi quet TOAN BO thu muc LocalState gia: key khong duoc nam o dau.
+    // Goes through every branch with the real log of the app, then scans the WHOLE fake LocalState folder: the key must not be anywhere.
     [Theory, MemberData(nameof(EveryOutcome))]
     public async Task The_key_never_reaches_disk_log_or_messages(string id, int status)
     {
@@ -106,7 +106,7 @@ public class OpenWeatherCapTests
         Assert.Equal([true, true, true, false, false], Enumerable.Range(0, 5).Select(_ => c.TryTake()));
         time.Now = time.Now.AddMinutes(2);
         Assert.True(c.TryTake());
-        time.Now = time.Now.AddDays(-1); // chinh lui dong ho khong mo lai han muc cua ngay cu
+        time.Now = time.Now.AddDays(-1); // setting the clock back does not reopen the quota of an old day
         Assert.Equal([true, true, false], Enumerable.Range(0, 3).Select(_ => c.TryTake()));
     }
 
@@ -136,7 +136,7 @@ public class OpenWeatherCapTests
         File.WriteAllText(Path.Combine(dir.Path, "openweather-calls.txt"), "2026-12-27 899");
         var (factory, http) = KeyedProviderTests.Build(dir, r => RouteHandler.Json(KeyedProviderTests.Body(ProviderCatalog.OpenWeather, r.RequestUri!.AbsolutePath)));
         var r = (await factory.Service(ProviderCatalog.OpenWeather, "k", new JsonFileWeatherCache(dir.Path)).RefreshAsync([KeyedProviderTests.Tokyo, KeyedProviderTests.Tokyo with { Id = "b" }], []))[0];
-        Assert.Single(http.Sent); // luot thu 900; luot 901 bi chan
+        Assert.Single(http.Sent); // call 900; call 901 is blocked
         Assert.Equal(RefreshFailure.ApiRejected, r.Failure);
         Assert.Contains("900", r.Error);
     }
@@ -170,7 +170,7 @@ public class ProviderConfigTests
     [InlineData(ProviderCatalog.WeatherApi, 30, 192, false)]
     [InlineData(ProviderCatalog.OpenWeather, 30, 384, false)]
     [InlineData(ProviderCatalog.VisualCrossing, 30, 192, false)]
-    [InlineData(ProviderCatalog.Tomorrow, 30, 384, true)]   // 16 luot/gio, tran 25/gio
+    [InlineData(ProviderCatalog.Tomorrow, 30, 384, true)]   // 16 calls/hour, limit 25/hour
     [InlineData(ProviderCatalog.Tomorrow, 60, 192, false)]
     [InlineData(ProviderCatalog.PirateWeather, 30, 192, false)]
     public void Four_places_match_the_plan(string id, int minutes, int perDay, bool warn)
