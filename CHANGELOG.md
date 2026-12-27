@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.9.0 — not released yet
+## 0.9.0 (pre-release)
 
 First public version.
 
